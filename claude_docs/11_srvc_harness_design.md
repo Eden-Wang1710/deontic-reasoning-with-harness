@@ -817,3 +817,26 @@ SARA is not run again (owner, 2026-11-24): the SARA rows of the terminus-2 versi
 `srvc-run1`, which ran before the `write_file` fix (§10.5: 7 of 65 trials met the bug, 6 of them
 ended right), while Airline and USCIS-AAO run on the fixed code. A table that holds both needs a
 note saying so.
+
+### 12.3 The terminus-kira version on the two subsets (2026-11-29)
+
+The owner asked for the terminus-kira-harness v0.1 (`AGENT=kirasrvc`) on Airline and USCIS-AAO
+as well. Skills and parameters are frozen as in §12; no baseline is run.
+
+Smoke runs, two tasks of each subset (`kirasrvc-airline-smoke1`, `kirasrvc-uscis-smoke1`), read
+for whether the parts work ✅:
+
+| | `kirasrvc-airline-smoke1` | `kirasrvc-uscis-smoke1` |
+| --- | --- | --- |
+| Correct | 0/2 | 1/2 |
+| Rows in the reader's outline (median) | 14.5 | 1.5 |
+| Rubrics that did not pass | 6 of 6 | 1 of 6 |
+| Finish | both revised after the report, both wrong | one verified (right), one revised (wrong) |
+| Calls per task | 22.5 | 16.5 |
+| Cost per task, no cache / with cache (cents) | 9.60 / 7.27 | 4.25 / 3.53 |
+
+No trial had an exception, every trial has a verifier round, the answer file was written with
+`write_file` in all four trials (no failed write), and the cost per task is close to that of the
+terminus-2 version (§12.1). The full runs `kirasrvc-airline-run1` and `kirasrvc-uscis-run1`
+started on 2026-11-29, 20:53 UTC. Results are added here.
+
