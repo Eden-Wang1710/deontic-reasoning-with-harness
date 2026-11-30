@@ -946,7 +946,7 @@ offline:
   one faults the answer for a requirement "not found in the rule document", one takes two
   words of the case summary literally.
 - **Cause.** The ground rule of report format v3 reads the case as complete: what it does not
-  mention did not happen (§10 of `10`, written for SARA, whose labels come from programs with
+  mention did not happen (`10` §6.3, written for SARA, whose labels come from programs with
   negation as failure). A USCIS-AAO case is a summary of a proceeding and its statute file is
   an excerpt of 574 to 3,231 characters. There the rule licenses findings from what a summary
   leaves out, and the solver of v0.1 has no way to tell such a finding from one that rests on

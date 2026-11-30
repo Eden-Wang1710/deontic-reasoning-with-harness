@@ -1696,4 +1696,4 @@ class Terminus2SRVCv02(Terminus2SRVC):
 
     @staticmethod
     def name() -> str:
-        return "terminus-2-srvc-v0.2"
+        return "terminus-2-srvc-v02"  # a tmux session name: no period

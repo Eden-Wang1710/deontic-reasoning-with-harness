@@ -430,4 +430,4 @@ class KiraSRVCv02(KiraSRVC):
 
     @staticmethod
     def name() -> str:
-        return "terminus-kira-srvc-v0.2"
+        return "terminus-kira-srvc-v02"  # a tmux session name: no period
