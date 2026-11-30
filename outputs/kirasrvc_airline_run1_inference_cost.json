@@ -1,0 +1,4909 @@
+{
+  "price_usd_per_token": {
+    "input": 1.4e-07,
+    "output": 1e-06,
+    "cache_read": 5.0000000000000004e-08
+  },
+  "jobs": [
+    {
+      "job": "jobs/qwen3.5-35b-a3b/kirasrvc-direct/kirasrvc-airline-run1",
+      "n_trials": 80,
+      "accuracy": 0.1375,
+      "n_correct": 11.0,
+      "exceptions": 2,
+      "budget_exhausted": 2,
+      "cut_off_calls": 171,
+      "unknown_calls": 2,
+      "source": [
+        "ledger"
+      ],
+      "totals_differ_from_harbor": 0,
+      "mean": {
+        "calls": 19.4,
+        "input": 263680.1625,
+        "cached": 209891.325,
+        "output": 52121.8875,
+        "usd_no_cache": 0.08903711025,
+        "usd_cache": 0.070146891
+      },
+      "usd_no_cache": {
+        "median": 0.08258278,
+        "p95": 0.19500884000000002,
+        "max": 0.21939944
+      },
+      "usd_cache": {
+        "median": 0.06719374,
+        "p95": 0.1381013,
+        "max": 0.16156292
+      },
+      "roles": {
+        "reader": {
+          "calls": 148,
+          "input": 1931614,
+          "cached": 923417,
+          "output": 363744,
+          "usd_no_cache": 0.6341699600000001,
+          "usd_cache": 0.5510624300000003
+        },
+        "solver": {
+          "calls": 946,
+          "input": 14523859,
+          "cached": 13045779,
+          "output": 2068640,
+          "usd_no_cache": 4.1019802599999995,
+          "usd_cache": 2.9278601500000003
+        },
+        "verifier.section_table": {
+          "calls": 150,
+          "input": 1523556,
+          "cached": 578946,
+          "output": 586736,
+          "usd_no_cache": 0.80003384,
+          "usd_cache": 0.7479286999999999
+        },
+        "verifier.fact_table": {
+          "calls": 150,
+          "input": 1492710,
+          "cached": 1040925,
+          "output": 589504,
+          "usd_no_cache": 0.7984834000000002,
+          "usd_cache": 0.70480015
+        },
+        "verifier.grounded_reasoning": {
+          "calls": 153,
+          "input": 1456757,
+          "cached": 1047751,
+          "output": 556694,
+          "usd_no_cache": 0.7606399799999998,
+          "usd_cache": 0.6663423899999997
+        },
+        "compaction": {
+          "calls": 5,
+          "input": 165917,
+          "cached": 154488,
+          "output": 4433,
+          "usd_no_cache": 0.02766138,
+          "usd_cache": 0.01375746
+        }
+      },
+      "trials": [
+        {
+          "trial": "deonticbench-direct-airline-airl__2NTq387",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-14",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 291840,
+          "harbor_output": 63946,
+          "roles": {
+            "reader": {
+              "calls": 6,
+              "input": 82771,
+              "cached": 63897,
+              "output": 7886,
+              "usd_no_cache": 0.019473940000000002,
+              "usd_cache": 0.01372321
+            },
+            "solver": {
+              "calls": 11,
+              "input": 137269,
+              "cached": 121842,
+              "output": 30576,
+              "usd_no_cache": 0.049793660000000003,
+              "usd_cache": 0.038827879999999995
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21405,
+              "cached": 6659,
+              "output": 8956,
+              "usd_no_cache": 0.0119527,
+              "usd_cache": 0.011353390000000001
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 37147,
+              "cached": 26823,
+              "output": 10231,
+              "usd_no_cache": 0.01543158,
+              "usd_cache": 0.01301751
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 13248,
+              "cached": 12098,
+              "output": 6297,
+              "usd_no_cache": 0.00815172,
+              "usd_cache": 0.0070628999999999996
+            }
+          },
+          "calls": 24,
+          "input": 291840,
+          "cached": 231319,
+          "output": 63946,
+          "usd_no_cache": 0.10480360000000001,
+          "usd_cache": 0.08398488999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__2R8UMe3",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-96",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 142548,
+          "harbor_output": 26843,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9962,
+              "cached": 0,
+              "output": 1322,
+              "usd_no_cache": 0.00271668,
+              "usd_cache": 0.00271668
+            },
+            "solver": {
+              "calls": 9,
+              "input": 105124,
+              "cached": 93446,
+              "output": 13123,
+              "usd_no_cache": 0.02784036,
+              "usd_cache": 0.019430219999999998
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 14231,
+              "cached": 6693,
+              "output": 6913,
+              "usd_no_cache": 0.00890534,
+              "usd_cache": 0.00830297
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6635,
+              "cached": 5523,
+              "output": 2841,
+              "usd_no_cache": 0.0037698999999999996,
+              "usd_cache": 0.00327283
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6596,
+              "cached": 5525,
+              "output": 2644,
+              "usd_no_cache": 0.0035674400000000003,
+              "usd_cache": 0.00307019
+            }
+          },
+          "calls": 14,
+          "input": 142548,
+          "cached": 111187,
+          "output": 26843,
+          "usd_no_cache": 0.04679972,
+          "usd_cache": 0.036792889999999995
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__42JqyN6",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-87",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 191743,
+          "harbor_output": 48233,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20365,
+              "cached": 10114,
+              "output": 2076,
+              "usd_no_cache": 0.0049271,
+              "usd_cache": 0.00401684
+            },
+            "solver": {
+              "calls": 9,
+              "input": 131832,
+              "cached": 114926,
+              "output": 27440,
+              "usd_no_cache": 0.04589648,
+              "usd_cache": 0.03555314
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7918,
+              "cached": 0,
+              "output": 3635,
+              "usd_no_cache": 0.004743519999999999,
+              "usd_cache": 0.004743519999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 23807,
+              "cached": 13857,
+              "output": 8883,
+              "usd_no_cache": 0.012215980000000001,
+              "usd_cache": 0.01096885
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7821,
+              "cached": 6001,
+              "output": 6199,
+              "usd_no_cache": 0.00729394,
+              "usd_cache": 0.00675385
+            }
+          },
+          "calls": 15,
+          "input": 191743,
+          "cached": 144898,
+          "output": 48233,
+          "usd_no_cache": 0.07507702000000001,
+          "usd_cache": 0.0620362
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__5CZgs8g",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-2",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 253224,
+          "harbor_output": 32850,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9962,
+              "cached": 0,
+              "output": 2278,
+              "usd_no_cache": 0.00367268,
+              "usd_cache": 0.00367268
+            },
+            "solver": {
+              "calls": 10,
+              "input": 167995,
+              "cached": 148352,
+              "output": 12234,
+              "usd_no_cache": 0.0357533,
+              "usd_cache": 0.02240162
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 14714,
+              "cached": 6987,
+              "output": 4767,
+              "usd_no_cache": 0.00682696,
+              "usd_cache": 0.00619813
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 37803,
+              "cached": 27551,
+              "output": 9527,
+              "usd_no_cache": 0.01481942,
+              "usd_cache": 0.01233983
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 22750,
+              "cached": 20243,
+              "output": 4044,
+              "usd_no_cache": 0.007229,
+              "usd_cache": 0.00540713
+            }
+          },
+          "calls": 19,
+          "input": 253224,
+          "cached": 203133,
+          "output": 32850,
+          "usd_no_cache": 0.06830136,
+          "usd_cache": 0.05001939
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__99y37TU",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-49",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 316391,
+          "harbor_output": 53132,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10035,
+              "cached": 0,
+              "output": 1599,
+              "usd_no_cache": 0.0030039000000000003,
+              "usd_cache": 0.0030039000000000003
+            },
+            "solver": {
+              "calls": 13,
+              "input": 239164,
+              "cached": 212971,
+              "output": 28516,
+              "usd_no_cache": 0.06199896,
+              "usd_cache": 0.04283157
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7006,
+              "cached": 0,
+              "output": 4131,
+              "usd_no_cache": 0.00511184,
+              "usd_cache": 0.00511184
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 38281,
+              "cached": 27647,
+              "output": 10271,
+              "usd_no_cache": 0.01563034,
+              "usd_cache": 0.013142109999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21905,
+              "cached": 12564,
+              "output": 8615,
+              "usd_no_cache": 0.0116817,
+              "usd_cache": 0.01055094
+            }
+          },
+          "calls": 20,
+          "input": 316391,
+          "cached": 253182,
+          "output": 53132,
+          "usd_no_cache": 0.09742674,
+          "usd_cache": 0.07464036
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__AVWQtmJ",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-70",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 255654,
+          "harbor_output": 53203,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 21621,
+              "cached": 10120,
+              "output": 6498,
+              "usd_no_cache": 0.009524939999999999,
+              "usd_cache": 0.00861414
+            },
+            "solver": {
+              "calls": 11,
+              "input": 148926,
+              "cached": 132035,
+              "output": 18276,
+              "usd_no_cache": 0.03912564,
+              "usd_cache": 0.02724249
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22563,
+              "cached": 7238,
+              "output": 8995,
+              "usd_no_cache": 0.01215382,
+              "usd_cache": 0.0115024
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 23811,
+              "cached": 21081,
+              "output": 8895,
+              "usd_no_cache": 0.01222854,
+              "usd_cache": 0.01033125
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 38733,
+              "cached": 28100,
+              "output": 10539,
+              "usd_no_cache": 0.01596162,
+              "usd_cache": 0.01343262
+            }
+          },
+          "calls": 21,
+          "input": 255654,
+          "cached": 198574,
+          "output": 53203,
+          "usd_no_cache": 0.08899456,
+          "usd_cache": 0.0711229
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__Ae3WNj2",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-16",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 269283,
+          "harbor_output": 38491,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20335,
+              "cached": 10041,
+              "output": 1682,
+              "usd_no_cache": 0.004528900000000001,
+              "usd_cache": 0.0036252100000000002
+            },
+            "solver": {
+              "calls": 12,
+              "input": 197802,
+              "cached": 177663,
+              "output": 17007,
+              "usd_no_cache": 0.04469928,
+              "usd_cache": 0.02870961
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22161,
+              "cached": 7037,
+              "output": 8898,
+              "usd_no_cache": 0.01200054,
+              "usd_cache": 0.011367209999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22045,
+              "cached": 12693,
+              "output": 9014,
+              "usd_no_cache": 0.0121003,
+              "usd_cache": 0.01095793
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6940,
+              "cached": 5717,
+              "output": 1890,
+              "usd_no_cache": 0.0028616,
+              "usd_cache": 0.00234707
+            }
+          },
+          "calls": 19,
+          "input": 269283,
+          "cached": 213151,
+          "output": 38491,
+          "usd_no_cache": 0.07619062,
+          "usd_cache": 0.05700703
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__BAN4pXG",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-25",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 258691,
+          "harbor_output": 51523,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10037,
+              "cached": 0,
+              "output": 1660,
+              "usd_no_cache": 0.00306518,
+              "usd_cache": 0.00306518
+            },
+            "solver": {
+              "calls": 12,
+              "input": 195448,
+              "cached": 172810,
+              "output": 24126,
+              "usd_no_cache": 0.05148872,
+              "usd_cache": 0.03593582
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22985,
+              "cached": 7449,
+              "output": 9159,
+              "usd_no_cache": 0.0123769,
+              "usd_cache": 0.011706489999999998
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22869,
+              "cached": 13161,
+              "output": 8882,
+              "usd_no_cache": 0.01208366,
+              "usd_cache": 0.01089917
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7352,
+              "cached": 5773,
+              "output": 7696,
+              "usd_no_cache": 0.00872528,
+              "usd_cache": 0.00820571
+            }
+          },
+          "calls": 18,
+          "input": 258691,
+          "cached": 199193,
+          "output": 51523,
+          "usd_no_cache": 0.08773974,
+          "usd_cache": 0.06981237
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__Cer3tjv",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-59",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 155848,
+          "harbor_output": 38266,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 28115,
+              "cached": 9962,
+              "output": 8786,
+              "usd_no_cache": 0.0127221,
+              "usd_cache": 0.01182552
+            },
+            "solver": {
+              "calls": 10,
+              "input": 107827,
+              "cached": 96291,
+              "output": 12667,
+              "usd_no_cache": 0.02776278,
+              "usd_cache": 0.01909659
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 6687,
+              "cached": 0,
+              "output": 2913,
+              "usd_no_cache": 0.00384918,
+              "usd_cache": 0.00384918
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6629,
+              "cached": 5486,
+              "output": 7485,
+              "usd_no_cache": 0.00841306,
+              "usd_cache": 0.007919319999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6590,
+              "cached": 5488,
+              "output": 6415,
+              "usd_no_cache": 0.0073376,
+              "usd_cache": 0.0068436799999999996
+            }
+          },
+          "calls": 15,
+          "input": 155848,
+          "cached": 117227,
+          "output": 38266,
+          "usd_no_cache": 0.06008472,
+          "usd_cache": 0.04953429
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__CyqRtca",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-67",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 95760,
+          "harbor_output": 34020,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10034,
+              "cached": 0,
+              "output": 1365,
+              "usd_no_cache": 0.00276976,
+              "usd_cache": 0.00276976
+            },
+            "solver": {
+              "calls": 5,
+              "input": 49444,
+              "cached": 40007,
+              "output": 15890,
+              "usd_no_cache": 0.022812159999999998,
+              "usd_cache": 0.019211529999999997
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7102,
+              "cached": 0,
+              "output": 4023,
+              "usd_no_cache": 0.00501728,
+              "usd_cache": 0.00501728
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22175,
+              "cached": 12733,
+              "output": 8844,
+              "usd_no_cache": 0.011948499999999999,
+              "usd_cache": 0.01080253
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7005,
+              "cached": 5692,
+              "output": 3898,
+              "usd_no_cache": 0.0048787,
+              "usd_cache": 0.00436642
+            }
+          },
+          "calls": 10,
+          "input": 95760,
+          "cached": 58432,
+          "output": 34020,
+          "usd_no_cache": 0.047426399999999994,
+          "usd_cache": 0.04216752
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__DEjp7Ze",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-42",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 232960,
+          "harbor_output": 46633,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 35068,
+              "cached": 21844,
+              "output": 8897,
+              "usd_no_cache": 0.013806520000000001,
+              "usd_cache": 0.01184056
+            },
+            "solver": {
+              "calls": 9,
+              "input": 124413,
+              "cached": 110826,
+              "output": 16267,
+              "usd_no_cache": 0.033684820000000004,
+              "usd_cache": 0.02371048
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 26826,
+              "cached": 16100,
+              "output": 8721,
+              "usd_no_cache": 0.01247664,
+              "usd_cache": 0.01102764
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7490,
+              "cached": 5859,
+              "output": 3662,
+              "usd_no_cache": 0.0047106,
+              "usd_cache": 0.00418329
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 39163,
+              "cached": 28852,
+              "output": 9086,
+              "usd_no_cache": 0.01456882,
+              "usd_cache": 0.011972140000000001
+            }
+          },
+          "calls": 19,
+          "input": 232960,
+          "cached": 183481,
+          "output": 46633,
+          "usd_no_cache": 0.07924740000000001,
+          "usd_cache": 0.06273411
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__DktvTVX",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-49",
+          "reward": 0.0,
+          "exception": "BadRequestError",
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 1,
+          "harbor_input": 189820,
+          "harbor_output": 56084,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20351,
+              "cached": 10107,
+              "output": 4199,
+              "usd_no_cache": 0.00704814,
+              "usd_cache": 0.00613851
+            },
+            "solver": {
+              "calls": 9,
+              "input": 121224,
+              "cached": 104806,
+              "output": 29440,
+              "usd_no_cache": 0.04641136,
+              "usd_cache": 0.036978819999999996
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7938,
+              "cached": 0,
+              "output": 7532,
+              "usd_no_cache": 0.00864332,
+              "usd_cache": 0.00864332
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 23847,
+              "cached": 13913,
+              "output": 9106,
+              "usd_no_cache": 0.01244458,
+              "usd_cache": 0.01119241
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 16460,
+              "cached": 13878,
+              "output": 5807,
+              "usd_no_cache": 0.0081114,
+              "usd_cache": 0.0068623799999999995
+            }
+          },
+          "calls": 16,
+          "input": 189820,
+          "cached": 142704,
+          "output": 56084,
+          "usd_no_cache": 0.0826588,
+          "usd_cache": 0.06981543999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__Du55UJR",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-64",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 207899,
+          "harbor_output": 49657,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9961,
+              "cached": 0,
+              "output": 1575,
+              "usd_no_cache": 0.00296954,
+              "usd_cache": 0.00296954
+            },
+            "solver": {
+              "calls": 11,
+              "input": 148141,
+              "cached": 133539,
+              "output": 26308,
+              "usd_no_cache": 0.047047740000000005,
+              "usd_cache": 0.03502923
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21637,
+              "cached": 6775,
+              "output": 9167,
+              "usd_no_cache": 0.012196180000000001,
+              "usd_cache": 0.01158643
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6717,
+              "cached": 5531,
+              "output": 4020,
+              "usd_no_cache": 0.00496038,
+              "usd_cache": 0.00446259
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21443,
+              "cached": 12211,
+              "output": 8587,
+              "usd_no_cache": 0.011589019999999998,
+              "usd_cache": 0.01049003
+            }
+          },
+          "calls": 17,
+          "input": 207899,
+          "cached": 158056,
+          "output": 49657,
+          "usd_no_cache": 0.07876286,
+          "usd_cache": 0.06453782
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__ENy3imy",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-58",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 4,
+          "unknown_calls": 0,
+          "harbor_input": 385540,
+          "harbor_output": 73005,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20367,
+              "cached": 10115,
+              "output": 1776,
+              "usd_no_cache": 0.00462738,
+              "usd_cache": 0.0037170300000000005
+            },
+            "solver": {
+              "calls": 16,
+              "input": 294584,
+              "cached": 269008,
+              "output": 44666,
+              "usd_no_cache": 0.08590776,
+              "usd_cache": 0.061697039999999995
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 23633,
+              "cached": 7773,
+              "output": 9035,
+              "usd_no_cache": 0.01234362,
+              "usd_cache": 0.01164405
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 23517,
+              "cached": 13746,
+              "output": 8728,
+              "usd_no_cache": 0.01202038,
+              "usd_cache": 0.01078324
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 23439,
+              "cached": 13711,
+              "output": 8800,
+              "usd_no_cache": 0.012081459999999999,
+              "usd_cache": 0.010847469999999998
+            }
+          },
+          "calls": 24,
+          "input": 385540,
+          "cached": 314353,
+          "output": 73005,
+          "usd_no_cache": 0.1269806,
+          "usd_cache": 0.09868882999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__EcbDBk3",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-61",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 173195,
+          "harbor_output": 57207,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10112,
+              "cached": 0,
+              "output": 1029,
+              "usd_no_cache": 0.0024446800000000003,
+              "usd_cache": 0.0024446800000000003
+            },
+            "solver": {
+              "calls": 10,
+              "input": 110706,
+              "cached": 97391,
+              "output": 33301,
+              "usd_no_cache": 0.04879984,
+              "usd_cache": 0.04003465
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22669,
+              "cached": 7291,
+              "output": 8367,
+              "usd_no_cache": 0.01154066,
+              "usd_cache": 0.01088447
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7233,
+              "cached": 5910,
+              "output": 5420,
+              "usd_no_cache": 0.00643262,
+              "usd_cache": 0.00590072
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 22475,
+              "cached": 13108,
+              "output": 9090,
+              "usd_no_cache": 0.012236499999999999,
+              "usd_cache": 0.011056779999999999
+            }
+          },
+          "calls": 16,
+          "input": 173195,
+          "cached": 123700,
+          "output": 57207,
+          "usd_no_cache": 0.0814543,
+          "usd_cache": 0.0703213
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__GhxgEJZ",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-73",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 4,
+          "unknown_calls": 0,
+          "harbor_input": 213961,
+          "harbor_output": 57569,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 28281,
+              "cached": 10039,
+              "output": 8720,
+              "usd_no_cache": 0.01267934,
+              "usd_cache": 0.011775830000000001
+            },
+            "solver": {
+              "calls": 12,
+              "input": 135094,
+              "cached": 122348,
+              "output": 26994,
+              "usd_no_cache": 0.04590716,
+              "usd_cache": 0.03489584
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21952,
+              "cached": 6933,
+              "output": 9006,
+              "usd_no_cache": 0.012079280000000001,
+              "usd_cache": 0.01145531
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6875,
+              "cached": 5657,
+              "output": 4211,
+              "usd_no_cache": 0.005173499999999999,
+              "usd_cache": 0.004664369999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21759,
+              "cached": 12496,
+              "output": 8638,
+              "usd_no_cache": 0.01168426,
+              "usd_cache": 0.01055962
+            }
+          },
+          "calls": 19,
+          "input": 213961,
+          "cached": 157473,
+          "output": 57569,
+          "usd_no_cache": 0.08752354000000001,
+          "usd_cache": 0.07335097
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__GoEFPr8",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-3",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 5,
+          "unknown_calls": 0,
+          "harbor_input": 302027,
+          "harbor_output": 75118,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 28131,
+              "cached": 9964,
+              "output": 8774,
+              "usd_no_cache": 0.012712339999999999,
+              "usd_cache": 0.01181558
+            },
+            "solver": {
+              "calls": 17,
+              "input": 189235,
+              "cached": 172754,
+              "output": 39344,
+              "usd_no_cache": 0.0658369,
+              "usd_cache": 0.05028903999999999
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 26904,
+              "cached": 14216,
+              "output": 9150,
+              "usd_no_cache": 0.01291656,
+              "usd_cache": 0.01163712
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 21957,
+              "cached": 19350,
+              "output": 8991,
+              "usd_no_cache": 0.01206498,
+              "usd_cache": 0.01032348
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 5,
+              "input": 35800,
+              "cached": 32745,
+              "output": 8859,
+              "usd_no_cache": 0.013870999999999998,
+              "usd_cache": 0.010923949999999998
+            }
+          },
+          "calls": 30,
+          "input": 302027,
+          "cached": 249029,
+          "output": 75118,
+          "usd_no_cache": 0.11740178,
+          "usd_cache": 0.09498916999999998
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__GoY66r6",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-29",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 159701,
+          "harbor_output": 35577,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9966,
+              "cached": 0,
+              "output": 1665,
+              "usd_no_cache": 0.00306024,
+              "usd_cache": 0.00306024
+            },
+            "solver": {
+              "calls": 8,
+              "input": 100878,
+              "cached": 87046,
+              "output": 8731,
+              "usd_no_cache": 0.02285392,
+              "usd_cache": 0.01501978
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21246,
+              "cached": 6579,
+              "output": 9072,
+              "usd_no_cache": 0.01204644,
+              "usd_cache": 0.01145433
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21129,
+              "cached": 11970,
+              "output": 8613,
+              "usd_no_cache": 0.01157106,
+              "usd_cache": 0.01049376
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6482,
+              "cached": 5451,
+              "output": 7496,
+              "usd_no_cache": 0.00840348,
+              "usd_cache": 0.00791289
+            }
+          },
+          "calls": 14,
+          "input": 159701,
+          "cached": 111046,
+          "output": 35577,
+          "usd_no_cache": 0.057935139999999996,
+          "usd_cache": 0.047941
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__HMiGTTS",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-56",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 4,
+          "unknown_calls": 0,
+          "harbor_input": 296343,
+          "harbor_output": 66563,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 34992,
+              "cached": 21546,
+              "output": 6796,
+              "usd_no_cache": 0.011694880000000001,
+              "usd_cache": 0.00975574
+            },
+            "solver": {
+              "calls": 13,
+              "input": 187921,
+              "cached": 169295,
+              "output": 33634,
+              "usd_no_cache": 0.05994294,
+              "usd_cache": 0.04470639
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 26978,
+              "cached": 15969,
+              "output": 8275,
+              "usd_no_cache": 0.01205192,
+              "usd_cache": 0.01061471
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 23265,
+              "cached": 13533,
+              "output": 9140,
+              "usd_no_cache": 0.0123971,
+              "usd_cache": 0.011179129999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 23187,
+              "cached": 13498,
+              "output": 8718,
+              "usd_no_cache": 0.011964180000000001,
+              "usd_cache": 0.01074936
+            }
+          },
+          "calls": 23,
+          "input": 296343,
+          "cached": 233841,
+          "output": 66563,
+          "usd_no_cache": 0.10805102,
+          "usd_cache": 0.08700532999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__JZxW2h6",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-83",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 209084,
+          "harbor_output": 53235,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 28256,
+              "cached": 10033,
+              "output": 8911,
+              "usd_no_cache": 0.01286684,
+              "usd_cache": 0.01196387
+            },
+            "solver": {
+              "calls": 10,
+              "input": 129117,
+              "cached": 115745,
+              "output": 21988,
+              "usd_no_cache": 0.04006438,
+              "usd_cache": 0.02964733
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7167,
+              "cached": 0,
+              "output": 4191,
+              "usd_no_cache": 0.005194379999999999,
+              "usd_cache": 0.005194379999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22305,
+              "cached": 12711,
+              "output": 9164,
+              "usd_no_cache": 0.012286700000000001,
+              "usd_cache": 0.01114271
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 22239,
+              "cached": 12674,
+              "output": 8981,
+              "usd_no_cache": 0.01209446,
+              "usd_cache": 0.0109538
+            }
+          },
+          "calls": 17,
+          "input": 209084,
+          "cached": 151163,
+          "output": 53235,
+          "usd_no_cache": 0.08250676,
+          "usd_cache": 0.06890209
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__JyWfLdt",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-35",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 263635,
+          "harbor_output": 51753,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10117,
+              "cached": 0,
+              "output": 1531,
+              "usd_no_cache": 0.0029473800000000003,
+              "usd_cache": 0.0029473800000000003
+            },
+            "solver": {
+              "calls": 11,
+              "input": 206405,
+              "cached": 180396,
+              "output": 29859,
+              "usd_no_cache": 0.0587557,
+              "usd_cache": 0.04252006
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7678,
+              "cached": 0,
+              "output": 4470,
+              "usd_no_cache": 0.00554492,
+              "usd_cache": 0.00554492
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 23327,
+              "cached": 13610,
+              "output": 9212,
+              "usd_no_cache": 0.01247778,
+              "usd_cache": 0.01125288
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 16108,
+              "cached": 13575,
+              "output": 6681,
+              "usd_no_cache": 0.008936119999999999,
+              "usd_cache": 0.00771437
+            }
+          },
+          "calls": 17,
+          "input": 263635,
+          "cached": 207581,
+          "output": 51753,
+          "usd_no_cache": 0.0886619,
+          "usd_cache": 0.06997961
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__KjE5Bvp",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-75",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 294565,
+          "harbor_output": 50063,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10112,
+              "cached": 0,
+              "output": 2426,
+              "usd_no_cache": 0.00384168,
+              "usd_cache": 0.00384168
+            },
+            "solver": {
+              "calls": 12,
+              "input": 195664,
+              "cached": 174846,
+              "output": 22842,
+              "usd_no_cache": 0.050234959999999995,
+              "usd_cache": 0.03449882
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7742,
+              "cached": 0,
+              "output": 3578,
+              "usd_no_cache": 0.00466188,
+              "usd_cache": 0.00466188
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 41013,
+              "cached": 29498,
+              "output": 11428,
+              "usd_no_cache": 0.01716982,
+              "usd_cache": 0.014515
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 40034,
+              "cached": 29425,
+              "output": 9789,
+              "usd_no_cache": 0.01539376,
+              "usd_cache": 0.01274551
+            }
+          },
+          "calls": 20,
+          "input": 294565,
+          "cached": 233769,
+          "output": 50063,
+          "usd_no_cache": 0.0913021,
+          "usd_cache": 0.07026289
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__Kn4C86Q",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-21",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 274374,
+          "harbor_output": 58820,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 38451,
+              "cached": 21062,
+              "output": 9057,
+              "usd_no_cache": 0.01444014,
+              "usd_cache": 0.01254456
+            },
+            "solver": {
+              "calls": 10,
+              "input": 160658,
+              "cached": 141323,
+              "output": 23913,
+              "usd_no_cache": 0.04640512,
+              "usd_cache": 0.03368605
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 38482,
+              "cached": 22062,
+              "output": 10403,
+              "usd_no_cache": 0.01579048,
+              "usd_cache": 0.013804899999999998
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 14902,
+              "cached": 12498,
+              "output": 6822,
+              "usd_no_cache": 0.008908280000000001,
+              "usd_cache": 0.00778346
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21881,
+              "cached": 12461,
+              "output": 8625,
+              "usd_no_cache": 0.011688339999999998,
+              "usd_cache": 0.01056685
+            }
+          },
+          "calls": 20,
+          "input": 274374,
+          "cached": 209406,
+          "output": 58820,
+          "usd_no_cache": 0.09723236,
+          "usd_cache": 0.07838582
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__LHrW7Td",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-41",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 339828,
+          "harbor_output": 48424,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10110,
+              "cached": 0,
+              "output": 1207,
+              "usd_no_cache": 0.0026224,
+              "usd_cache": 0.0026224
+            },
+            "solver": {
+              "calls": 13,
+              "input": 260237,
+              "cached": 234283,
+              "output": 21015,
+              "usd_no_cache": 0.05744818,
+              "usd_cache": 0.03636271
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22861,
+              "cached": 7387,
+              "output": 9006,
+              "usd_no_cache": 0.01220654,
+              "usd_cache": 0.01154171
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 39330,
+              "cached": 28640,
+              "output": 10104,
+              "usd_no_cache": 0.015610200000000001,
+              "usd_cache": 0.0130326
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7290,
+              "cached": 5898,
+              "output": 7092,
+              "usd_no_cache": 0.0081126,
+              "usd_cache": 0.00758178
+            }
+          },
+          "calls": 20,
+          "input": 339828,
+          "cached": 276208,
+          "output": 48424,
+          "usd_no_cache": 0.09599992,
+          "usd_cache": 0.0711412
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__LNr2KWG",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-12",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 217900,
+          "harbor_output": 38861,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10035,
+              "cached": 0,
+              "output": 2888,
+              "usd_no_cache": 0.0042929000000000005,
+              "usd_cache": 0.0042929000000000005
+            },
+            "solver": {
+              "calls": 12,
+              "input": 155738,
+              "cached": 140532,
+              "output": 14094,
+              "usd_no_cache": 0.035897319999999996,
+              "usd_cache": 0.02324944
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22569,
+              "cached": 7241,
+              "output": 8742,
+              "usd_no_cache": 0.01190166,
+              "usd_cache": 0.01124997
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7183,
+              "cached": 5697,
+              "output": 4305,
+              "usd_no_cache": 0.00531062,
+              "usd_cache": 0.00479789
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 22375,
+              "cached": 12844,
+              "output": 8832,
+              "usd_no_cache": 0.0119645,
+              "usd_cache": 0.01080854
+            }
+          },
+          "calls": 18,
+          "input": 217900,
+          "cached": 166314,
+          "output": 38861,
+          "usd_no_cache": 0.069367,
+          "usd_cache": 0.05439874
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__LcZ7LVa",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-15",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 225702,
+          "harbor_output": 44787,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 28127,
+              "cached": 9962,
+              "output": 8746,
+              "usd_no_cache": 0.01268378,
+              "usd_cache": 0.011787200000000001
+            },
+            "solver": {
+              "calls": 10,
+              "input": 148032,
+              "cached": 132154,
+              "output": 17550,
+              "usd_no_cache": 0.03827448,
+              "usd_cache": 0.02638062
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 6566,
+              "cached": 0,
+              "output": 2917,
+              "usd_no_cache": 0.00383624,
+              "usd_cache": 0.00383624
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6508,
+              "cached": 5480,
+              "output": 5905,
+              "usd_no_cache": 0.00681612,
+              "usd_cache": 0.00632292
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 36469,
+              "cached": 26508,
+              "output": 9669,
+              "usd_no_cache": 0.014774659999999998,
+              "usd_cache": 0.01238894
+            }
+          },
+          "calls": 17,
+          "input": 225702,
+          "cached": 174104,
+          "output": 44787,
+          "usd_no_cache": 0.07638528,
+          "usd_cache": 0.06071592
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__PT2kUZE",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-38",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 235421,
+          "harbor_output": 42815,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10110,
+              "cached": 0,
+              "output": 2348,
+              "usd_no_cache": 0.0037634,
+              "usd_cache": 0.0037634
+            },
+            "solver": {
+              "calls": 9,
+              "input": 162642,
+              "cached": 139397,
+              "output": 15834,
+              "usd_no_cache": 0.03860388000000001,
+              "usd_cache": 0.026058150000000002
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22898,
+              "cached": 7405,
+              "output": 9301,
+              "usd_no_cache": 0.01250672,
+              "usd_cache": 0.01184027
+            },
+            "verifier.fact_table": {
+              "calls": 4,
+              "input": 32463,
+              "cached": 28262,
+              "output": 8902,
+              "usd_no_cache": 0.013446820000000002,
+              "usd_cache": 0.01090324
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7308,
+              "cached": 5804,
+              "output": 6430,
+              "usd_no_cache": 0.00745312,
+              "usd_cache": 0.00693076
+            }
+          },
+          "calls": 17,
+          "input": 235421,
+          "cached": 180868,
+          "output": 42815,
+          "usd_no_cache": 0.07577394000000001,
+          "usd_cache": 0.059495820000000005
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__QBTxduv",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-57",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 127897,
+          "harbor_output": 44908,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10033,
+              "cached": 0,
+              "output": 7673,
+              "usd_no_cache": 0.00907762,
+              "usd_cache": 0.00907762
+            },
+            "solver": {
+              "calls": 7,
+              "input": 86524,
+              "cached": 74303,
+              "output": 20675,
+              "usd_no_cache": 0.03278836,
+              "usd_cache": 0.02610109
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7483,
+              "cached": 0,
+              "output": 4907,
+              "usd_no_cache": 0.00595462,
+              "usd_cache": 0.00595462
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7425,
+              "cached": 5797,
+              "output": 7016,
+              "usd_no_cache": 0.0080555,
+              "usd_cache": 0.0075337699999999995
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 16432,
+              "cached": 13186,
+              "output": 4637,
+              "usd_no_cache": 0.006937479999999999,
+              "usd_cache": 0.00575074
+            }
+          },
+          "calls": 12,
+          "input": 127897,
+          "cached": 93286,
+          "output": 44908,
+          "usd_no_cache": 0.06281358000000001,
+          "usd_cache": 0.05441784
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__TtA2NJG",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-37",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 4,
+          "unknown_calls": 0,
+          "harbor_input": 746306,
+          "harbor_output": 90526,
+          "roles": {
+            "reader": {
+              "calls": 8,
+              "input": 151038,
+              "cached": 114907,
+              "output": 18853,
+              "usd_no_cache": 0.039998320000000004,
+              "usd_cache": 0.02965669
+            },
+            "solver": {
+              "calls": 27,
+              "input": 492332,
+              "cached": 444546,
+              "output": 46227,
+              "usd_no_cache": 0.11515348,
+              "usd_cache": 0.07514434
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 39856,
+              "cached": 22929,
+              "output": 10641,
+              "usd_no_cache": 0.01622084,
+              "usd_cache": 0.01415723
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22813,
+              "cached": 13330,
+              "output": 9823,
+              "usd_no_cache": 0.01301682,
+              "usd_cache": 0.01181712
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7324,
+              "cached": 5971,
+              "output": 3895,
+              "usd_no_cache": 0.00492036,
+              "usd_cache": 0.00438297
+            },
+            "compaction": {
+              "calls": 1,
+              "input": 32943,
+              "cached": 30623,
+              "output": 1087,
+              "usd_no_cache": 0.005699020000000001,
+              "usd_cache": 0.00294295
+            }
+          },
+          "calls": 42,
+          "input": 746306,
+          "cached": 632306,
+          "output": 90526,
+          "usd_no_cache": 0.19500884000000002,
+          "usd_cache": 0.1381013
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__URV4kzn",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-85",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 299638,
+          "harbor_output": 56260,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 31322,
+              "cached": 20144,
+              "output": 3253,
+              "usd_no_cache": 0.00763808,
+              "usd_cache": 0.00582512
+            },
+            "solver": {
+              "calls": 12,
+              "input": 200927,
+              "cached": 180112,
+              "output": 26831,
+              "usd_no_cache": 0.05496078,
+              "usd_cache": 0.0387507
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 24378,
+              "cached": 14048,
+              "output": 8609,
+              "usd_no_cache": 0.01202192,
+              "usd_cache": 0.0107576
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21545,
+              "cached": 12326,
+              "output": 8986,
+              "usd_no_cache": 0.0120023,
+              "usd_cache": 0.01089296
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21466,
+              "cached": 12289,
+              "output": 8581,
+              "usd_no_cache": 0.011586240000000001,
+              "usd_cache": 0.01048023
+            }
+          },
+          "calls": 22,
+          "input": 299638,
+          "cached": 238919,
+          "output": 56260,
+          "usd_no_cache": 0.09820932,
+          "usd_cache": 0.07670661
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__Vmu58CG",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-80",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 300616,
+          "harbor_output": 65057,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 31310,
+              "cached": 20213,
+              "output": 9154,
+              "usd_no_cache": 0.013537399999999998,
+              "usd_cache": 0.01171823
+            },
+            "solver": {
+              "calls": 15,
+              "input": 214564,
+              "cached": 195033,
+              "output": 34147,
+              "usd_no_cache": 0.06418596,
+              "usd_cache": 0.04663299
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 16042,
+              "cached": 7465,
+              "output": 7208,
+              "usd_no_cache": 0.00945388,
+              "usd_cache": 0.00878203
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22900,
+              "cached": 13241,
+              "output": 9117,
+              "usd_no_cache": 0.012323,
+              "usd_cache": 0.01113131
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 15800,
+              "cached": 13205,
+              "output": 5431,
+              "usd_no_cache": 0.0076430000000000005,
+              "usd_cache": 0.00645455
+            }
+          },
+          "calls": 24,
+          "input": 300616,
+          "cached": 249157,
+          "output": 65057,
+          "usd_no_cache": 0.10714324,
+          "usd_cache": 0.08471911
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__W8uuBVn",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-33",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 208568,
+          "harbor_output": 33153,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10113,
+              "cached": 0,
+              "output": 1642,
+              "usd_no_cache": 0.00305782,
+              "usd_cache": 0.00305782
+            },
+            "solver": {
+              "calls": 13,
+              "input": 176374,
+              "cached": 159767,
+              "output": 17692,
+              "usd_no_cache": 0.042384359999999996,
+              "usd_cache": 0.028005330000000002
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7412,
+              "cached": 0,
+              "output": 4361,
+              "usd_no_cache": 0.0053986799999999995,
+              "usd_cache": 0.0053986799999999995
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7354,
+              "cached": 5868,
+              "output": 3180,
+              "usd_no_cache": 0.004209559999999999,
+              "usd_cache": 0.00368144
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7315,
+              "cached": 5872,
+              "output": 6278,
+              "usd_no_cache": 0.0073021,
+              "usd_cache": 0.006773619999999999
+            }
+          },
+          "calls": 17,
+          "input": 208568,
+          "cached": 171507,
+          "output": 33153,
+          "usd_no_cache": 0.062352519999999995,
+          "usd_cache": 0.04691689
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__XMwJifS",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-73",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 142488,
+          "harbor_output": 41870,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20125,
+              "cached": 9964,
+              "output": 3761,
+              "usd_no_cache": 0.0065785,
+              "usd_cache": 0.00568174
+            },
+            "solver": {
+              "calls": 5,
+              "input": 58669,
+              "cached": 48347,
+              "output": 12282,
+              "usd_no_cache": 0.02049566,
+              "usd_cache": 0.01614443
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21331,
+              "cached": 6622,
+              "output": 8332,
+              "usd_no_cache": 0.01131834,
+              "usd_cache": 0.01072236
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21215,
+              "cached": 12045,
+              "output": 8718,
+              "usd_no_cache": 0.0116881,
+              "usd_cache": 0.01060405
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21148,
+              "cached": 12008,
+              "output": 8777,
+              "usd_no_cache": 0.01173772,
+              "usd_cache": 0.010657
+            }
+          },
+          "calls": 13,
+          "input": 142488,
+          "cached": 88986,
+          "output": 41870,
+          "usd_no_cache": 0.061818319999999996,
+          "usd_cache": 0.05380958
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__Xmboqtt",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-7",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 259523,
+          "harbor_output": 48175,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10040,
+              "cached": 0,
+              "output": 1186,
+              "usd_no_cache": 0.0025916000000000003,
+              "usd_cache": 0.0025916000000000003
+            },
+            "solver": {
+              "calls": 12,
+              "input": 184524,
+              "cached": 164252,
+              "output": 19853,
+              "usd_no_cache": 0.04568636,
+              "usd_cache": 0.03090368
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21756,
+              "cached": 6835,
+              "output": 8853,
+              "usd_no_cache": 0.01189884,
+              "usd_cache": 0.011283689999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21641,
+              "cached": 12385,
+              "output": 9525,
+              "usd_no_cache": 0.012554739999999998,
+              "usd_cache": 0.011440089999999998
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21562,
+              "cached": 12349,
+              "output": 8758,
+              "usd_no_cache": 0.011776680000000001,
+              "usd_cache": 0.010665270000000001
+            }
+          },
+          "calls": 19,
+          "input": 259523,
+          "cached": 195821,
+          "output": 48175,
+          "usd_no_cache": 0.08450822000000001,
+          "usd_cache": 0.06688432999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__Y9JfKKD",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-67",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 4,
+          "unknown_calls": 0,
+          "harbor_input": 256003,
+          "harbor_output": 55181,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10112,
+              "cached": 0,
+              "output": 1475,
+              "usd_no_cache": 0.00289068,
+              "usd_cache": 0.00289068
+            },
+            "solver": {
+              "calls": 10,
+              "input": 163085,
+              "cached": 144171,
+              "output": 18152,
+              "usd_no_cache": 0.040983900000000004,
+              "usd_cache": 0.02800851
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 38635,
+              "cached": 22235,
+              "output": 10145,
+              "usd_no_cache": 0.015553899999999999,
+              "usd_cache": 0.013552749999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22119,
+              "cached": 12784,
+              "output": 9409,
+              "usd_no_cache": 0.012505659999999998,
+              "usd_cache": 0.0113551
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 22052,
+              "cached": 12748,
+              "output": 16000,
+              "usd_no_cache": 0.01908728,
+              "usd_cache": 0.01793996
+            }
+          },
+          "calls": 18,
+          "input": 256003,
+          "cached": 191938,
+          "output": 55181,
+          "usd_no_cache": 0.09102142,
+          "usd_cache": 0.07374700000000001
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__YFbeM4D",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-72",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 212031,
+          "harbor_output": 61037,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10035,
+              "cached": 0,
+              "output": 2177,
+              "usd_no_cache": 0.0035819000000000003,
+              "usd_cache": 0.0035819000000000003
+            },
+            "solver": {
+              "calls": 11,
+              "input": 141458,
+              "cached": 126664,
+              "output": 38134,
+              "usd_no_cache": 0.05793812,
+              "usd_cache": 0.04653836
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 15730,
+              "cached": 7350,
+              "output": 6495,
+              "usd_no_cache": 0.0086972,
+              "usd_cache": 0.0080357
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22671,
+              "cached": 13078,
+              "output": 9065,
+              "usd_no_cache": 0.01223894,
+              "usd_cache": 0.01106192
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 22137,
+              "cached": 20418,
+              "output": 5166,
+              "usd_no_cache": 0.00826518,
+              "usd_cache": 0.00642756
+            }
+          },
+          "calls": 19,
+          "input": 212031,
+          "cached": 167510,
+          "output": 61037,
+          "usd_no_cache": 0.09072134,
+          "usd_cache": 0.07564544
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__ZZ7uTnc",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-40",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 308521,
+          "harbor_output": 46442,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10108,
+              "cached": 0,
+              "output": 1688,
+              "usd_no_cache": 0.00310312,
+              "usd_cache": 0.00310312
+            },
+            "solver": {
+              "calls": 13,
+              "input": 213880,
+              "cached": 192281,
+              "output": 20463,
+              "usd_no_cache": 0.0504062,
+              "usd_cache": 0.03310091
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 16276,
+              "cached": 7651,
+              "output": 6253,
+              "usd_no_cache": 0.00853164,
+              "usd_cache": 0.00784305
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 26128,
+              "cached": 22573,
+              "output": 9396,
+              "usd_no_cache": 0.01305392,
+              "usd_cache": 0.01102235
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 5,
+              "input": 42129,
+              "cached": 37802,
+              "output": 8642,
+              "usd_no_cache": 0.01454006,
+              "usd_cache": 0.011137880000000001
+            }
+          },
+          "calls": 24,
+          "input": 308521,
+          "cached": 260307,
+          "output": 46442,
+          "usd_no_cache": 0.08963494,
+          "usd_cache": 0.06620731
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__ZffF9k7",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-100",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 154178,
+          "harbor_output": 36473,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20907,
+              "cached": 10036,
+              "output": 2632,
+              "usd_no_cache": 0.00555898,
+              "usd_cache": 0.00465574
+            },
+            "solver": {
+              "calls": 7,
+              "input": 82545,
+              "cached": 71291,
+              "output": 9747,
+              "usd_no_cache": 0.021303299999999997,
+              "usd_cache": 0.014887109999999999
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21993,
+              "cached": 6953,
+              "output": 9028,
+              "usd_no_cache": 0.01210702,
+              "usd_cache": 0.01148125
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21877,
+              "cached": 12580,
+              "output": 9055,
+              "usd_no_cache": 0.012117779999999998,
+              "usd_cache": 0.010985579999999998
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6856,
+              "cached": 5688,
+              "output": 6011,
+              "usd_no_cache": 0.00697084,
+              "usd_cache": 0.00645892
+            }
+          },
+          "calls": 14,
+          "input": 154178,
+          "cached": 106548,
+          "output": 36473,
+          "usd_no_cache": 0.05805791999999999,
+          "usd_cache": 0.0484686
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__ZwYd3gA",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-52",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 337925,
+          "harbor_output": 68980,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10110,
+              "cached": 0,
+              "output": 2694,
+              "usd_no_cache": 0.0041094,
+              "usd_cache": 0.0041094
+            },
+            "solver": {
+              "calls": 14,
+              "input": 254514,
+              "cached": 230073,
+              "output": 43579,
+              "usd_no_cache": 0.07921096,
+              "usd_cache": 0.05850439
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 40802,
+              "cached": 23629,
+              "output": 10361,
+              "usd_no_cache": 0.01607328,
+              "usd_cache": 0.01394667
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 16282,
+              "cached": 13775,
+              "output": 5471,
+              "usd_no_cache": 0.0077504800000000006,
+              "usd_cache": 0.00651073
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 16217,
+              "cached": 13740,
+              "output": 6875,
+              "usd_no_cache": 0.00914538,
+              "usd_cache": 0.00790878
+            }
+          },
+          "calls": 22,
+          "input": 337925,
+          "cached": 281217,
+          "output": 68980,
+          "usd_no_cache": 0.11628949999999999,
+          "usd_cache": 0.09097997000000001
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__aNXVXfN",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-69",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 271817,
+          "harbor_output": 49035,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20455,
+              "cached": 10112,
+              "output": 1729,
+              "usd_no_cache": 0.0045927,
+              "usd_cache": 0.00368262
+            },
+            "solver": {
+              "calls": 12,
+              "input": 195935,
+              "cached": 174602,
+              "output": 24411,
+              "usd_no_cache": 0.051841899999999996,
+              "usd_cache": 0.03612772
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 16013,
+              "cached": 7559,
+              "output": 7930,
+              "usd_no_cache": 0.01017182,
+              "usd_cache": 0.00949151
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 16403,
+              "cached": 13452,
+              "output": 6424,
+              "usd_no_cache": 0.00872042,
+              "usd_cache": 0.00750974
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 23011,
+              "cached": 13417,
+              "output": 8541,
+              "usd_no_cache": 0.01176254,
+              "usd_cache": 0.01055501
+            }
+          },
+          "calls": 20,
+          "input": 271817,
+          "cached": 219142,
+          "output": 49035,
+          "usd_no_cache": 0.08708938,
+          "usd_cache": 0.0673666
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__aiSpEL8",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-52",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 154830,
+          "harbor_output": 37280,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9969,
+              "cached": 0,
+              "output": 1517,
+              "usd_no_cache": 0.00291266,
+              "usd_cache": 0.00291266
+            },
+            "solver": {
+              "calls": 11,
+              "input": 118192,
+              "cached": 105022,
+              "output": 25683,
+              "usd_no_cache": 0.04222988,
+              "usd_cache": 0.0327779
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 13842,
+              "cached": 6491,
+              "output": 3774,
+              "usd_no_cache": 0.00571188,
+              "usd_cache": 0.00512769
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6433,
+              "cached": 5470,
+              "output": 3464,
+              "usd_no_cache": 0.00436462,
+              "usd_cache": 0.00387232
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6394,
+              "cached": 5471,
+              "output": 2842,
+              "usd_no_cache": 0.00373716,
+              "usd_cache": 0.00324477
+            }
+          },
+          "calls": 16,
+          "input": 154830,
+          "cached": 122454,
+          "output": 37280,
+          "usd_no_cache": 0.0589562,
+          "usd_cache": 0.04793534
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__amwJkfs",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-11",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 4,
+          "unknown_calls": 0,
+          "harbor_input": 292615,
+          "harbor_output": 53591,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 39506,
+              "cached": 21612,
+              "output": 9249,
+              "usd_no_cache": 0.01477984,
+              "usd_cache": 0.01283476
+            },
+            "solver": {
+              "calls": 10,
+              "input": 183198,
+              "cached": 158965,
+              "output": 17619,
+              "usd_no_cache": 0.04326672,
+              "usd_cache": 0.02895987
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 23407,
+              "cached": 7660,
+              "output": 9084,
+              "usd_no_cache": 0.01236098,
+              "usd_cache": 0.01167158
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 23291,
+              "cached": 13495,
+              "output": 8755,
+              "usd_no_cache": 0.012015739999999999,
+              "usd_cache": 0.010801189999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 23213,
+              "cached": 13460,
+              "output": 8884,
+              "usd_no_cache": 0.01213382,
+              "usd_cache": 0.010922419999999999
+            }
+          },
+          "calls": 19,
+          "input": 292615,
+          "cached": 215192,
+          "output": 53591,
+          "usd_no_cache": 0.0945571,
+          "usd_cache": 0.07518981999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__bHL6Bdi",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-8",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 190089,
+          "harbor_output": 47855,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10038,
+              "cached": 0,
+              "output": 1935,
+              "usd_no_cache": 0.00334032,
+              "usd_cache": 0.00334032
+            },
+            "solver": {
+              "calls": 9,
+              "input": 126107,
+              "cached": 108934,
+              "output": 24552,
+              "usd_no_cache": 0.04220698,
+              "usd_cache": 0.03240292
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21991,
+              "cached": 6952,
+              "output": 8893,
+              "usd_no_cache": 0.01197174,
+              "usd_cache": 0.01134606
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6894,
+              "cached": 5642,
+              "output": 3369,
+              "usd_no_cache": 0.00433416,
+              "usd_cache": 0.00382638
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 25059,
+              "cached": 20488,
+              "output": 9106,
+              "usd_no_cache": 0.012614259999999999,
+              "usd_cache": 0.01077034
+            }
+          },
+          "calls": 16,
+          "input": 190089,
+          "cached": 142016,
+          "output": 47855,
+          "usd_no_cache": 0.07446746,
+          "usd_cache": 0.06168602
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__cpwCTyQ",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-76",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 207336,
+          "harbor_output": 48829,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 28123,
+              "cached": 9966,
+              "output": 9098,
+              "usd_no_cache": 0.01303522,
+              "usd_cache": 0.012138280000000001
+            },
+            "solver": {
+              "calls": 9,
+              "input": 121548,
+              "cached": 106671,
+              "output": 15847,
+              "usd_no_cache": 0.03286372,
+              "usd_cache": 0.02326333
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21661,
+              "cached": 6787,
+              "output": 8952,
+              "usd_no_cache": 0.01198454,
+              "usd_cache": 0.01137371
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21545,
+              "cached": 12252,
+              "output": 8745,
+              "usd_no_cache": 0.011761299999999999,
+              "usd_cache": 0.010658619999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 14459,
+              "cached": 12215,
+              "output": 6187,
+              "usd_no_cache": 0.00821126,
+              "usd_cache": 0.00711191
+            }
+          },
+          "calls": 17,
+          "input": 207336,
+          "cached": 147891,
+          "output": 48829,
+          "usd_no_cache": 0.07785604,
+          "usd_cache": 0.06454585
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__dvEVaeb",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-46",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 264422,
+          "harbor_output": 62293,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 28415,
+              "cached": 10112,
+              "output": 9355,
+              "usd_no_cache": 0.013333099999999999,
+              "usd_cache": 0.01242302
+            },
+            "solver": {
+              "calls": 15,
+              "input": 188072,
+              "cached": 171477,
+              "output": 33472,
+              "usd_no_cache": 0.05980208000000001,
+              "usd_cache": 0.04436915
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 23539,
+              "cached": 7726,
+              "output": 8899,
+              "usd_no_cache": 0.012194459999999999,
+              "usd_cache": 0.011499119999999998
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 16767,
+              "cached": 13627,
+              "output": 6485,
+              "usd_no_cache": 0.008832379999999999,
+              "usd_cache": 0.007605949999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7629,
+              "cached": 5963,
+              "output": 4082,
+              "usd_no_cache": 0.00515006,
+              "usd_cache": 0.00461339
+            }
+          },
+          "calls": 22,
+          "input": 264422,
+          "cached": 208905,
+          "output": 62293,
+          "usd_no_cache": 0.09931208,
+          "usd_cache": 0.08051063
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__fUuSJNY",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-66",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 242046,
+          "harbor_output": 46683,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10115,
+              "cached": 0,
+              "output": 2153,
+              "usd_no_cache": 0.0035691,
+              "usd_cache": 0.0035691
+            },
+            "solver": {
+              "calls": 10,
+              "input": 162270,
+              "cached": 141765,
+              "output": 23679,
+              "usd_no_cache": 0.0463968,
+              "usd_cache": 0.03363795
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7472,
+              "cached": 0,
+              "output": 2553,
+              "usd_no_cache": 0.0035990799999999997,
+              "usd_cache": 0.0035990799999999997
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 39353,
+              "cached": 28770,
+              "output": 9604,
+              "usd_no_cache": 0.015113419999999999,
+              "usd_cache": 0.01252412
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 22836,
+              "cached": 13221,
+              "output": 8694,
+              "usd_no_cache": 0.01189104,
+              "usd_cache": 0.01070115
+            }
+          },
+          "calls": 17,
+          "input": 242046,
+          "cached": 183756,
+          "output": 46683,
+          "usd_no_cache": 0.08056944,
+          "usd_cache": 0.0640314
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__fbwnwNg",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-7",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 273397,
+          "harbor_output": 49277,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20589,
+              "cached": 9964,
+              "output": 1934,
+              "usd_no_cache": 0.00481646,
+              "usd_cache": 0.0039197
+            },
+            "solver": {
+              "calls": 15,
+              "input": 209875,
+              "cached": 192262,
+              "output": 30325,
+              "usd_no_cache": 0.0597075,
+              "usd_cache": 0.04240392
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21753,
+              "cached": 6833,
+              "output": 8684,
+              "usd_no_cache": 0.011729419999999999,
+              "usd_cache": 0.01111445
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6775,
+              "cached": 5562,
+              "output": 3490,
+              "usd_no_cache": 0.0044385,
+              "usd_cache": 0.00393792
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 14405,
+              "cached": 12300,
+              "output": 4844,
+              "usd_no_cache": 0.006860699999999999,
+              "usd_cache": 0.0057537
+            }
+          },
+          "calls": 22,
+          "input": 273397,
+          "cached": 226921,
+          "output": 49277,
+          "usd_no_cache": 0.08755257999999999,
+          "usd_cache": 0.06712968999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__fjyJSNa",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-2",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 151786,
+          "harbor_output": 39416,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10033,
+              "cached": 0,
+              "output": 1402,
+              "usd_no_cache": 0.00280662,
+              "usd_cache": 0.00280662
+            },
+            "solver": {
+              "calls": 8,
+              "input": 91089,
+              "cached": 80220,
+              "output": 14248,
+              "usd_no_cache": 0.027000459999999997,
+              "usd_cache": 0.01978066
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 6960,
+              "cached": 0,
+              "output": 6018,
+              "usd_no_cache": 0.0069924,
+              "usd_cache": 0.0069924
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21891,
+              "cached": 12600,
+              "output": 8898,
+              "usd_no_cache": 0.01196274,
+              "usd_cache": 0.01082874
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21813,
+              "cached": 12564,
+              "output": 8850,
+              "usd_no_cache": 0.01190382,
+              "usd_cache": 0.010773060000000001
+            }
+          },
+          "calls": 14,
+          "input": 151786,
+          "cached": 105384,
+          "output": 39416,
+          "usd_no_cache": 0.06066604,
+          "usd_cache": 0.05118148
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__frPLKmr",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-50",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 314703,
+          "harbor_output": 59508,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20469,
+              "cached": 10116,
+              "output": 6948,
+              "usd_no_cache": 0.00981366,
+              "usd_cache": 0.00890322
+            },
+            "solver": {
+              "calls": 14,
+              "input": 207460,
+              "cached": 186172,
+              "output": 24529,
+              "usd_no_cache": 0.0535734,
+              "usd_cache": 0.03681792
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22387,
+              "cached": 7150,
+              "output": 8955,
+              "usd_no_cache": 0.01208918,
+              "usd_cache": 0.01144568
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 26091,
+              "cached": 21337,
+              "output": 9315,
+              "usd_no_cache": 0.01296774,
+              "usd_cache": 0.01104741
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 38296,
+              "cached": 27939,
+              "output": 9761,
+              "usd_no_cache": 0.01512244,
+              "usd_cache": 0.01260793
+            }
+          },
+          "calls": 24,
+          "input": 314703,
+          "cached": 252714,
+          "output": 59508,
+          "usd_no_cache": 0.10356641999999999,
+          "usd_cache": 0.08082216
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__hJAoMhn",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-30",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 197645,
+          "harbor_output": 33234,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10112,
+              "cached": 0,
+              "output": 2575,
+              "usd_no_cache": 0.00399068,
+              "usd_cache": 0.00399068
+            },
+            "solver": {
+              "calls": 11,
+              "input": 153025,
+              "cached": 136466,
+              "output": 16396,
+              "usd_no_cache": 0.037819500000000006,
+              "usd_cache": 0.02553756
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21375,
+              "cached": 6644,
+              "output": 8776,
+              "usd_no_cache": 0.0117685,
+              "usd_cache": 0.01117054
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6586,
+              "cached": 5606,
+              "output": 2725,
+              "usd_no_cache": 0.00364704,
+              "usd_cache": 0.0031425
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6547,
+              "cached": 5608,
+              "output": 2762,
+              "usd_no_cache": 0.00367858,
+              "usd_cache": 0.0031738599999999997
+            }
+          },
+          "calls": 16,
+          "input": 197645,
+          "cached": 154324,
+          "output": 33234,
+          "usd_no_cache": 0.06090430000000001,
+          "usd_cache": 0.04701514
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__hao7uVM",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-46",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 146029,
+          "harbor_output": 36528,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9961,
+              "cached": 0,
+              "output": 2286,
+              "usd_no_cache": 0.00368054,
+              "usd_cache": 0.00368054
+            },
+            "solver": {
+              "calls": 7,
+              "input": 91793,
+              "cached": 76169,
+              "output": 13637,
+              "usd_no_cache": 0.02648802,
+              "usd_cache": 0.01963281
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7092,
+              "cached": 0,
+              "output": 4100,
+              "usd_no_cache": 0.005092879999999999,
+              "usd_cache": 0.005092879999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 15106,
+              "cached": 12512,
+              "output": 7187,
+              "usd_no_cache": 0.00930184,
+              "usd_cache": 0.00817576
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 22077,
+              "cached": 12475,
+              "output": 9318,
+              "usd_no_cache": 0.01240878,
+              "usd_cache": 0.011286029999999999
+            }
+          },
+          "calls": 13,
+          "input": 146029,
+          "cached": 101156,
+          "output": 36528,
+          "usd_no_cache": 0.05697206,
+          "usd_cache": 0.04786802
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__heRYxsn",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-12",
+          "reward": 0.0,
+          "exception": "BadRequestError",
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 1,
+          "harbor_input": 18314,
+          "harbor_output": 17906,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10113,
+              "cached": 0,
+              "output": 1522,
+              "usd_no_cache": 0.00293782,
+              "usd_cache": 0.00293782
+            },
+            "solver": {
+              "calls": 2,
+              "input": 8201,
+              "cached": 3096,
+              "output": 16384,
+              "usd_no_cache": 0.017532139999999998,
+              "usd_cache": 0.017253499999999998
+            }
+          },
+          "calls": 3,
+          "input": 18314,
+          "cached": 3096,
+          "output": 17906,
+          "usd_no_cache": 0.02046996,
+          "usd_cache": 0.02019132
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__iMDbwSQ",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-62",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": true,
+          "cut_off_calls": 5,
+          "unknown_calls": 0,
+          "harbor_input": 456538,
+          "harbor_output": 120878,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 47397,
+              "cached": 28257,
+              "output": 9731,
+              "usd_no_cache": 0.01636658,
+              "usd_cache": 0.013823450000000001
+            },
+            "solver": {
+              "calls": 14,
+              "input": 291545,
+              "cached": 259665,
+              "output": 82424,
+              "usd_no_cache": 0.1232403,
+              "usd_cache": 0.09987045
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 38750,
+              "cached": 22239,
+              "output": 10509,
+              "usd_no_cache": 0.015934,
+              "usd_cache": 0.013932489999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22135,
+              "cached": 12736,
+              "output": 9540,
+              "usd_no_cache": 0.0126389,
+              "usd_cache": 0.01149266
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 23041,
+              "cached": 20468,
+              "output": 7662,
+              "usd_no_cache": 0.01088774,
+              "usd_cache": 0.009045619999999999
+            },
+            "compaction": {
+              "calls": 1,
+              "input": 33670,
+              "cached": 31175,
+              "output": 1012,
+              "usd_no_cache": 0.0057258000000000005,
+              "usd_cache": 0.0029200500000000004
+            }
+          },
+          "calls": 26,
+          "input": 456538,
+          "cached": 374540,
+          "output": 120878,
+          "usd_no_cache": 0.18479331999999998,
+          "usd_cache": 0.15108472
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__iZK4rro",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-66",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 196078,
+          "harbor_output": 55989,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9967,
+              "cached": 0,
+              "output": 1473,
+              "usd_no_cache": 0.0028683800000000002,
+              "usd_cache": 0.0028683800000000002
+            },
+            "solver": {
+              "calls": 11,
+              "input": 118756,
+              "cached": 106539,
+              "output": 30995,
+              "usd_no_cache": 0.04762084,
+              "usd_cache": 0.038032329999999996
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 37594,
+              "cached": 21647,
+              "output": 10011,
+              "usd_no_cache": 0.015274159999999998,
+              "usd_cache": 0.01332593
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 23078,
+              "cached": 20313,
+              "output": 9352,
+              "usd_no_cache": 0.01258292,
+              "usd_cache": 0.010754749999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6683,
+              "cached": 5501,
+              "output": 4158,
+              "usd_no_cache": 0.00509362,
+              "usd_cache": 0.00459853
+            }
+          },
+          "calls": 19,
+          "input": 196078,
+          "cached": 154000,
+          "output": 55989,
+          "usd_no_cache": 0.08343992,
+          "usd_cache": 0.06957991999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__idj3sbg",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-81",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 227614,
+          "harbor_output": 58753,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10115,
+              "cached": 0,
+              "output": 2440,
+              "usd_no_cache": 0.0038561,
+              "usd_cache": 0.0038561
+            },
+            "solver": {
+              "calls": 10,
+              "input": 132062,
+              "cached": 115294,
+              "output": 26455,
+              "usd_no_cache": 0.04494368,
+              "usd_cache": 0.034567219999999996
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 23117,
+              "cached": 7515,
+              "output": 8992,
+              "usd_no_cache": 0.01222838,
+              "usd_cache": 0.011552030000000001
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 39385,
+              "cached": 28923,
+              "output": 9421,
+              "usd_no_cache": 0.0149349,
+              "usd_cache": 0.012331829999999998
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 22935,
+              "cached": 13346,
+              "output": 11445,
+              "usd_no_cache": 0.0146559,
+              "usd_cache": 0.01345476
+            }
+          },
+          "calls": 18,
+          "input": 227614,
+          "cached": 165078,
+          "output": 58753,
+          "usd_no_cache": 0.09061896,
+          "usd_cache": 0.07576194
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__iivCY78",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-79",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 4,
+          "unknown_calls": 0,
+          "harbor_input": 371200,
+          "harbor_output": 98229,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 28264,
+              "cached": 10036,
+              "output": 9444,
+              "usd_no_cache": 0.01340096,
+              "usd_cache": 0.01249772
+            },
+            "solver": {
+              "calls": 17,
+              "input": 271241,
+              "cached": 249295,
+              "output": 64765,
+              "usd_no_cache": 0.10273874000000001,
+              "usd_cache": 0.08030219000000001
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 28366,
+              "cached": 15892,
+              "output": 8727,
+              "usd_no_cache": 0.01269824,
+              "usd_cache": 0.01126796
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7319,
+              "cached": 5779,
+              "output": 4613,
+              "usd_no_cache": 0.00563766,
+              "usd_cache": 0.00511755
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 4,
+              "input": 36010,
+              "cached": 30255,
+              "output": 10680,
+              "usd_no_cache": 0.0157214,
+              "usd_cache": 0.01299845
+            }
+          },
+          "calls": 27,
+          "input": 371200,
+          "cached": 311257,
+          "output": 98229,
+          "usd_no_cache": 0.150197,
+          "usd_cache": 0.12218387000000001
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__jmiVhg8",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-86",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 202768,
+          "harbor_output": 44737,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10110,
+              "cached": 0,
+              "output": 7421,
+              "usd_no_cache": 0.0088364,
+              "usd_cache": 0.0088364
+            },
+            "solver": {
+              "calls": 9,
+              "input": 151393,
+              "cached": 131564,
+              "output": 23331,
+              "usd_no_cache": 0.04452602,
+              "usd_cache": 0.032685259999999994
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7781,
+              "cached": 0,
+              "output": 2893,
+              "usd_no_cache": 0.00398234,
+              "usd_cache": 0.00398234
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 25800,
+              "cached": 22247,
+              "output": 8728,
+              "usd_no_cache": 0.01234,
+              "usd_cache": 0.01033777
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7684,
+              "cached": 5987,
+              "output": 2364,
+              "usd_no_cache": 0.00343976,
+              "usd_cache": 0.00290093
+            }
+          },
+          "calls": 15,
+          "input": 202768,
+          "cached": 159798,
+          "output": 44737,
+          "usd_no_cache": 0.07312452,
+          "usd_cache": 0.058742699999999995
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__jwZFotS",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-88",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 283737,
+          "harbor_output": 49563,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10036,
+              "cached": 0,
+              "output": 1447,
+              "usd_no_cache": 0.00285204,
+              "usd_cache": 0.00285204
+            },
+            "solver": {
+              "calls": 13,
+              "input": 213318,
+              "cached": 192304,
+              "output": 25876,
+              "usd_no_cache": 0.05574052,
+              "usd_cache": 0.03843316
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7629,
+              "cached": 0,
+              "output": 3529,
+              "usd_no_cache": 0.00459706,
+              "usd_cache": 0.00459706
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 29603,
+              "cached": 22382,
+              "output": 9355,
+              "usd_no_cache": 0.013499419999999998,
+              "usd_cache": 0.011485039999999998
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 23151,
+              "cached": 13481,
+              "output": 9356,
+              "usd_no_cache": 0.01259714,
+              "usd_cache": 0.011383850000000001
+            }
+          },
+          "calls": 20,
+          "input": 283737,
+          "cached": 228167,
+          "output": 49563,
+          "usd_no_cache": 0.08928617999999999,
+          "usd_cache": 0.06875115
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__kRNhV6Q",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-54",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 209080,
+          "harbor_output": 54575,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10113,
+              "cached": 0,
+              "output": 1885,
+              "usd_no_cache": 0.0033008200000000003,
+              "usd_cache": 0.0033008200000000003
+            },
+            "solver": {
+              "calls": 10,
+              "input": 168098,
+              "cached": 144872,
+              "output": 37741,
+              "usd_no_cache": 0.06127472,
+              "usd_cache": 0.04823624
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7566,
+              "cached": 0,
+              "output": 3336,
+              "usd_no_cache": 0.00439524,
+              "usd_cache": 0.00439524
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7508,
+              "cached": 5961,
+              "output": 4666,
+              "usd_no_cache": 0.00571712,
+              "usd_cache": 0.00518063
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 15795,
+              "cached": 13434,
+              "output": 6947,
+              "usd_no_cache": 0.009158300000000001,
+              "usd_cache": 0.00794924
+            }
+          },
+          "calls": 15,
+          "input": 209080,
+          "cached": 164267,
+          "output": 54575,
+          "usd_no_cache": 0.0838462,
+          "usd_cache": 0.06906217
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__kb5TXcf",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-16",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 197132,
+          "harbor_output": 45976,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 47345,
+              "cached": 28417,
+              "output": 9345,
+              "usd_no_cache": 0.0159733,
+              "usd_cache": 0.01341577
+            },
+            "solver": {
+              "calls": 8,
+              "input": 105728,
+              "cached": 90355,
+              "output": 16145,
+              "usd_no_cache": 0.030946920000000003,
+              "usd_cache": 0.02281497
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22407,
+              "cached": 7160,
+              "output": 9255,
+              "usd_no_cache": 0.01239198,
+              "usd_cache": 0.01174758
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7102,
+              "cached": 5730,
+              "output": 5265,
+              "usd_no_cache": 0.00625928,
+              "usd_cache": 0.00574358
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 14550,
+              "cached": 12796,
+              "output": 5966,
+              "usd_no_cache": 0.008003,
+              "usd_cache": 0.00685136
+            }
+          },
+          "calls": 16,
+          "input": 197132,
+          "cached": 144458,
+          "output": 45976,
+          "usd_no_cache": 0.07357448,
+          "usd_cache": 0.060573260000000004
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__kpCpH3D",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-2",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 220575,
+          "harbor_output": 49469,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10113,
+              "cached": 0,
+              "output": 1595,
+              "usd_no_cache": 0.00301082,
+              "usd_cache": 0.00301082
+            },
+            "solver": {
+              "calls": 10,
+              "input": 148882,
+              "cached": 131826,
+              "output": 28386,
+              "usd_no_cache": 0.04922948,
+              "usd_cache": 0.03736514
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 39171,
+              "cached": 22571,
+              "output": 10278,
+              "usd_no_cache": 0.01576194,
+              "usd_cache": 0.01373055
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7184,
+              "cached": 5791,
+              "output": 4348,
+              "usd_no_cache": 0.005353759999999999,
+              "usd_cache": 0.00483257
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 15225,
+              "cached": 12939,
+              "output": 4862,
+              "usd_no_cache": 0.0069935,
+              "usd_cache": 0.00582899
+            }
+          },
+          "calls": 17,
+          "input": 220575,
+          "cached": 173127,
+          "output": 49469,
+          "usd_no_cache": 0.08034949999999999,
+          "usd_cache": 0.06476807
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__m6fGK3q",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-91",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 206313,
+          "harbor_output": 43153,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10041,
+              "cached": 0,
+              "output": 2009,
+              "usd_no_cache": 0.0034147400000000003,
+              "usd_cache": 0.0034147400000000003
+            },
+            "solver": {
+              "calls": 9,
+              "input": 128243,
+              "cached": 112373,
+              "output": 16100,
+              "usd_no_cache": 0.034054020000000004,
+              "usd_cache": 0.023940450000000002
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22437,
+              "cached": 7175,
+              "output": 8925,
+              "usd_no_cache": 0.01206618,
+              "usd_cache": 0.011420429999999999
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7117,
+              "cached": 5770,
+              "output": 6208,
+              "usd_no_cache": 0.00720438,
+              "usd_cache": 0.00668508
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 38475,
+              "cached": 28016,
+              "output": 9911,
+              "usd_no_cache": 0.0152975,
+              "usd_cache": 0.012776059999999999
+            }
+          },
+          "calls": 16,
+          "input": 206313,
+          "cached": 153334,
+          "output": 43153,
+          "usd_no_cache": 0.07203682,
+          "usd_cache": 0.05823676
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__nw9jLps",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-56",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 233977,
+          "harbor_output": 68068,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 28271,
+              "cached": 10040,
+              "output": 9270,
+              "usd_no_cache": 0.013227939999999999,
+              "usd_cache": 0.01232434
+            },
+            "solver": {
+              "calls": 11,
+              "input": 157689,
+              "cached": 141590,
+              "output": 39503,
+              "usd_no_cache": 0.06157946,
+              "usd_cache": 0.048836359999999995
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 16818,
+              "cached": 7775,
+              "output": 7337,
+              "usd_no_cache": 0.00969152,
+              "usd_cache": 0.00899177
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 23521,
+              "cached": 13535,
+              "output": 9255,
+              "usd_no_cache": 0.01254794,
+              "usd_cache": 0.01132979
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7678,
+              "cached": 5821,
+              "output": 2703,
+              "usd_no_cache": 0.0037779199999999997,
+              "usd_cache": 0.0032540299999999998
+            }
+          },
+          "calls": 18,
+          "input": 233977,
+          "cached": 178761,
+          "output": 68068,
+          "usd_no_cache": 0.10082478,
+          "usd_cache": 0.08473628999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__ojDj3is",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-43",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 988978,
+          "harbor_output": 64163,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10036,
+              "cached": 0,
+              "output": 1899,
+              "usd_no_cache": 0.0033040400000000003,
+              "usd_cache": 0.0033040400000000003
+            },
+            "solver": {
+              "calls": 39,
+              "input": 892250,
+              "cached": 855509,
+              "output": 39022,
+              "usd_no_cache": 0.163937,
+              "usd_cache": 0.08694119
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 23542,
+              "cached": 7728,
+              "output": 9202,
+              "usd_no_cache": 0.01249788,
+              "usd_cache": 0.01180236
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7670,
+              "cached": 5871,
+              "output": 4584,
+              "usd_no_cache": 0.005657799999999999,
+              "usd_cache": 0.005129409999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 23349,
+              "cached": 13506,
+              "output": 8769,
+              "usd_no_cache": 0.01203786,
+              "usd_cache": 0.01082232
+            },
+            "compaction": {
+              "calls": 1,
+              "input": 32131,
+              "cached": 28912,
+              "output": 687,
+              "usd_no_cache": 0.00518534,
+              "usd_cache": 0.0025832600000000004
+            }
+          },
+          "calls": 46,
+          "input": 988978,
+          "cached": 911526,
+          "output": 64163,
+          "usd_no_cache": 0.20261992,
+          "usd_cache": 0.12058258
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__qBm5Hj2",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-60",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 312026,
+          "harbor_output": 50424,
+          "roles": {
+            "reader": {
+              "calls": 4,
+              "input": 68391,
+              "cached": 49362,
+              "output": 5455,
+              "usd_no_cache": 0.01502974,
+              "usd_cache": 0.01058716
+            },
+            "solver": {
+              "calls": 14,
+              "input": 189691,
+              "cached": 171751,
+              "output": 22276,
+              "usd_no_cache": 0.04883274,
+              "usd_cache": 0.033375150000000006
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 23303,
+              "cached": 7602,
+              "output": 9067,
+              "usd_no_cache": 0.01232942,
+              "usd_cache": 0.011645240000000001
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7544,
+              "cached": 5998,
+              "output": 4682,
+              "usd_no_cache": 0.005738159999999999,
+              "usd_cache": 0.005198339999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 23097,
+              "cached": 13507,
+              "output": 8944,
+              "usd_no_cache": 0.012177579999999999,
+              "usd_cache": 0.010961949999999998
+            }
+          },
+          "calls": 23,
+          "input": 312026,
+          "cached": 248220,
+          "output": 50424,
+          "usd_no_cache": 0.09410763999999999,
+          "usd_cache": 0.07176784
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__qGDWCck",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-100",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 199404,
+          "harbor_output": 37204,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10112,
+              "cached": 0,
+              "output": 1380,
+              "usd_no_cache": 0.00279568,
+              "usd_cache": 0.00279568
+            },
+            "solver": {
+              "calls": 9,
+              "input": 159476,
+              "cached": 137244,
+              "output": 20386,
+              "usd_no_cache": 0.042712639999999996,
+              "usd_cache": 0.03036068
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7142,
+              "cached": 0,
+              "output": 4521,
+              "usd_no_cache": 0.00552088,
+              "usd_cache": 0.00552088
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 15629,
+              "cached": 12842,
+              "output": 7093,
+              "usd_no_cache": 0.00928106,
+              "usd_cache": 0.008125279999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7045,
+              "cached": 5761,
+              "output": 3824,
+              "usd_no_cache": 0.0048103,
+              "usd_cache": 0.00429181
+            }
+          },
+          "calls": 14,
+          "input": 199404,
+          "cached": 155847,
+          "output": 37204,
+          "usd_no_cache": 0.06512056,
+          "usd_cache": 0.05109433
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__r5WASiC",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-10",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 181281,
+          "harbor_output": 38811,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10037,
+              "cached": 0,
+              "output": 1332,
+              "usd_no_cache": 0.0027371799999999996,
+              "usd_cache": 0.0027371799999999996
+            },
+            "solver": {
+              "calls": 9,
+              "input": 115996,
+              "cached": 101338,
+              "output": 16171,
+              "usd_no_cache": 0.03241044,
+              "usd_cache": 0.023290019999999998
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 26154,
+              "cached": 15833,
+              "output": 9028,
+              "usd_no_cache": 0.012689559999999999,
+              "usd_cache": 0.01126459
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7179,
+              "cached": 5717,
+              "output": 4838,
+              "usd_no_cache": 0.00584306,
+              "usd_cache": 0.00532853
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 21915,
+              "cached": 20168,
+              "output": 7442,
+              "usd_no_cache": 0.0105101,
+              "usd_cache": 0.00869498
+            }
+          },
+          "calls": 17,
+          "input": 181281,
+          "cached": 143056,
+          "output": 38811,
+          "usd_no_cache": 0.06419034,
+          "usd_cache": 0.051315299999999994
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__sLiWVQS",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-16",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 392664,
+          "harbor_output": 42804,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9963,
+              "cached": 0,
+              "output": 1558,
+              "usd_no_cache": 0.00295282,
+              "usd_cache": 0.00295282
+            },
+            "solver": {
+              "calls": 20,
+              "input": 325630,
+              "cached": 306803,
+              "output": 18936,
+              "usd_no_cache": 0.0645242,
+              "usd_cache": 0.036911929999999996
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21596,
+              "cached": 6749,
+              "output": 9224,
+              "usd_no_cache": 0.01224744,
+              "usd_cache": 0.011640029999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21481,
+              "cached": 12178,
+              "output": 8916,
+              "usd_no_cache": 0.011923340000000001,
+              "usd_cache": 0.010827320000000001
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 13994,
+              "cached": 12141,
+              "output": 4170,
+              "usd_no_cache": 0.00612916,
+              "usd_cache": 0.00503647
+            }
+          },
+          "calls": 27,
+          "input": 392664,
+          "cached": 337871,
+          "output": 42804,
+          "usd_no_cache": 0.09777696000000001,
+          "usd_cache": 0.06736857
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__sr4XFTS",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-75",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 800412,
+          "harbor_output": 98865,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9961,
+              "cached": 0,
+              "output": 2346,
+              "usd_no_cache": 0.00374054,
+              "usd_cache": 0.00374054
+            },
+            "solver": {
+              "calls": 41,
+              "input": 698466,
+              "cached": 660900,
+              "output": 73001,
+              "usd_no_cache": 0.17078624,
+              "usd_cache": 0.11130524
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21625,
+              "cached": 6763,
+              "output": 9149,
+              "usd_no_cache": 0.0121765,
+              "usd_cache": 0.01156783
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 14424,
+              "cached": 12251,
+              "output": 4726,
+              "usd_no_cache": 0.006745360000000001,
+              "usd_cache": 0.00564277
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21431,
+              "cached": 12214,
+              "output": 8954,
+              "usd_no_cache": 0.01195434,
+              "usd_cache": 0.01085508
+            },
+            "compaction": {
+              "calls": 1,
+              "input": 34505,
+              "cached": 31956,
+              "output": 689,
+              "usd_no_cache": 0.005519700000000001,
+              "usd_cache": 0.00264366
+            }
+          },
+          "calls": 49,
+          "input": 800412,
+          "cached": 724084,
+          "output": 98865,
+          "usd_no_cache": 0.21092268,
+          "usd_cache": 0.14575512
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__tBCTzRA",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-99",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": true,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 735596,
+          "harbor_output": 116416,
+          "roles": {
+            "reader": {
+              "calls": 11,
+              "input": 271019,
+              "cached": 232158,
+              "output": 21224,
+              "usd_no_cache": 0.05916666,
+              "usd_cache": 0.038272440000000005
+            },
+            "solver": {
+              "calls": 20,
+              "input": 384880,
+              "cached": 351806,
+              "output": 71277,
+              "usd_no_cache": 0.1251602,
+              "usd_cache": 0.09349766
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7534,
+              "cached": 0,
+              "output": 7317,
+              "usd_no_cache": 0.008371759999999999,
+              "usd_cache": 0.008371759999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 23039,
+              "cached": 13438,
+              "output": 8761,
+              "usd_no_cache": 0.01198646,
+              "usd_cache": 0.01077704
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 16456,
+              "cached": 13404,
+              "output": 6879,
+              "usd_no_cache": 0.00918284,
+              "usd_cache": 0.00797648
+            },
+            "compaction": {
+              "calls": 1,
+              "input": 32668,
+              "cached": 31822,
+              "output": 958,
+              "usd_no_cache": 0.00553152,
+              "usd_cache": 0.0026675400000000004
+            }
+          },
+          "calls": 37,
+          "input": 735596,
+          "cached": 642628,
+          "output": 116416,
+          "usd_no_cache": 0.21939944,
+          "usd_cache": 0.16156292
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__tH3SrGw",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-34",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 205366,
+          "harbor_output": 36369,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9963,
+              "cached": 0,
+              "output": 1998,
+              "usd_no_cache": 0.00339282,
+              "usd_cache": 0.00339282
+            },
+            "solver": {
+              "calls": 11,
+              "input": 130439,
+              "cached": 117319,
+              "output": 13890,
+              "usd_no_cache": 0.03215146,
+              "usd_cache": 0.02159275
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 36963,
+              "cached": 21505,
+              "output": 9075,
+              "usd_no_cache": 0.01424982,
+              "usd_cache": 0.01231437
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21389,
+              "cached": 12181,
+              "output": 9122,
+              "usd_no_cache": 0.012116459999999999,
+              "usd_cache": 0.01102017
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6612,
+              "cached": 5532,
+              "output": 2284,
+              "usd_no_cache": 0.00320968,
+              "usd_cache": 0.0027118
+            }
+          },
+          "calls": 18,
+          "input": 205366,
+          "cached": 156537,
+          "output": 36369,
+          "usd_no_cache": 0.06512024,
+          "usd_cache": 0.05103191
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__thJqqT6",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-1-airline-cases-30",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 174323,
+          "harbor_output": 34278,
+          "roles": {
+            "reader": {
+              "calls": 4,
+              "input": 42052,
+              "cached": 30672,
+              "output": 9624,
+              "usd_no_cache": 0.015511279999999999,
+              "usd_cache": 0.0127508
+            },
+            "solver": {
+              "calls": 8,
+              "input": 111879,
+              "cached": 96538,
+              "output": 13336,
+              "usd_no_cache": 0.02899906,
+              "usd_cache": 0.020310639999999998
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 6849,
+              "cached": 0,
+              "output": 4007,
+              "usd_no_cache": 0.00496586,
+              "usd_cache": 0.00496586
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6791,
+              "cached": 5645,
+              "output": 4435,
+              "usd_no_cache": 0.00538574,
+              "usd_cache": 0.00487769
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6752,
+              "cached": 5647,
+              "output": 2876,
+              "usd_no_cache": 0.0038212800000000002,
+              "usd_cache": 0.00331305
+            }
+          },
+          "calls": 15,
+          "input": 174323,
+          "cached": 138502,
+          "output": 34278,
+          "usd_no_cache": 0.05868322,
+          "usd_cache": 0.046218039999999995
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__tnYqAeF",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-59",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 384209,
+          "harbor_output": 60921,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10113,
+              "cached": 0,
+              "output": 1768,
+              "usd_no_cache": 0.00318382,
+              "usd_cache": 0.00318382
+            },
+            "solver": {
+              "calls": 18,
+              "input": 315001,
+              "cached": 290297,
+              "output": 36894,
+              "usd_no_cache": 0.08099413999999999,
+              "usd_cache": 0.05486741
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 23457,
+              "cached": 7685,
+              "output": 9055,
+              "usd_no_cache": 0.01233898,
+              "usd_cache": 0.01164733
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 28050,
+              "cached": 22522,
+              "output": 9293,
+              "usd_no_cache": 0.013219999999999999,
+              "usd_cache": 0.01119302
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 7588,
+              "cached": 5893,
+              "output": 3911,
+              "usd_no_cache": 0.00497332,
+              "usd_cache": 0.004442949999999999
+            }
+          },
+          "calls": 25,
+          "input": 384209,
+          "cached": 326397,
+          "output": 60921,
+          "usd_no_cache": 0.11471026,
+          "usd_cache": 0.08533452999999999
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__trReJaa",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-39",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 201556,
+          "harbor_output": 52229,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 31669,
+              "cached": 20428,
+              "output": 8634,
+              "usd_no_cache": 0.01306766,
+              "usd_cache": 0.011229139999999999
+            },
+            "solver": {
+              "calls": 6,
+              "input": 74210,
+              "cached": 60245,
+              "output": 15299,
+              "usd_no_cache": 0.0256884,
+              "usd_cache": 0.020266350000000002
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 15710,
+              "cached": 7596,
+              "output": 7820,
+              "usd_no_cache": 0.0100194,
+              "usd_cache": 0.009335759999999999
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 40254,
+              "cached": 29169,
+              "output": 10712,
+              "usd_no_cache": 0.01634756,
+              "usd_cache": 0.01372235
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 39713,
+              "cached": 29107,
+              "output": 9764,
+              "usd_no_cache": 0.01532382,
+              "usd_cache": 0.01270419
+            }
+          },
+          "calls": 17,
+          "input": 201556,
+          "cached": 146545,
+          "output": 52229,
+          "usd_no_cache": 0.08044684,
+          "usd_cache": 0.06725779
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__vcnaVwe",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-13",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 170337,
+          "harbor_output": 39369,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20061,
+              "cached": 9962,
+              "output": 2714,
+              "usd_no_cache": 0.005522539999999999,
+              "usd_cache": 0.00462596
+            },
+            "solver": {
+              "calls": 7,
+              "input": 99350,
+              "cached": 83692,
+              "output": 14215,
+              "usd_no_cache": 0.028124000000000003,
+              "usd_cache": 0.02059172
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7010,
+              "cached": 0,
+              "output": 4274,
+              "usd_no_cache": 0.0052554,
+              "usd_cache": 0.0052554
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22003,
+              "cached": 12503,
+              "output": 9119,
+              "usd_no_cache": 0.01219942,
+              "usd_cache": 0.011074150000000001
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 21913,
+              "cached": 12466,
+              "output": 9047,
+              "usd_no_cache": 0.01211482,
+              "usd_cache": 0.01099288
+            }
+          },
+          "calls": 14,
+          "input": 170337,
+          "cached": 118623,
+          "output": 39369,
+          "usd_no_cache": 0.06321618000000001,
+          "usd_cache": 0.05254011
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__wKkCgUP",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-12",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 171713,
+          "harbor_output": 40641,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9963,
+              "cached": 0,
+              "output": 4208,
+              "usd_no_cache": 0.00560282,
+              "usd_cache": 0.00560282
+            },
+            "solver": {
+              "calls": 9,
+              "input": 125558,
+              "cached": 110978,
+              "output": 14575,
+              "usd_no_cache": 0.03215312,
+              "usd_cache": 0.0221651
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22217,
+              "cached": 7065,
+              "output": 8854,
+              "usd_no_cache": 0.01196438,
+              "usd_cache": 0.01132853
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7007,
+              "cached": 5665,
+              "output": 6162,
+              "usd_no_cache": 0.00714298,
+              "usd_cache": 0.00663313
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6968,
+              "cached": 5667,
+              "output": 6842,
+              "usd_no_cache": 0.00781752,
+              "usd_cache": 0.00730749
+            }
+          },
+          "calls": 14,
+          "input": 171713,
+          "cached": 129375,
+          "output": 40641,
+          "usd_no_cache": 0.06468082,
+          "usd_cache": 0.05303707
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__y8Y7Xtt",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-93",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 392141,
+          "harbor_output": 70109,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10111,
+              "cached": 0,
+              "output": 5356,
+              "usd_no_cache": 0.0067715399999999995,
+              "usd_cache": 0.0067715399999999995
+            },
+            "solver": {
+              "calls": 18,
+              "input": 313805,
+              "cached": 289854,
+              "output": 37291,
+              "usd_no_cache": 0.08122370000000001,
+              "usd_cache": 0.05513684
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 22837,
+              "cached": 7375,
+              "output": 9050,
+              "usd_no_cache": 0.01224718,
+              "usd_cache": 0.011583429999999999
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 22733,
+              "cached": 13201,
+              "output": 9518,
+              "usd_no_cache": 0.012700620000000001,
+              "usd_cache": 0.01151253
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 22655,
+              "cached": 13166,
+              "output": 8894,
+              "usd_no_cache": 0.012065699999999999,
+              "usd_cache": 0.01088076
+            }
+          },
+          "calls": 25,
+          "input": 392141,
+          "cached": 323596,
+          "output": 70109,
+          "usd_no_cache": 0.12500874,
+          "usd_cache": 0.0958851
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__yd5ZWHa",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-100",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 162940,
+          "harbor_output": 38218,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 47382,
+              "cached": 28133,
+              "output": 10027,
+              "usd_no_cache": 0.01666048,
+              "usd_cache": 0.01412851
+            },
+            "solver": {
+              "calls": 6,
+              "input": 71758,
+              "cached": 60876,
+              "output": 9994,
+              "usd_no_cache": 0.02004012,
+              "usd_cache": 0.01456128
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 14908,
+              "cached": 7006,
+              "output": 6043,
+              "usd_no_cache": 0.00813012,
+              "usd_cache": 0.00749958
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 21983,
+              "cached": 12548,
+              "output": 8627,
+              "usd_no_cache": 0.011704619999999999,
+              "usd_cache": 0.0105753
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6909,
+              "cached": 5602,
+              "output": 3527,
+              "usd_no_cache": 0.00449426,
+              "usd_cache": 0.00399008
+            }
+          },
+          "calls": 14,
+          "input": 162940,
+          "cached": 114165,
+          "output": 38218,
+          "usd_no_cache": 0.061029599999999996,
+          "usd_cache": 0.05075475
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__ywpUuLY",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-2-airline-cases-26",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 133729,
+          "harbor_output": 48831,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 10110,
+              "cached": 0,
+              "output": 1647,
+              "usd_no_cache": 0.0030624,
+              "usd_cache": 0.0030624
+            },
+            "solver": {
+              "calls": 8,
+              "input": 84672,
+              "cached": 74702,
+              "output": 30030,
+              "usd_no_cache": 0.04188408,
+              "usd_cache": 0.035160899999999995
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 7778,
+              "cached": 0,
+              "output": 3099,
+              "usd_no_cache": 0.0041879199999999995,
+              "usd_cache": 0.0041879199999999995
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 7720,
+              "cached": 5957,
+              "output": 5446,
+              "usd_no_cache": 0.006526799999999999,
+              "usd_cache": 0.005990669999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 23449,
+              "cached": 13642,
+              "output": 8609,
+              "usd_no_cache": 0.01189186,
+              "usd_cache": 0.01066408
+            }
+          },
+          "calls": 13,
+          "input": 133729,
+          "cached": 94301,
+          "output": 48831,
+          "usd_no_cache": 0.06755306,
+          "usd_cache": 0.059065969999999995
+        },
+        {
+          "trial": "deonticbench-direct-airline-airl__zUH4tZ2",
+          "task": "deonticbench-direct-airline-airline-cases-complexity-0-airline-cases-67",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 151066,
+          "harbor_output": 34534,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 9964,
+              "cached": 0,
+              "output": 2926,
+              "usd_no_cache": 0.0043209599999999996,
+              "usd_cache": 0.0043209599999999996
+            },
+            "solver": {
+              "calls": 8,
+              "input": 106162,
+              "cached": 91557,
+              "output": 16127,
+              "usd_no_cache": 0.03098968,
+              "usd_cache": 0.02274955
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 21591,
+              "cached": 6752,
+              "output": 9025,
+              "usd_no_cache": 0.012047740000000001,
+              "usd_cache": 0.01144006
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 6694,
+              "cached": 5545,
+              "output": 2891,
+              "usd_no_cache": 0.0038281599999999997,
+              "usd_cache": 0.0033291099999999997
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 6655,
+              "cached": 5547,
+              "output": 3565,
+              "usd_no_cache": 0.0044967,
+              "usd_cache": 0.00399747
+            }
+          },
+          "calls": 13,
+          "input": 151066,
+          "cached": 109401,
+          "output": 34534,
+          "usd_no_cache": 0.05568324,
+          "usd_cache": 0.04583715
+        }
+      ]
+    }
+  ]
+}

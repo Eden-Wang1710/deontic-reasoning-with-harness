@@ -838,5 +838,87 @@ for whether the parts work ✅:
 No trial had an exception, every trial has a verifier round, the answer file was written with
 `write_file` in all four trials (no failed write), and the cost per task is close to that of the
 terminus-2 version (§12.1). The full runs `kirasrvc-airline-run1` and `kirasrvc-uscis-run1`
-started on 2026-11-29, 20:53 UTC. Results are added here.
+started on 2026-11-29, 20:53 UTC (§12.4).
 
+### 12.4 Full runs of the terminus-kira version (2026-11-30) ✅
+
+`kirasrvc-airline-run1` (80 tasks, 8 at a time) and `kirasrvc-uscis-run1` (28 tasks, 4 at a
+time) ran together; USCIS-AAO ended at 04:57 UTC and Airline at 13:21 on the 30th, and the server
+was stopped when the second run ended. Two Airline trials ended with an exception (below) and are
+counted as wrong.
+
+| | Airline | USCIS-AAO |
+| --- | --- | --- |
+| Correct | 11/80 (13.8%, Wilson 95% 7.9% to 23.0%) | 13/28 (46.4%, 29.5% to 64.2%) |
+| Macro-F1 | | 0.464 |
+| terminus-2 version (§12.2) | 9/80 | 17/28, macro-F1 0.607 |
+| DAR paper: direct, terminus-2, KIRA | 0.14, 0.01, 0.01 | 0.48, 0.61, 0.72 |
+| Correct before the verifier's report | 5/80 | 17/28 |
+| Calls per task | 19.4 | 12.6 |
+| Output tokens per task | 52,122 | 26,428 |
+| Cost per task, no cache / with cache (cents) | 8.90 / 7.01 | 3.70 / 3.25 |
+| Dearest trial, no cache (cents) | 21.94 | 7.96 |
+
+- ✅ **Airline: the same picture as the terminus-2 version.** 11/80 against 9/80, both at the
+  paper's direct number and above the 0.01 of the paper's agent harnesses. Before the report 5
+  answers were right in both versions. After it 8 wrong answers became right and 2 right ones
+  wrong. The median relative error of the 78 graded answers goes from 10.7% to 4.8%, and the
+  share within 5% of the label from 27% to 51% (within 10%: 47% to 83%).
+
+  | Complexity | Tasks | Right before the report | Right at the end |
+  | --- | --- | --- | --- |
+  | 0 | 23 | 1 | 7 |
+  | 1 | 23 | 4 | 3 |
+  | 2 | 34 | 0 | 1 |
+
+- 🔶 On Airline the rubrics separate a little better here than in the terminus-2 version, on
+  five right answers only: FAIL on 2, 1 and 2 of the 5 answers that were right before the report
+  (section table, fact table, grounded reasoning) and on 57, 48 and 63 of the 73 wrong ones.
+- ✅ **USCIS-AAO: the verifier round lowered the result from 17/28 to 13/28.** 16 first reports
+  did not pass. After them 4 right answers were changed to wrong ones and no wrong answer became
+  right (7 right answers and 5 wrong ones were kept). The section table failed 9 of the 17
+  right answers and 3 of the 11 wrong ones; all 4 answers that flipped had a section table
+  FAIL. In the terminus-2 version the same reports changed no answer (§12.2): the two versions
+  have the same 17/28 before the report and differ in whether the solver gives way.
+- 🔶 **USCIS-AAO at macro-F1 0.464 is below every number of the paper** (0.48, 0.61, 0.72),
+  with an interval of 28 tasks that reaches 0.64. Final errors: 8 `Dismissed` cases answered
+  `Accepted`, 7 the other way.
+- 🔶 **Two Airline trials ended with `BadRequestError`** (`airline-cases-12` and
+  `airline-cases-49`, both complexity 2). In both, a solver reply was cut at the output limit of
+  16,384 tokens and the next request was rejected by the server with a JSON error
+  (`Unterminated string`, `Expecting value`). The likely cause is a tool call cut in the middle
+  of its arguments and sent back in the history; this is not confirmed, and about 19 other cut
+  solver replies in the run went through. No such exception in the other three runs of this
+  version (93 trials). Not fixed and not run again; the trials are in the denominator.
+- Two other Airline trials were stopped by the cost budget of 0.15 USD.
+- As in §12.2, more than half of the verifier's rubric runs on Airline had a reply cut at the
+  output limit (130 of 237; 30 of 84 on USCIS-AAO).
+- How the parts were used: the solver asked the reader again in 37 of 80 Airline trials and 17 of
+  28 USCIS-AAO trials (terminus-2 version: 12 and 1); the answer file was written with
+  `write_file` in 79 of 80 and 25 of 28 trials, no write failed; compaction ran 5 times on
+  Airline and never on USCIS-AAO.
+
+Cost per task by role, with cache (cents):
+
+| | Solver | Reader | Section table | Fact table | Grounded reasoning | Compaction |
+| --- | --- | --- | --- | --- | --- | --- |
+| Airline | 3.66 | 0.69 | 0.93 | 0.88 | 0.83 | 0.02 |
+| USCIS-AAO | 1.02 | 0.30 | 0.63 | 0.69 | 0.60 | 0 |
+
+Files: `outputs/kirasrvc_airline_run1_inference_cost.json`,
+`outputs/kirasrvc_uscis_run1_inference_cost.json`.
+
+### 12.5 v0.1 on the four subsets
+
+Single runs at temperature 0.7. Cost in cents per task, with cache.
+
+| | SARA numeric | SARA binary | Airline | USCIS-AAO |
+| --- | --- | --- | --- | --- |
+| terminus-2-harness v0.1 | 17/35, 4.74 | 24/30 (macro-F1 0.799), 3.04 | 9/80, 7.38 | 17/28 (0.607), 3.44 |
+| terminus-kira-harness v0.1 | 18/35, 4.40 | 26/30 (0.866), 2.77 | 11/80, 7.01 | 13/28 (0.464), 3.25 |
+| Right before the report, terminus-2 / KIRA version (§10.3, §11.1, §12) | 13 / 13 | 26 / 24 | 5 / 5 | 17 / 17 |
+| Change in the verifier round, terminus-2 / KIRA version | +4 / +5 | -2 / +2 | +4 / +6 | 0 / -4 |
+
+🔶 Across the four subsets the verifier round gains in all four runs on the sets with a numeric
+answer (most first answers are wrong, and a second pass with findings repairs some) and has no
+net gain on the sets with a two-valued answer (-2, +2, 0, -4: 4 tasks lost over the four runs).
