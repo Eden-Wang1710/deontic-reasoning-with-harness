@@ -1,0 +1,1885 @@
+{
+  "price_usd_per_token": {
+    "input": 1.4e-07,
+    "output": 1e-06,
+    "cache_read": 5.0000000000000004e-08
+  },
+  "jobs": [
+    {
+      "job": "jobs/qwen3.5-35b-a3b/kirasrvc2-direct/kirasrvc2-binary-run1",
+      "n_trials": 30,
+      "accuracy": 0.8333333333333334,
+      "n_correct": 25.0,
+      "exceptions": 0,
+      "budget_exhausted": 0,
+      "cut_off_calls": 15,
+      "unknown_calls": 0,
+      "source": [
+        "ledger"
+      ],
+      "totals_differ_from_harbor": 0,
+      "mean": {
+        "calls": 11.733333333333333,
+        "input": 114772.6,
+        "cached": 77903.53333333334,
+        "output": 19598.633333333335,
+        "usd_no_cache": 0.03566679733333333,
+        "usd_cache": 0.028655479333333334
+      },
+      "usd_no_cache": {
+        "median": 0.03157004,
+        "p95": 0.06236836,
+        "max": 0.10315846
+      },
+      "usd_cache": {
+        "median": 0.026873720000000004,
+        "p95": 0.055713309999999995,
+        "max": 0.06861286
+      },
+      "roles": {
+        "reader": {
+          "calls": 52,
+          "input": 857077,
+          "cached": 334773,
+          "output": 86242,
+          "usd_no_cache": 0.20623278,
+          "usd_cache": 0.17610320999999995
+        },
+        "solver": {
+          "calls": 181,
+          "input": 1361470,
+          "cached": 1218210,
+          "output": 174038,
+          "usd_no_cache": 0.3646438000000001,
+          "usd_cache": 0.2550049
+        },
+        "verifier.section_table": {
+          "calls": 45,
+          "input": 508305,
+          "cached": 171401,
+          "output": 136562,
+          "usd_no_cache": 0.2077247,
+          "usd_cache": 0.19229861
+        },
+        "verifier.fact_table": {
+          "calls": 36,
+          "input": 352937,
+          "cached": 297137,
+          "output": 100300,
+          "usd_no_cache": 0.14971118,
+          "usd_cache": 0.12296884999999999
+        },
+        "verifier.grounded_reasoning": {
+          "calls": 38,
+          "input": 363389,
+          "cached": 315585,
+          "output": 90817,
+          "usd_no_cache": 0.14169146,
+          "usd_cache": 0.11328881
+        }
+      },
+      "trials": [
+        {
+          "trial": "deonticbench-direct-sara-binary__2jDEqnR",
+          "task": "deonticbench-direct-sara-binary-s3306-a-2-b-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 454989,
+          "harbor_output": 39460,
+          "roles": {
+            "reader": {
+              "calls": 6,
+              "input": 144940,
+              "cached": 106047,
+              "output": 8995,
+              "usd_no_cache": 0.0292866,
+              "usd_cache": 0.019742370000000002
+            },
+            "solver": {
+              "calls": 17,
+              "input": 271421,
+              "cached": 251664,
+              "output": 21747,
+              "usd_no_cache": 0.05974594,
+              "usd_cache": 0.03709618
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 19637,
+              "cached": 9573,
+              "output": 3694,
+              "usd_no_cache": 0.00644318,
+              "usd_cache": 0.00558161
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9515,
+              "cached": 8275,
+              "output": 3459,
+              "usd_no_cache": 0.0047910999999999995,
+              "usd_cache": 0.00404635
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9476,
+              "cached": 8281,
+              "output": 1565,
+              "usd_no_cache": 0.00289164,
+              "usd_cache": 0.00214635
+            }
+          },
+          "calls": 27,
+          "input": 454989,
+          "cached": 383840,
+          "output": 39460,
+          "usd_no_cache": 0.10315846,
+          "usd_cache": 0.06861286
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__58C47sZ",
+          "task": "deonticbench-direct-sara-binary-s3306-c-1-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 172925,
+          "harbor_output": 23340,
+          "roles": {
+            "reader": {
+              "calls": 4,
+              "input": 66220,
+              "cached": 38751,
+              "output": 4685,
+              "usd_no_cache": 0.0139558,
+              "usd_cache": 0.01046821
+            },
+            "solver": {
+              "calls": 9,
+              "input": 62279,
+              "cached": 57631,
+              "output": 5928,
+              "usd_no_cache": 0.01464706,
+              "usd_cache": 0.00946027
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 26333,
+              "cached": 9124,
+              "output": 8770,
+              "usd_no_cache": 0.01245662,
+              "usd_cache": 0.01163546
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9066,
+              "cached": 8011,
+              "output": 2251,
+              "usd_no_cache": 0.00352024,
+              "usd_cache": 0.00279925
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9027,
+              "cached": 8016,
+              "output": 1706,
+              "usd_no_cache": 0.00296978,
+              "usd_cache": 0.0022483399999999997
+            }
+          },
+          "calls": 17,
+          "input": 172925,
+          "cached": 121533,
+          "output": 23340,
+          "usd_no_cache": 0.0475495,
+          "usd_cache": 0.03661153
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__7rEnEUJ",
+          "task": "deonticbench-direct-sara-binary-s2-b-2-c-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 156873,
+          "harbor_output": 24264,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 29705,
+              "cached": 14720,
+              "output": 2289,
+              "usd_no_cache": 0.006447700000000001,
+              "usd_cache": 0.0051229
+            },
+            "solver": {
+              "calls": 7,
+              "input": 46657,
+              "cached": 41808,
+              "output": 7036,
+              "usd_no_cache": 0.01356798,
+              "usd_cache": 0.00980526
+            },
+            "verifier.section_table": {
+              "calls": 4,
+              "input": 62702,
+              "cached": 44266,
+              "output": 10224,
+              "usd_no_cache": 0.01900228,
+              "usd_cache": 0.015018339999999998
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 8924,
+              "cached": 7996,
+              "output": 2069,
+              "usd_no_cache": 0.0033183600000000002,
+              "usd_cache": 0.00259872
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8885,
+              "cached": 8000,
+              "output": 2646,
+              "usd_no_cache": 0.0038899,
+              "usd_cache": 0.0031699
+            }
+          },
+          "calls": 15,
+          "input": 156873,
+          "cached": 116790,
+          "output": 24264,
+          "usd_no_cache": 0.04622622,
+          "usd_cache": 0.035715119999999996
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__CPkvWAL",
+          "task": "deonticbench-direct-sara-binary-s63-f-3-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 117073,
+          "harbor_output": 17686,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 29786,
+              "cached": 14743,
+              "output": 2161,
+              "usd_no_cache": 0.00633104,
+              "usd_cache": 0.0050041700000000005
+            },
+            "solver": {
+              "calls": 4,
+              "input": 24933,
+              "cached": 21135,
+              "output": 3949,
+              "usd_no_cache": 0.007439620000000001,
+              "usd_cache": 0.005537470000000001
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 44365,
+              "cached": 26230,
+              "output": 9728,
+              "usd_no_cache": 0.015939099999999998,
+              "usd_cache": 0.0135784
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9014,
+              "cached": 8013,
+              "output": 903,
+              "usd_no_cache": 0.00216496,
+              "usd_cache": 0.00144379
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8975,
+              "cached": 8018,
+              "output": 945,
+              "usd_no_cache": 0.0022015,
+              "usd_cache": 0.00147988
+            }
+          },
+          "calls": 11,
+          "input": 117073,
+          "cached": 78139,
+          "output": 17686,
+          "usd_no_cache": 0.03407622,
+          "usd_cache": 0.027043710000000002
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__DNFfecx",
+          "task": "deonticbench-direct-sara-binary-s152-b-1-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 110435,
+          "harbor_output": 18195,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 29687,
+              "cached": 14775,
+              "output": 2432,
+              "usd_no_cache": 0.006588180000000001,
+              "usd_cache": 0.00525843
+            },
+            "solver": {
+              "calls": 5,
+              "input": 36024,
+              "cached": 30793,
+              "output": 3366,
+              "usd_no_cache": 0.00840936,
+              "usd_cache": 0.00563799
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 26483,
+              "cached": 9198,
+              "output": 9509,
+              "usd_no_cache": 0.01321662,
+              "usd_cache": 0.0123888
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9140,
+              "cached": 8095,
+              "output": 1487,
+              "usd_no_cache": 0.0027666,
+              "usd_cache": 0.00203805
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9101,
+              "cached": 8100,
+              "output": 1401,
+              "usd_no_cache": 0.00267514,
+              "usd_cache": 0.0019461399999999998
+            }
+          },
+          "calls": 11,
+          "input": 110435,
+          "cached": 70961,
+          "output": 18195,
+          "usd_no_cache": 0.0336559,
+          "usd_cache": 0.02726941
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__DNjoMdJ",
+          "task": "deonticbench-direct-sara-binary-s68-b-1-c-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 70248,
+          "harbor_output": 9245,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14725,
+              "cached": 0,
+              "output": 2219,
+              "usd_no_cache": 0.0042805,
+              "usd_cache": 0.0042805
+            },
+            "solver": {
+              "calls": 4,
+              "input": 28132,
+              "cached": 23931,
+              "output": 2182,
+              "usd_no_cache": 0.00612048,
+              "usd_cache": 0.00396669
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9182,
+              "cached": 0,
+              "output": 2293,
+              "usd_no_cache": 0.00357848,
+              "usd_cache": 0.00357848
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9124,
+              "cached": 8068,
+              "output": 1562,
+              "usd_no_cache": 0.00283936,
+              "usd_cache": 0.00211324
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9085,
+              "cached": 8073,
+              "output": 989,
+              "usd_no_cache": 0.0022608999999999997,
+              "usd_cache": 0.00153433
+            }
+          },
+          "calls": 8,
+          "input": 70248,
+          "cached": 40072,
+          "output": 9245,
+          "usd_no_cache": 0.01907972,
+          "usd_cache": 0.01547324
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__HbcEC3q",
+          "task": "deonticbench-direct-sara-binary-s3306-c-2-neg",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 77089,
+          "harbor_output": 12217,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14744,
+              "cached": 0,
+              "output": 1351,
+              "usd_no_cache": 0.0034151600000000004,
+              "usd_cache": 0.0034151600000000004
+            },
+            "solver": {
+              "calls": 6,
+              "input": 35185,
+              "cached": 31909,
+              "output": 5832,
+              "usd_no_cache": 0.0107579,
+              "usd_cache": 0.00788609
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9105,
+              "cached": 0,
+              "output": 2089,
+              "usd_no_cache": 0.0033637,
+              "usd_cache": 0.0033637
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9047,
+              "cached": 8070,
+              "output": 1318,
+              "usd_no_cache": 0.00258458,
+              "usd_cache": 0.00185828
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9008,
+              "cached": 8075,
+              "output": 1627,
+              "usd_no_cache": 0.00288812,
+              "usd_cache": 0.00216137
+            }
+          },
+          "calls": 10,
+          "input": 77089,
+          "cached": 48054,
+          "output": 12217,
+          "usd_no_cache": 0.023009460000000002,
+          "usd_cache": 0.0186846
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__HqLTTD5",
+          "task": "deonticbench-direct-sara-binary-s152-d-1-d-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 80243,
+          "harbor_output": 15628,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 30615,
+              "cached": 14742,
+              "output": 6681,
+              "usd_no_cache": 0.0109671,
+              "usd_cache": 0.009640319999999999
+            },
+            "solver": {
+              "calls": 4,
+              "input": 22375,
+              "cached": 19718,
+              "output": 2440,
+              "usd_no_cache": 0.0055725,
+              "usd_cache": 0.00379788
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9136,
+              "cached": 0,
+              "output": 1634,
+              "usd_no_cache": 0.00291304,
+              "usd_cache": 0.00291304
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9078,
+              "cached": 8008,
+              "output": 1477,
+              "usd_no_cache": 0.00274792,
+              "usd_cache": 0.0020272
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9039,
+              "cached": 8013,
+              "output": 3396,
+              "usd_no_cache": 0.00466146,
+              "usd_cache": 0.00394029
+            }
+          },
+          "calls": 9,
+          "input": 80243,
+          "cached": 50481,
+          "output": 15628,
+          "usd_no_cache": 0.02686202,
+          "usd_cache": 0.02231873
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__JMGejpV",
+          "task": "deonticbench-direct-sara-binary-s152-c-2-a-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 71855,
+          "harbor_output": 6696,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 29557,
+              "cached": 14710,
+              "output": 2010,
+              "usd_no_cache": 0.006147980000000001,
+              "usd_cache": 0.00482408
+            },
+            "solver": {
+              "calls": 3,
+              "input": 16179,
+              "cached": 14028,
+              "output": 1420,
+              "usd_no_cache": 0.0036850600000000004,
+              "usd_cache": 0.00242254
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 8758,
+              "cached": 0,
+              "output": 1381,
+              "usd_no_cache": 0.00260712,
+              "usd_cache": 0.00260712
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 8700,
+              "cached": 7996,
+              "output": 884,
+              "usd_no_cache": 0.002102,
+              "usd_cache": 0.00138236
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8661,
+              "cached": 8000,
+              "output": 1001,
+              "usd_no_cache": 0.00221354,
+              "usd_cache": 0.00149354
+            }
+          },
+          "calls": 8,
+          "input": 71855,
+          "cached": 44734,
+          "output": 6696,
+          "usd_no_cache": 0.016755700000000002,
+          "usd_cache": 0.01272964
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__LdDnFGu",
+          "task": "deonticbench-direct-sara-binary-s152-a-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 62033,
+          "harbor_output": 10580,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14719,
+              "cached": 0,
+              "output": 1434,
+              "usd_no_cache": 0.00349466,
+              "usd_cache": 0.00349466
+            },
+            "solver": {
+              "calls": 4,
+              "input": 21213,
+              "cached": 19061,
+              "output": 1636,
+              "usd_no_cache": 0.00460582,
+              "usd_cache": 0.00289033
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 8752,
+              "cached": 0,
+              "output": 1335,
+              "usd_no_cache": 0.00256028,
+              "usd_cache": 0.00256028
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 8694,
+              "cached": 8002,
+              "output": 5410,
+              "usd_no_cache": 0.00662716,
+              "usd_cache": 0.00590698
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8655,
+              "cached": 8006,
+              "output": 765,
+              "usd_no_cache": 0.0019767,
+              "usd_cache": 0.00125616
+            }
+          },
+          "calls": 8,
+          "input": 62033,
+          "cached": 35069,
+          "output": 10580,
+          "usd_no_cache": 0.01926462,
+          "usd_cache": 0.01610841
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__NgEBfCM",
+          "task": "deonticbench-direct-sara-binary-s152-c-1-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 97367,
+          "harbor_output": 25396,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 37773,
+              "cached": 14791,
+              "output": 8906,
+              "usd_no_cache": 0.01419422,
+              "usd_cache": 0.01286303
+            },
+            "solver": {
+              "calls": 3,
+              "input": 20828,
+              "cached": 16867,
+              "output": 5360,
+              "usd_no_cache": 0.00827592,
+              "usd_cache": 0.006757890000000001
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 19855,
+              "cached": 9533,
+              "output": 4034,
+              "usd_no_cache": 0.0068137,
+              "usd_cache": 0.005955729999999999
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9475,
+              "cached": 8152,
+              "output": 5507,
+              "usd_no_cache": 0.006833499999999999,
+              "usd_cache": 0.00609982
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9436,
+              "cached": 8157,
+              "output": 1589,
+              "usd_no_cache": 0.00291004,
+              "usd_cache": 0.00217591
+            }
+          },
+          "calls": 9,
+          "input": 97367,
+          "cached": 57500,
+          "output": 25396,
+          "usd_no_cache": 0.03902738,
+          "usd_cache": 0.03385238
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__Q9oaXkX",
+          "task": "deonticbench-direct-sara-binary-s152-d-2-a-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 75962,
+          "harbor_output": 10592,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14704,
+              "cached": 0,
+              "output": 1238,
+              "usd_no_cache": 0.00329656,
+              "usd_cache": 0.00329656
+            },
+            "solver": {
+              "calls": 6,
+              "input": 35235,
+              "cached": 31926,
+              "output": 2876,
+              "usd_no_cache": 0.0078089000000000006,
+              "usd_cache": 0.00493556
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 8726,
+              "cached": 0,
+              "output": 3229,
+              "usd_no_cache": 0.00445064,
+              "usd_cache": 0.00445064
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 8668,
+              "cached": 7970,
+              "output": 1843,
+              "usd_no_cache": 0.00305652,
+              "usd_cache": 0.00233922
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8629,
+              "cached": 7975,
+              "output": 1406,
+              "usd_no_cache": 0.00261406,
+              "usd_cache": 0.00189631
+            }
+          },
+          "calls": 10,
+          "input": 75962,
+          "cached": 47871,
+          "output": 10592,
+          "usd_no_cache": 0.02122668,
+          "usd_cache": 0.01691829
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__QDuGYor",
+          "task": "deonticbench-direct-sara-binary-s68-a-2-pos",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 79645,
+          "harbor_output": 10801,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14757,
+              "cached": 0,
+              "output": 1285,
+              "usd_no_cache": 0.00335098,
+              "usd_cache": 0.00335098
+            },
+            "solver": {
+              "calls": 6,
+              "input": 37701,
+              "cached": 34008,
+              "output": 4396,
+              "usd_no_cache": 0.009674140000000001,
+              "usd_cache": 0.00661342
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9114,
+              "cached": 0,
+              "output": 2517,
+              "usd_no_cache": 0.0037929599999999997,
+              "usd_cache": 0.0037929599999999997
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9056,
+              "cached": 8100,
+              "output": 1067,
+              "usd_no_cache": 0.0023348400000000004,
+              "usd_cache": 0.00160584
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9017,
+              "cached": 8105,
+              "output": 1536,
+              "usd_no_cache": 0.00279838,
+              "usd_cache": 0.00206893
+            }
+          },
+          "calls": 10,
+          "input": 79645,
+          "cached": 50213,
+          "output": 10801,
+          "usd_no_cache": 0.0219513,
+          "usd_cache": 0.01743213
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__R6BSWPE",
+          "task": "deonticbench-direct-sara-binary-s152-d-2-d-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 88037,
+          "harbor_output": 15032,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14731,
+              "cached": 0,
+              "output": 1237,
+              "usd_no_cache": 0.0032993400000000004,
+              "usd_cache": 0.0032993400000000004
+            },
+            "solver": {
+              "calls": 7,
+              "input": 46677,
+              "cached": 42194,
+              "output": 5591,
+              "usd_no_cache": 0.01212578,
+              "usd_cache": 0.00832832
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 8928,
+              "cached": 0,
+              "output": 2187,
+              "usd_no_cache": 0.0034369199999999996,
+              "usd_cache": 0.0034369199999999996
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 8870,
+              "cached": 7992,
+              "output": 1374,
+              "usd_no_cache": 0.0026158,
+              "usd_cache": 0.00189652
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8831,
+              "cached": 7997,
+              "output": 4643,
+              "usd_no_cache": 0.005879339999999999,
+              "usd_cache": 0.005159609999999999
+            }
+          },
+          "calls": 11,
+          "input": 88037,
+          "cached": 58183,
+          "output": 15032,
+          "usd_no_cache": 0.02735718,
+          "usd_cache": 0.02212071
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__SvDq2kN",
+          "task": "deonticbench-direct-sara-binary-s63-c-2-a-ii-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 96335,
+          "harbor_output": 19111,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14740,
+              "cached": 0,
+              "output": 1537,
+              "usd_no_cache": 0.0036006,
+              "usd_cache": 0.0036006
+            },
+            "solver": {
+              "calls": 6,
+              "input": 37217,
+              "cached": 33560,
+              "output": 2513,
+              "usd_no_cache": 0.00772338,
+              "usd_cache": 0.004702980000000001
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9126,
+              "cached": 0,
+              "output": 1464,
+              "usd_no_cache": 0.00274164,
+              "usd_cache": 0.00274164
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 26223,
+              "cached": 17091,
+              "output": 8280,
+              "usd_no_cache": 0.011951219999999999,
+              "usd_cache": 0.01041303
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9029,
+              "cached": 8028,
+              "output": 5317,
+              "usd_no_cache": 0.00658106,
+              "usd_cache": 0.00585854
+            }
+          },
+          "calls": 11,
+          "input": 96335,
+          "cached": 58679,
+          "output": 19111,
+          "usd_no_cache": 0.0325979,
+          "usd_cache": 0.02731679
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__TTUWknr",
+          "task": "deonticbench-direct-sara-binary-s3306-b-10-b-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 71104,
+          "harbor_output": 14645,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14783,
+              "cached": 0,
+              "output": 1806,
+              "usd_no_cache": 0.00387562,
+              "usd_cache": 0.00387562
+            },
+            "solver": {
+              "calls": 3,
+              "input": 19891,
+              "cached": 16395,
+              "output": 1303,
+              "usd_no_cache": 0.00408774,
+              "usd_cache": 0.00261219
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 8984,
+              "cached": 0,
+              "output": 1418,
+              "usd_no_cache": 0.00267576,
+              "usd_cache": 0.00267576
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 18559,
+              "cached": 16985,
+              "output": 3990,
+              "usd_no_cache": 0.00658826,
+              "usd_cache": 0.00505961
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8887,
+              "cached": 8063,
+              "output": 6128,
+              "usd_no_cache": 0.00737218,
+              "usd_cache": 0.00664651
+            }
+          },
+          "calls": 8,
+          "input": 71104,
+          "cached": 41443,
+          "output": 14645,
+          "usd_no_cache": 0.02459956,
+          "usd_cache": 0.02086969
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__UM63UgR",
+          "task": "deonticbench-direct-sara-binary-s152-d-2-f-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 71669,
+          "harbor_output": 20583,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14722,
+              "cached": 0,
+              "output": 1323,
+              "usd_no_cache": 0.0033840800000000002,
+              "usd_cache": 0.0033840800000000002
+            },
+            "solver": {
+              "calls": 5,
+              "input": 30648,
+              "cached": 27496,
+              "output": 2200,
+              "usd_no_cache": 0.00649072,
+              "usd_cache": 0.00401608
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 8818,
+              "cached": 0,
+              "output": 5984,
+              "usd_no_cache": 0.00721852,
+              "usd_cache": 0.00721852
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 8760,
+              "cached": 7988,
+              "output": 6167,
+              "usd_no_cache": 0.0073934,
+              "usd_cache": 0.00667448
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8721,
+              "cached": 7993,
+              "output": 4909,
+              "usd_no_cache": 0.00612994,
+              "usd_cache": 0.00541057
+            }
+          },
+          "calls": 9,
+          "input": 71669,
+          "cached": 43477,
+          "output": 20583,
+          "usd_no_cache": 0.03061666,
+          "usd_cache": 0.026703730000000002
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__WHD5569",
+          "task": "deonticbench-direct-sara-binary-s2-b-1-a-ii-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 145500,
+          "harbor_output": 34139,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 37833,
+              "cached": 14821,
+              "output": 8659,
+              "usd_no_cache": 0.01395562,
+              "usd_cache": 0.012621730000000001
+            },
+            "solver": {
+              "calls": 6,
+              "input": 44422,
+              "cached": 39442,
+              "output": 5324,
+              "usd_no_cache": 0.01154308,
+              "usd_cache": 0.0079933
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 27011,
+              "cached": 9462,
+              "output": 8778,
+              "usd_no_cache": 0.01255954,
+              "usd_cache": 0.01170796
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9404,
+              "cached": 8144,
+              "output": 3017,
+              "usd_no_cache": 0.00433356,
+              "usd_cache": 0.0036006
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 26830,
+              "cached": 17514,
+              "output": 8361,
+              "usd_no_cache": 0.012117200000000002,
+              "usd_cache": 0.01054094
+            }
+          },
+          "calls": 13,
+          "input": 145500,
+          "cached": 89383,
+          "output": 34139,
+          "usd_no_cache": 0.054509,
+          "usd_cache": 0.046464530000000004
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__YHs3qvp",
+          "task": "deonticbench-direct-sara-binary-s3306-a-2-b-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 166881,
+          "harbor_output": 23429,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 48513,
+              "cached": 22085,
+              "output": 2513,
+              "usd_no_cache": 0.00930482,
+              "usd_cache": 0.00731717
+            },
+            "solver": {
+              "calls": 8,
+              "input": 61929,
+              "cached": 55176,
+              "output": 5891,
+              "usd_no_cache": 0.01456106,
+              "usd_cache": 0.00959522
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9574,
+              "cached": 0,
+              "output": 4204,
+              "usd_no_cache": 0.00554436,
+              "usd_cache": 0.00554436
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 27131,
+              "cached": 17880,
+              "output": 8781,
+              "usd_no_cache": 0.01257934,
+              "usd_cache": 0.01097014
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 19734,
+              "cached": 17846,
+              "output": 2040,
+              "usd_no_cache": 0.00480276,
+              "usd_cache": 0.00319662
+            }
+          },
+          "calls": 16,
+          "input": 166881,
+          "cached": 112987,
+          "output": 23429,
+          "usd_no_cache": 0.04679234,
+          "usd_cache": 0.03662351
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__bbjr5sZ",
+          "task": "deonticbench-direct-sara-binary-s2-a-2-b-neg",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 94924,
+          "harbor_output": 14696,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14739,
+              "cached": 0,
+              "output": 1567,
+              "usd_no_cache": 0.0036304600000000003,
+              "usd_cache": 0.0036304600000000003
+            },
+            "solver": {
+              "calls": 7,
+              "input": 43065,
+              "cached": 38663,
+              "output": 5161,
+              "usd_no_cache": 0.011190100000000001,
+              "usd_cache": 0.00771043
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 19167,
+              "cached": 9054,
+              "output": 5555,
+              "usd_no_cache": 0.00823838,
+              "usd_cache": 0.00742352
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 8996,
+              "cached": 7988,
+              "output": 1071,
+              "usd_no_cache": 0.00233044,
+              "usd_cache": 0.00161152
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8957,
+              "cached": 7992,
+              "output": 1342,
+              "usd_no_cache": 0.00259598,
+              "usd_cache": 0.0018766999999999998
+            }
+          },
+          "calls": 12,
+          "input": 94924,
+          "cached": 63697,
+          "output": 14696,
+          "usd_no_cache": 0.02798536,
+          "usd_cache": 0.02225263
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__djx6voG",
+          "task": "deonticbench-direct-sara-binary-s151-b-pos",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 137330,
+          "harbor_output": 39598,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14721,
+              "cached": 0,
+              "output": 2439,
+              "usd_no_cache": 0.00449994,
+              "usd_cache": 0.00449994
+            },
+            "solver": {
+              "calls": 8,
+              "input": 60343,
+              "cached": 53559,
+              "output": 22947,
+              "usd_no_cache": 0.031395019999999996,
+              "usd_cache": 0.026574709999999998
+            },
+            "verifier.section_table": {
+              "calls": 3,
+              "input": 44387,
+              "cached": 26121,
+              "output": 10166,
+              "usd_no_cache": 0.01638018,
+              "usd_cache": 0.01402929
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 8959,
+              "cached": 7967,
+              "output": 1905,
+              "usd_no_cache": 0.00315926,
+              "usd_cache": 0.00244223
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8920,
+              "cached": 7972,
+              "output": 2141,
+              "usd_no_cache": 0.0033898,
+              "usd_cache": 0.00267232
+            }
+          },
+          "calls": 14,
+          "input": 137330,
+          "cached": 95619,
+          "output": 39598,
+          "usd_no_cache": 0.0588242,
+          "usd_cache": 0.05021849
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__kSqfZGG",
+          "task": "deonticbench-direct-sara-binary-s1-c-iii-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 100368,
+          "harbor_output": 11660,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 29623,
+              "cached": 14741,
+              "output": 3322,
+              "usd_no_cache": 0.00746922,
+              "usd_cache": 0.00614253
+            },
+            "solver": {
+              "calls": 4,
+              "input": 34325,
+              "cached": 28771,
+              "output": 3148,
+              "usd_no_cache": 0.0079535,
+              "usd_cache": 0.00536411
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9126,
+              "cached": 0,
+              "output": 1814,
+              "usd_no_cache": 0.0030916399999999997,
+              "usd_cache": 0.0030916399999999997
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9068,
+              "cached": 8081,
+              "output": 1258,
+              "usd_no_cache": 0.00252752,
+              "usd_cache": 0.00180023
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 18226,
+              "cached": 17115,
+              "output": 2118,
+              "usd_no_cache": 0.00466964,
+              "usd_cache": 0.0031292900000000003
+            }
+          },
+          "calls": 10,
+          "input": 100368,
+          "cached": 68708,
+          "output": 11660,
+          "usd_no_cache": 0.02571152,
+          "usd_cache": 0.0195278
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__nbF3nWe",
+          "task": "deonticbench-direct-sara-binary-s3306-a-1-b-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 115042,
+          "harbor_output": 18700,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14763,
+              "cached": 0,
+              "output": 1426,
+              "usd_no_cache": 0.0034928199999999998,
+              "usd_cache": 0.0034928199999999998
+            },
+            "solver": {
+              "calls": 6,
+              "input": 41502,
+              "cached": 36398,
+              "output": 3593,
+              "usd_no_cache": 0.00940328,
+              "usd_cache": 0.0061274599999999995
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 19474,
+              "cached": 9503,
+              "output": 3062,
+              "usd_no_cache": 0.00578836,
+              "usd_cache": 0.00493309
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 19293,
+              "cached": 17596,
+              "output": 6061,
+              "usd_no_cache": 0.008762019999999999,
+              "usd_cache": 0.00717838
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 20010,
+              "cached": 17562,
+              "output": 4558,
+              "usd_no_cache": 0.0073594,
+              "usd_cache": 0.00577882
+            }
+          },
+          "calls": 13,
+          "input": 115042,
+          "cached": 81059,
+          "output": 18700,
+          "usd_no_cache": 0.03480588,
+          "usd_cache": 0.027510569999999998
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__nebRNqi",
+          "task": "deonticbench-direct-sara-binary-s152-c-2-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 76763,
+          "harbor_output": 18625,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14708,
+              "cached": 0,
+              "output": 1426,
+              "usd_no_cache": 0.0034851200000000004,
+              "usd_cache": 0.0034851200000000004
+            },
+            "solver": {
+              "calls": 6,
+              "input": 34931,
+              "cached": 31696,
+              "output": 4128,
+              "usd_no_cache": 0.00901834,
+              "usd_cache": 0.0061657
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9093,
+              "cached": 0,
+              "output": 3834,
+              "usd_no_cache": 0.00510702,
+              "usd_cache": 0.00510702
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9035,
+              "cached": 7971,
+              "output": 2131,
+              "usd_no_cache": 0.0033959000000000003,
+              "usd_cache": 0.0026785100000000003
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 8996,
+              "cached": 7975,
+              "output": 7106,
+              "usd_no_cache": 0.00836544,
+              "usd_cache": 0.0076476899999999995
+            }
+          },
+          "calls": 10,
+          "input": 76763,
+          "cached": 47642,
+          "output": 18625,
+          "usd_no_cache": 0.02937182,
+          "usd_cache": 0.025084040000000002
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__udzLuQB",
+          "task": "deonticbench-direct-sara-binary-s1-a-1-i-pos",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 126831,
+          "harbor_output": 19494,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 31116,
+              "cached": 5116,
+              "output": 1961,
+              "usd_no_cache": 0.00631724,
+              "usd_cache": 0.0058568000000000005
+            },
+            "solver": {
+              "calls": 8,
+              "input": 50359,
+              "cached": 46222,
+              "output": 2648,
+              "usd_no_cache": 0.00969826,
+              "usd_cache": 0.00553828
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9069,
+              "cached": 0,
+              "output": 6267,
+              "usd_no_cache": 0.007536660000000001,
+              "usd_cache": 0.007536660000000001
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9011,
+              "cached": 8082,
+              "output": 6206,
+              "usd_no_cache": 0.00746754,
+              "usd_cache": 0.006740159999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 3,
+              "input": 27276,
+              "cached": 26147,
+              "output": 2412,
+              "usd_no_cache": 0.006230640000000001,
+              "usd_cache": 0.0038774100000000004
+            }
+          },
+          "calls": 15,
+          "input": 126831,
+          "cached": 85567,
+          "output": 19494,
+          "usd_no_cache": 0.03725034,
+          "usd_cache": 0.029549310000000002
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__vRmUXwP",
+          "task": "deonticbench-direct-sara-binary-s1-a-2-ii-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 122902,
+          "harbor_output": 24139,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 46076,
+              "cached": 29971,
+              "output": 4191,
+              "usd_no_cache": 0.01064164,
+              "usd_cache": 0.00794425
+            },
+            "solver": {
+              "calls": 7,
+              "input": 49492,
+              "cached": 43886,
+              "output": 10580,
+              "usd_no_cache": 0.017508879999999998,
+              "usd_cache": 0.013559139999999999
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9163,
+              "cached": 0,
+              "output": 1854,
+              "usd_no_cache": 0.0031368200000000002,
+              "usd_cache": 0.0031368200000000002
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9105,
+              "cached": 8117,
+              "output": 1826,
+              "usd_no_cache": 0.0031007,
+              "usd_cache": 0.00237017
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9066,
+              "cached": 8122,
+              "output": 5688,
+              "usd_no_cache": 0.00695724,
+              "usd_cache": 0.006226259999999999
+            }
+          },
+          "calls": 13,
+          "input": 122902,
+          "cached": 90096,
+          "output": 24139,
+          "usd_no_cache": 0.04134528,
+          "usd_cache": 0.03323664
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__vswr3jN",
+          "task": "deonticbench-direct-sara-binary-s3306-c-10-a-ii-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 84080,
+          "harbor_output": 13247,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 29819,
+              "cached": 14760,
+              "output": 2004,
+              "usd_no_cache": 0.00617866,
+              "usd_cache": 0.00485026
+            },
+            "solver": {
+              "calls": 4,
+              "input": 26903,
+              "cached": 23043,
+              "output": 2273,
+              "usd_no_cache": 0.00603942,
+              "usd_cache": 0.00396555
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9171,
+              "cached": 0,
+              "output": 2012,
+              "usd_no_cache": 0.00329594,
+              "usd_cache": 0.00329594
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9113,
+              "cached": 8028,
+              "output": 5931,
+              "usd_no_cache": 0.007206819999999999,
+              "usd_cache": 0.0064843
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9074,
+              "cached": 8032,
+              "output": 1027,
+              "usd_no_cache": 0.00229736,
+              "usd_cache": 0.00157448
+            }
+          },
+          "calls": 9,
+          "input": 84080,
+          "cached": 53863,
+          "output": 13247,
+          "usd_no_cache": 0.025018199999999997,
+          "usd_cache": 0.02017053
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__wQVbTup",
+          "task": "deonticbench-direct-sara-binary-s152-d-2-h-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 120724,
+          "harbor_output": 45467,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14722,
+              "cached": 0,
+              "output": 1418,
+              "usd_no_cache": 0.0034790800000000003,
+              "usd_cache": 0.0034790800000000003
+            },
+            "solver": {
+              "calls": 7,
+              "input": 44154,
+              "cached": 39703,
+              "output": 20149,
+              "usd_no_cache": 0.02633056,
+              "usd_cache": 0.02275729
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9197,
+              "cached": 0,
+              "output": 6959,
+              "usd_no_cache": 0.00824658,
+              "usd_cache": 0.00824658
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 26364,
+              "cached": 17138,
+              "output": 8442,
+              "usd_no_cache": 0.01213296,
+              "usd_cache": 0.010590539999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 26287,
+              "cached": 17104,
+              "output": 8499,
+              "usd_no_cache": 0.01217918,
+              "usd_cache": 0.01063982
+            }
+          },
+          "calls": 13,
+          "input": 120724,
+          "cached": 73945,
+          "output": 45467,
+          "usd_no_cache": 0.06236836,
+          "usd_cache": 0.055713309999999995
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__xhepokz",
+          "task": "deonticbench-direct-sara-binary-s1-a-2-iv-pos",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 98298,
+          "harbor_output": 12722,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14734,
+              "cached": 0,
+              "output": 1469,
+              "usd_no_cache": 0.00353176,
+              "usd_cache": 0.00353176
+            },
+            "solver": {
+              "calls": 6,
+              "input": 37879,
+              "cached": 33661,
+              "output": 3573,
+              "usd_no_cache": 0.00887606,
+              "usd_cache": 0.005846570000000001
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 9108,
+              "cached": 0,
+              "output": 1756,
+              "usd_no_cache": 0.00303112,
+              "usd_cache": 0.00303112
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 18266,
+              "cached": 17165,
+              "output": 3019,
+              "usd_no_cache": 0.00557624,
+              "usd_cache": 0.00403139
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 18311,
+              "cached": 17131,
+              "output": 2905,
+              "usd_no_cache": 0.00546854,
+              "usd_cache": 0.00392675
+            }
+          },
+          "calls": 12,
+          "input": 98298,
+          "cached": 67957,
+          "output": 12722,
+          "usd_no_cache": 0.02648372,
+          "usd_cache": 0.02036759
+        },
+        {
+          "trial": "deonticbench-direct-sara-binary__yWcLCr9",
+          "task": "deonticbench-direct-sara-binary-s2-b-1-b-neg",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 99653,
+          "harbor_output": 18572,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 14802,
+              "cached": 0,
+              "output": 2258,
+              "usd_no_cache": 0.004330280000000001,
+              "usd_cache": 0.004330280000000001
+            },
+            "solver": {
+              "calls": 5,
+              "input": 39571,
+              "cached": 33866,
+              "output": 4848,
+              "usd_no_cache": 0.01038794,
+              "usd_cache": 0.00734
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 26761,
+              "cached": 9337,
+              "output": 8811,
+              "usd_no_cache": 0.012557539999999999,
+              "usd_cache": 0.011717209999999999
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 9279,
+              "cached": 8168,
+              "output": 1604,
+              "usd_no_cache": 0.00290306,
+              "usd_cache": 0.00216794
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 9240,
+              "cached": 8173,
+              "output": 1051,
+              "usd_no_cache": 0.0023445999999999996,
+              "usd_cache": 0.00160903
+            }
+          },
+          "calls": 10,
+          "input": 99653,
+          "cached": 59544,
+          "output": 18572,
+          "usd_no_cache": 0.03252342,
+          "usd_cache": 0.02716446
+        }
+      ]
+    }
+  ]
+}

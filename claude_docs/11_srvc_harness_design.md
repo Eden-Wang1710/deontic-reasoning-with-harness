@@ -989,4 +989,56 @@ run at temperature 0.7 have a 95% interval of about ±18 points.
 Queue of 2026-11-30 (one script: server up, two smoke tasks per version on USCIS-AAO, a
 mechanical gate, the runs, server down): `kirasrvc2-uscis-run1` and `kirasrvc2-binary-run1`,
 then `srvc2-uscis-run1` and `srvc2-binary-run1`. SARA binary is the other two-valued subset
-and the regression check for the ground rule that was written for it. Results follow here.
+and the regression check for the ground rule that was written for it.
+
+Run notes: the first two starts of the queue failed within seconds, every trial with `Failed
+to start tmux session`. The agent name is used as the tmux session name and the names of the
+two v0.2 classes had a period in them (`...-v0.2`); they are now `terminus-2-srvc-v02` and
+`terminus-kira-srvc-v02`. The smoke runs of the third start (2 USCIS-AAO tasks on the
+terminus-kira version, 2 SARA binary tasks on the terminus-2 version) ended without an
+exception, 4 of 4 findings labelled.
+
+#### The terminus-kira version (`kirasrvc2-uscis-run1`, `kirasrvc2-binary-run1`) ✅
+
+Single runs, temperature 0.7, 8 trials at a time. No exception, no trial stopped by the budget.
+
+| | USCIS-AAO v0.1 | USCIS-AAO v0.2 | SARA binary v0.1 | SARA binary v0.2 |
+| --- | --- | --- | --- | --- |
+| Right | 13/28 | **16/28** | 26/30 | **25/30** |
+| Macro-F1 | 0.464 | **0.562** | 0.866 | **0.832** |
+| DAR paper, KIRA | 0.72 | | 0.829 | |
+| Right before the report | 17 | 16 | 24 | 24 |
+| Right to wrong / wrong to right in the verifier round | 4 / 0 | 1 / 1 | 1 / 3 | 0 / 1 |
+| Report not passed, on right / wrong first answers | 11 of 17 / 5 of 11 | 9 of 16 / 6 of 12 | 8 of 24 / 3 of 6 | 9 of 24 / 3 of 6 |
+| Cost per task, no cache / with cache (cents) | 3.70 / 3.25 | 4.01 / 3.44 | 3.37 / 2.77 | 3.57 / 2.87 |
+
+- ✅ **The loss in the verifier round on USCIS-AAO is gone** (-4 to 0), which is what v0.2
+  was built for. The one task lost (`7710d382`) has two findings labelled stated / yes that
+  say the answer does not take account of a discretion clause; the one won (`cbcadc1b`) has
+  two findings labelled stated / yes as well.
+- 🔶 **The target is not reached on USCIS-AAO**: 0.562 against 0.72. The verifier round is at
+  zero and the first answers are where they were (16, 17 and 17 of 28 in the three runs).
+- 🔶 **SARA binary: 25 against 26**, within what one draw moves. One mechanism is visible,
+  though: `s151-b-pos`, the task for which the closed-world ground rule was written (`10`
+  §6.3), is wrong again. The first answer is wrong, the verifier writes findings of the
+  "cannot be determined" kind again (labelled stated / yes, against the format), and nothing
+  tells the solver that the case is to be read as complete. In v0.1 this task went from wrong
+  to right in the verifier round. **The two subsets pull the ground rule in opposite
+  directions**: reading silence as absence is right for SARA and wrong for USCIS-AAO.
+- **Labels.** USCIS-AAO, 40 findings: stated / no 25, stated / yes 7, stated / unclear 4,
+  silence / yes 3, silence / unclear 1. SARA binary, 29 findings: stated / no 18, stated /
+  yes 5, silence / yes 4, others 2. Most findings are, in the verifier's own view, about the
+  file and not about the answer. 🔶 Over the two runs a finding labelled stated / yes is on 3
+  of 40 right first answers and on 5 of 18 wrong ones: a weak signal in the right direction on
+  small numbers. Few findings are labelled silence (9 of 69), so the stop of the loss comes
+  more from the solver's two-decisions rule and the `affects_answer: no` label than from the
+  silence label.
+- **A majority vote would not help on USCIS-AAO** 🔶. Over the first answers of the three
+  runs that exist (terminus-2 v0.1, terminus-kira v0.1 and v0.2; the part of the solver skill
+  that leads to the first answer is the same in all three) 14 tasks are right three times, 9
+  are wrong three times and 5 vary; the majority answer is right on 17 of 28. The nine are
+  the same nine as in §13.1. They are stable errors of the model on this material, not
+  noise, so neither sampling nor a verifier with the same model moves them.
+
+Files: `outputs/kirasrvc2_uscis_run1_inference_cost.json`,
+`outputs/kirasrvc2_binary_run1_inference_cost.json`.
