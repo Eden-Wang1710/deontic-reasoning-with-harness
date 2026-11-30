@@ -55,11 +55,12 @@ from agents.baseline_kira import ToolCallResponse
 from harbor.llms.base import LLMResponse, OutputLengthExceededError
 
 import dar_kira_local
-from dar_terminus2_srvc import Terminus2SRVC
+from dar_terminus2_srvc import RUBRIC_FORMAT_V4_PATH, Terminus2SRVC
 
 TOOLS_DIR = Path(__file__).resolve().parent
 KIRA_SRVC_TEMPLATE_PATH = TOOLS_DIR / "templates" / "terminus-kira-srvc.txt"
 SOLVER_V5_TOOLS_SKILL_PATH = TOOLS_DIR / "skills" / "solver_v5_tools" / "SKILL.md"
+SOLVER_V6_TOOLS_SKILL_PATH = TOOLS_DIR / "skills" / "solver_v6_tools" / "SKILL.md"
 
 SUBAGENT_TOOLS = ("reader", "verifier", "compaction")
 BRANCH_ROLES = ("reader", "compaction")  # sub-agents that run on the solver's messages
@@ -187,6 +188,17 @@ def _arguments(tool_call: dict[str, Any]) -> dict[str, Any]:
     return args if isinstance(args, dict) else {}
 
 
+def _arguments_complete(tool_call: dict[str, Any]) -> bool:
+    """Whether the arguments of a tool call are a whole JSON object."""
+    raw = (tool_call.get("function") or {}).get("arguments", "{}")
+    if not isinstance(raw, str):
+        return isinstance(raw, dict)
+    try:
+        return isinstance(json.loads(raw or "{}"), dict)
+    except json.JSONDecodeError:
+        return False
+
+
 class _KiraUnderSRVC(dar_kira_local.AgentHarness):
     """KIRA as the harness classes above it expect a terminus-2 to behave: six values from
     ``_handle_llm_interaction``, and a reply text that is the JSON object of the step."""
@@ -224,25 +236,36 @@ class _KiraUnderSRVC(dar_kira_local.AgentHarness):
                 **self._llm_call_kwargs,
             )
         except OutputLengthExceededError:
-            # KIRA asks once for a shorter reply. A second cut reply in the same step
-            # would end the trial with an exception; it is passed on as a reply without
-            # tool calls instead, which KIRA answers with a warning, and the task goes on.
-            self._cuts_this_step += 1
-            if self._cuts_this_step < 2:
-                raise
-            return ToolCallResponse(
-                content="[truncated]", tool_calls=[], reasoning_content=None, usage=None
-            )
+            return self._cut_reply()
         tool_calls = (
             self._extract_tool_calls(self._raw_reply)
             if self._raw_reply is not None
             else []
         )
+        if any(not _arguments_complete(tc) for tc in tool_calls):
+            # The reply ended inside a tool call (the server does not always report this
+            # as a cut reply). Sent back in the history, the half-written arguments make
+            # the server reject every later request, so the reply is handled as cut.
+            return self._cut_reply(response.content)
         return ToolCallResponse(
             content=response.content or "",
             tool_calls=tool_calls,
             reasoning_content=response.reasoning_content,
             usage=response.usage,
+        )
+
+    def _cut_reply(self, content: str | None = None) -> ToolCallResponse:
+        """KIRA asks once for a shorter reply. A second cut reply in the same step would
+        end the trial with an exception; it is passed on as a reply without tool calls
+        instead, which KIRA answers with a warning, and the task goes on."""
+        self._cuts_this_step += 1
+        if self._cuts_this_step < 2:
+            raise OutputLengthExceededError(
+                "Response was truncated due to max tokens limit",
+                truncated_response=content or "",
+            )
+        return ToolCallResponse(
+            content="[truncated]", tool_calls=[], reasoning_content=None, usage=None
         )
 
     def _parse_tool_calls(self, tool_calls: list[dict[str, Any]]):
@@ -385,3 +408,26 @@ class KiraSRVC(Terminus2SRVC, _KiraUnderSRVC):
 
     def _cut_reply_notes(self) -> str:
         return branch_wording(super()._cut_reply_notes())
+
+
+class KiraSRVCv02(KiraSRVC):
+    """Solver-reader-verifier-compaction harness v0.2 with KIRA's loop and tool calls:
+    report format v4 and solver skill v6 (see ``Terminus2SRVCv02``)."""
+
+    def __init__(
+        self,
+        *args,
+        rubric_format_path: str | None = None,
+        solver_skill_path: str | None = None,
+        **kwargs,
+    ):
+        super().__init__(
+            *args,
+            rubric_format_path=rubric_format_path or str(RUBRIC_FORMAT_V4_PATH),
+            solver_skill_path=solver_skill_path or str(SOLVER_V6_TOOLS_SKILL_PATH),
+            **kwargs,
+        )
+
+    @staticmethod
+    def name() -> str:
+        return "terminus-kira-srvc-v0.2"

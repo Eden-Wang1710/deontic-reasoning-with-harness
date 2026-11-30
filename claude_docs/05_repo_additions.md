@@ -48,7 +48,7 @@ deontic-reasoning-with-harness/
 │   │                                parser, qwen3_xml tool parser, 16k max_new_tokens); MODEL_DIR,
 │   │                                SERVED_NAME, MAX_NUM_SEQS and LOG serve another local model
 │   │                                (Qwen3.8-27B, 2026-11-17, 06)
-│   ├── run_dar_qwen35_35b.sh        launch a DAR run against that server; AGENT=t2|t2fix|t2verify{,2,3}|t2rv|t2rvc|t2sc|t2srvc|kirasrvc|kira,
+│   ├── run_dar_qwen35_35b.sh        launch a DAR run against that server; AGENT=t2|t2fix|t2verify{,2,3}|t2rv|t2rvc|t2sc|t2srvc|kirasrvc|t2srvc2|kirasrvc2|kira,
 │   │                                SUBSET=sara|numeric|binary|airline|uscis|all, MODEL=<served name>; writes
 │   │                                harbor-deonticbench/jobs/<MODEL>/...
 │   ├── dar_terminus2_local.py       Terminus2 subclass with a truthful truncation marker
@@ -125,6 +125,10 @@ deontic-reasoning-with-harness/
 │   ├── skills/solver_v5/SKILL.md    solver skill of AGENT=t2srvc (outline first, reader on request,
 │   │                            write_file, one verifier round); solver_v5_tools/ = the same for
 │   │                            tool calls (AGENT=kirasrvc)
+│   ├── skills/solver_v6/, solver_v6_tools/   solver skills of v0.2 (AGENT=t2srvc2, kirasrvc2; 2026-11-30):
+│   │                            v5 plus the handling of labelled findings (11 §13.2)
+│   ├── skills/rubric_report_v4/FORMAT.md   report format of v0.2: silence does not prove a finding;
+│   │                            findings carry rests_on and affects_answer
 │   ├── skills/reader_v2/SKILL.md    reader skill: survey (outline + passages) and query, line ranges only
 │   ├── skills/compaction_v1/SKILL.md  compaction skill: the state page that replaces the middle steps
 │   ├── skills/rubric_<name>_v1/SKILL.md  the rubric table: section_table, fact_table,

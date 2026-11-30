@@ -94,6 +94,11 @@
 #          templates/terminus-kira-srvc.txt + skills/solver_v5_tools/SKILL.md; the other
 #          skills and all --ak tunables are those of t2srvc.
 #          Jobs under jobs/<model>/kirasrvc-<framing>/.
+#   t2srvc2 / kirasrvc2 = the two versions of the harness at v0.2 (claude_docs/11 §13): the
+#          code path of v0.1 with report format rubric_report_v4 (a finding names what it
+#          rests on, stated text or silence, and whether it affects the answer) and solver
+#          skill solver_v6 / solver_v6_tools (the answer value changes only on a finding
+#          that holds and rests on stated text). Jobs under jobs/<model>/<agent>-<framing>/.
 #
 # Examples:
 #   tools/run_dar_qwen35_35b.sh direct --n-tasks 2 --job-name smoke   # smoke test
@@ -207,13 +212,23 @@ case "$AGENT" in
         JOBS="jobs/$MODEL/kirasrvc-$FRAMING"
         N_CONCURRENT="${N_CONCURRENT:-2}"
         export PYTHONPATH="$TOOLS_DIR:meta-harness/reference_examples/terminal_bench_2${PYTHONPATH:+:$PYTHONPATH}" ;;
+  t2srvc2) TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)"   # SRVC harness v0.2 (report format v4, solver v6)
+        AGENT_ARGS="--agent-import-path dar_terminus2_srvc:Terminus2SRVCv02"
+        JOBS="jobs/$MODEL/t2srvc2-$FRAMING"
+        N_CONCURRENT="${N_CONCURRENT:-2}"
+        export PYTHONPATH="$TOOLS_DIR${PYTHONPATH:+:$PYTHONPATH}" ;;
+  kirasrvc2) TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)"   # SRVC harness v0.2 on KIRA's loop
+        AGENT_ARGS="--agent-import-path dar_kira_srvc:KiraSRVCv02"
+        JOBS="jobs/$MODEL/kirasrvc2-$FRAMING"
+        N_CONCURRENT="${N_CONCURRENT:-2}"
+        export PYTHONPATH="$TOOLS_DIR:meta-harness/reference_examples/terminal_bench_2${PYTHONPATH:+:$PYTHONPATH}" ;;
   kira) AGENT_ARGS="--agent-import-path dar_kira_local:AgentHarness"   # tools/dar_kira_local.py wraps agents.baseline_kira
         JOBS="jobs/$MODEL/kira-$FRAMING"
         TOOLS_DIR="$(cd "$(dirname "$0")" && pwd)"
         export PYTHONPATH="$TOOLS_DIR:meta-harness/reference_examples/terminal_bench_2${PYTHONPATH:+:$PYTHONPATH}"
         BUDGET_ARGS=""
         export HOSTED_VLLM_API_KEY=token-abc123 ;;
-  *) echo "unknown AGENT=$AGENT (t2|t2fix|t2verify|t2verify2|t2verify3|t2rv|t2rvc|t2sc|t2srvc|kirasrvc|kira)" >&2; exit 1 ;;
+  *) echo "unknown AGENT=$AGENT (t2|t2fix|t2verify|t2verify2|t2verify3|t2rv|t2rvc|t2sc|t2srvc|kirasrvc|t2srvc2|kirasrvc2|kira)" >&2; exit 1 ;;
 esac
 N_CONCURRENT="${N_CONCURRENT:-4}"
 

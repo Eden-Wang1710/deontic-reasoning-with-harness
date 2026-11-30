@@ -148,6 +148,28 @@ def quote_found(
     return all(p in normalised_document for p in pieces)
 
 
+FINDING_FIELDS = ("issue", "rule_text", "basis")
+FINDING_LABEL_MAX_CHARS = 40
+
+
+def _finding_labels(finding: dict[str, Any]) -> dict[str, str]:
+    """The short one-line fields a report format adds to a finding beyond issue, rule text
+    and basis (format v4: what the finding rests on, whether it affects the answer). The
+    harness does not interpret them: it logs them and prints them under the finding."""
+    labels: dict[str, str] = {}
+    for key, value in finding.items():
+        if key in FINDING_FIELDS or not isinstance(key, str):
+            continue
+        if isinstance(value, bool):
+            value = "yes" if value else "no"
+        if not isinstance(value, (str, int, float)):
+            continue
+        text = " ".join(str(value).split())
+        if text and len(text) <= FINDING_LABEL_MAX_CHARS:
+            labels[key] = text
+    return labels
+
+
 @dataclass
 class CheckSkill:
     """One check: the skill text sent to the model and the options in its front matter."""
@@ -663,6 +685,15 @@ class Terminus2SolverChecks(Terminus2ReaderVerifier):
             basis = _clip(f.get("basis"))
             if basis:
                 lines.append(f"      Basis: {basis}")
+            labels = f.get("labels") or {}
+            if labels:
+                lines.append(
+                    "      "
+                    + "; ".join(
+                        f"{k.replace('_', ' ').capitalize()}: {v}"
+                        for k, v in labels.items()
+                    )
+                )
         return lines
 
     def _build_check_packet(
@@ -865,6 +896,7 @@ class Terminus2SolverChecks(Terminus2ReaderVerifier):
                         "issue": str(f.get("issue") or "").strip(),
                         "rule_text": str(f.get("rule_text") or "").strip(),
                         "basis": str(f.get("basis") or "").strip(),
+                        "labels": _finding_labels(f),
                         "quote_found": found,
                         # A quote that is there supports a finding; so does no quote where
                         # the skill does not ask for one (an arithmetic step).

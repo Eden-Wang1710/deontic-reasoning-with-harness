@@ -922,3 +922,71 @@ Single runs at temperature 0.7. Cost in cents per task, with cache.
 🔶 Across the four subsets the verifier round gains in all four runs on the sets with a numeric
 answer (most first answers are wrong, and a second pass with findings repairs some) and has no
 net gain on the sets with a two-valued answer (-2, +2, 0, -4: 4 tasks lost over the four runs).
+
+## 13. v0.2 (2026-11-30)
+
+Owner, 2026-11-30: the one cell where v0.1 is behind the DAR paper by more than noise is
+USCIS-AAO on the terminus-kira version (macro-F1 0.464 against 0.72); start there, call the
+result v0.2, target: better than the paper. `AGENT=t2srvc2` and `AGENT=kirasrvc2`.
+
+### 13.1 What v0.1 does on USCIS-AAO 🔶
+
+From `srvc-uscis-run1` and `kirasrvc-uscis-run1` (§12.2, §12.4), read with the gold labels
+offline:
+
+- **The first answers are the same.** The two versions give the same answer before the report
+  on 24 of 28 tasks and are both at 17/28. Nine tasks are wrong in both.
+- **The verifier does not separate right from wrong answers.** In the terminus-kira run the
+  section table fails 9 of 17 right first answers and 3 of 11 wrong ones. On 4 of the 9 tasks
+  that both versions answer wrong, all three rubrics pass.
+- **The four lost tasks of the terminus-kira run** (`3ea42a14`, `9cde868d`, `d9377ea9`,
+  `fbfd1fe8`; right before the report, wrong after it): in three of them the finding that
+  moved the solver rests on what the material does not say. One cites the ground rule itself
+  ("facts not mentioned as previously submitted were not submitted, making them new facts"),
+  one faults the answer for a requirement "not found in the rule document", one takes two
+  words of the case summary literally.
+- **Cause.** The ground rule of report format v3 reads the case as complete: what it does not
+  mention did not happen (§10 of `10`, written for SARA, whose labels come from programs with
+  negation as failure). A USCIS-AAO case is a summary of a proceeding and its statute file is
+  an excerpt of 574 to 3,231 characters. There the rule licenses findings from what a summary
+  leaves out, and the solver of v0.1 has no way to tell such a finding from one that rests on
+  stated text.
+- **The nine tasks wrong in both versions** go both ways (gold Accepted answered Dismissed 4,
+  the reverse 5). They are judgments on the weight of evidence and on whether a party's
+  argument is established. The verifier reads the same material with the same model, so it
+  does not find them. **The verifier round cannot lift USCIS-AAO above the first answers**
+  (17/28, macro-F1 0.607); v0.2 as defined below can only stop the loss.
+
+### 13.2 What changes
+
+| | v0.1 | v0.2 |
+| --- | --- | --- |
+| Report format | `rubric_report_v3`: the case is complete, a condition that requires an absence is met when the case is silent | `rubric_report_v4`: silence does not fault the answer file (as before) **and does not prove a finding**; a finding names its ground, `rests_on: stated \| silence`, and its effect, `affects_answer: yes \| no \| unclear` |
+| Solver skill | `solver_v5`, `solver_v5_tools`: a finding holds or does not hold | `solver_v6`, `solver_v6_tools`: correcting the file and changing the answer value are two decisions; the value changes only on a finding that holds, rests on stated text and changes a step the value depends on |
+| Harness code | findings have issue, rule text, basis | further one-line fields of a finding are logged and printed under it as labels (`_finding_labels`); the harness does not interpret them |
+| terminus-kira adapter | a reply that ends inside a tool call is sent back in the history; the server then rejects every later request (2 Airline trials, §12.4) | such a reply is handled like any cut reply (`_arguments_complete`, `_cut_reply`) |
+
+Unchanged: the architecture, the three rubrics, the reader, compaction, all parameters. The
+decision on every finding stays with the solver; nothing is judged from the trajectory.
+
+Not in v0.2:
+
+- **No offline replay of the verifier.** It was the plan. The verifier writes 64% of the
+  output tokens of a USCIS-AAO run (472K of 740K), so replaying it on the 56 stored first
+  answers costs as much server time as a full run, and a full run also shows what the solver
+  does with the labels.
+- **Nothing that changes the first answer.** One candidate for the solver skill came out of
+  reading the nine tasks: keep apart what the case states as having happened and what it
+  reports someone as claiming or as having decided. It is guidance on reasoning, not on the
+  harness, so it is left for the owner to decide.
+
+🔶 v0.2 was designed after reading the USCIS-AAO results of v0.1. Its USCIS-AAO numbers are
+therefore not held-out numbers; those of v0.1 in §12 remain the held-out ones. 28 tasks in one
+run at temperature 0.7 have a 95% interval of about ±18 points.
+
+### 13.3 Runs
+
+Queue of 2026-11-30 (one script: server up, two smoke tasks per version on USCIS-AAO, a
+mechanical gate, the runs, server down): `kirasrvc2-uscis-run1` and `kirasrvc2-binary-run1`,
+then `srvc2-uscis-run1` and `srvc2-binary-run1`. SARA binary is the other two-valued subset
+and the regression check for the ground rule that was written for it. Results follow here.

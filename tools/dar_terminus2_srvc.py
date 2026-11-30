@@ -119,6 +119,9 @@ SOLVER_V5_SKILL_PATH = SKILLS_DIR / "solver_v5" / "SKILL.md"
 READER_V2_SKILL_PATH = SKILLS_DIR / "reader_v2" / "SKILL.md"
 COMPACTION_SKILL_PATH = SKILLS_DIR / "compaction_v1" / "SKILL.md"
 RUBRIC_FORMAT_PATH = SKILLS_DIR / "rubric_report_v3" / "FORMAT.md"
+# v0.2: findings labelled with their ground and their effect on the answer
+SOLVER_V6_SKILL_PATH = SKILLS_DIR / "solver_v6" / "SKILL.md"
+RUBRIC_FORMAT_V4_PATH = SKILLS_DIR / "rubric_report_v4" / "FORMAT.md"
 SRVC_TEMPLATE_PATH = TOOLS_DIR / "templates" / "terminus-json-multiagent-v5.txt"
 DEFAULT_RUBRICS = (
     "rubric_section_table_v1,rubric_fact_table_v1,rubric_grounded_reasoning_v1"
@@ -1668,3 +1671,29 @@ class Terminus2SRVC(Terminus2SolverChecks):
             path.write_text(json.dumps(data, indent=2))
         except Exception as exc:
             self.logger.error(f"Failed to extend the summary: {exc}")
+
+
+class Terminus2SRVCv02(Terminus2SRVC):
+    """Solver-reader-verifier-compaction harness v0.2. The architecture and the code path
+    are those of v0.1; two skills differ. Report format v4: a finding names what it rests
+    on (stated text or the silence of the case or the rule document) and whether it affects
+    the answer. Solver skill v6: the answer value changes only on a finding that holds and
+    rests on stated text. The harness prints the labels and does not act on them."""
+
+    def __init__(
+        self,
+        *args,
+        rubric_format_path: str | None = None,
+        solver_skill_path: str | None = None,
+        **kwargs,
+    ):
+        super().__init__(
+            *args,
+            rubric_format_path=rubric_format_path or str(RUBRIC_FORMAT_V4_PATH),
+            solver_skill_path=solver_skill_path or str(SOLVER_V6_SKILL_PATH),
+            **kwargs,
+        )
+
+    @staticmethod
+    def name() -> str:
+        return "terminus-2-srvc-v0.2"
