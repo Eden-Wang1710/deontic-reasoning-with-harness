@@ -129,6 +129,8 @@ deontic-reasoning-with-harness/
 │   │                            v5 plus the handling of labelled findings (11 §13.2)
 │   ├── skills/solver_v7/, solver_v7_tools/   v6 plus one line in step 2: stated facts and reported claims
 │   │                            are kept apart (owner's approval 2026-11-30; --ak solver_skill_path; 11 §13.4)
+│   ├── skills/solver_review_v1_tools/, solver_review_v2_tools/   v6 (tool calls) plus a section for reviews of an
+│   │                            earlier decision, USCIS-AAO cell of the terminus-kira version only (11 §13.5)
 │   ├── skills/rubric_report_v4/FORMAT.md   report format of v0.2: silence does not prove a finding;
 │   │                            findings carry rests_on and affects_answer
 │   ├── skills/reader_v2/SKILL.md    reader skill: survey (outline + passages) and query, line ranges only
@@ -149,6 +151,8 @@ deontic-reasoning-with-harness/
 │   │                            always uses price_card.json (10 §7.3)
 │   ├── pricing/price_card_qwen3.5-9b.json  OpenRouter price of qwen/qwen3.5-9b fetched 2026-11-22
 │   │                            (0.17 / 0.25, no cache-read price), for reporting the BCP runs (13 §4)
+│   ├── uscis_first_answer_proxy.py  first-answer proxy on USCIS-AAO: one call per sample, statute inline,
+│   │                            optional guidance text; screens solver guidance before a full run (11 §13.5)
 │   ├── inference_cost.py            inference cost of job dirs: tokens and cents per task and per role,
 │   │                            without a cache and with a simulated prompt cache inside each trial,
 │   │                            as a multiple of a baseline job; reads the ledger, or the debug logs
@@ -163,6 +167,8 @@ deontic-reasoning-with-harness/
 │   │                            outputs/kirasrvc_{airline,uscis}_run1_inference_cost.json (11 §12.4);
 │   │                            outputs/{kirasrvc2,srvc2}_{uscis,binary}_run1_inference_cost.json (v0.2, 11 §13.3);
 │   │                            outputs/kirasrvc2_s7_{uscis,binary}_run1_inference_cost.json (v0.2 + solver v7, 11 §13.4);
+│   │                            outputs/kirasrvc2_review{1,2}_uscis_run1_inference_cost.json and
+│   │                            outputs/uscis_first_answer_proxy/ (guidance texts g1-g4, per-task answers) (11 §13.5);
 │   │                            outputs/sc_run1_numeric_qwen38_27b_inference_cost.json (both models,
 │   │                            Qwen3.5 card) and ..._own_card.json (Qwen3.8-27B price) (10 §7.3);
 │   │                            outputs/db_direct_qwen35_inference_cost.json from db_direct_cost.py (10 §7.4)

@@ -1,0 +1,1765 @@
+{
+  "price_usd_per_token": {
+    "input": 1.4e-07,
+    "output": 1e-06,
+    "cache_read": 5.0000000000000004e-08
+  },
+  "jobs": [
+    {
+      "job": "jobs/qwen3.5-35b-a3b/kirasrvc2-direct/kirasrvc2-review1-uscis-run1",
+      "n_trials": 28,
+      "accuracy": 0.5,
+      "n_correct": 14.0,
+      "exceptions": 0,
+      "budget_exhausted": 0,
+      "cut_off_calls": 32,
+      "unknown_calls": 0,
+      "source": [
+        "ledger"
+      ],
+      "totals_differ_from_harbor": 0,
+      "mean": {
+        "calls": 13.142857142857142,
+        "input": 87223.28571428571,
+        "cached": 61067.107142857145,
+        "output": 26877.85714285714,
+        "usd_no_cache": 0.03908911714285714,
+        "usd_cache": 0.0335930775
+      },
+      "usd_no_cache": {
+        "median": 0.03973248,
+        "p95": 0.05660996,
+        "max": 0.056915759999999996
+      },
+      "usd_cache": {
+        "median": 0.033304345,
+        "p95": 0.04939293,
+        "max": 0.04990757
+      },
+      "roles": {
+        "reader": {
+          "calls": 71,
+          "input": 539709,
+          "cached": 303187,
+          "output": 95293,
+          "usd_no_cache": 0.17085225999999998,
+          "usd_cache": 0.14356542999999997
+        },
+        "solver": {
+          "calls": 181,
+          "input": 1288636,
+          "cached": 1169579,
+          "output": 226801,
+          "usd_no_cache": 0.40721004,
+          "usd_cache": 0.3019479299999999
+        },
+        "verifier.section_table": {
+          "calls": 35,
+          "input": 166407,
+          "cached": 24329,
+          "output": 113335,
+          "usd_no_cache": 0.13663198,
+          "usd_cache": 0.13444237000000003
+        },
+        "verifier.fact_table": {
+          "calls": 45,
+          "input": 282747,
+          "cached": 131050,
+          "output": 180903,
+          "usd_no_cache": 0.22048758000000002,
+          "usd_cache": 0.20869308
+        },
+        "verifier.grounded_reasoning": {
+          "calls": 36,
+          "input": 164753,
+          "cached": 81734,
+          "output": 136248,
+          "usd_no_cache": 0.15931341999999998,
+          "usd_cache": 0.15195736
+        }
+      },
+      "trials": [
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__4hrJXK2",
+          "task": "deonticbench-direct-uscis-aao-uscis-979c1db1",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 103685,
+          "harbor_output": 37258,
+          "roles": {
+            "reader": {
+              "calls": 4,
+              "input": 30365,
+              "cached": 19723,
+              "output": 8355,
+              "usd_no_cache": 0.0126061,
+              "usd_cache": 0.01083103
+            },
+            "solver": {
+              "calls": 6,
+              "input": 40033,
+              "cached": 36106,
+              "output": 8888,
+              "usd_no_cache": 0.014492620000000001,
+              "usd_cache": 0.01124308
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3485,
+              "cached": 0,
+              "output": 2498,
+              "usd_no_cache": 0.0029858999999999997,
+              "usd_cache": 0.0029858999999999997
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 14940,
+              "cached": 5632,
+              "output": 9224,
+              "usd_no_cache": 0.0113156,
+              "usd_cache": 0.010808719999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 14862,
+              "cached": 5594,
+              "output": 8293,
+              "usd_no_cache": 0.01037368,
+              "usd_cache": 0.00987022
+            }
+          },
+          "calls": 15,
+          "input": 103685,
+          "cached": 67055,
+          "output": 37258,
+          "usd_no_cache": 0.0517739,
+          "usd_cache": 0.04573895
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__6hnMwRk",
+          "task": "deonticbench-direct-uscis-aao-uscis-4a944215",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 119573,
+          "harbor_output": 26100,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 27630,
+              "cached": 18302,
+              "output": 2828,
+              "usd_no_cache": 0.0066962,
+              "usd_cache": 0.0050490199999999996
+            },
+            "solver": {
+              "calls": 6,
+              "input": 57002,
+              "cached": 50338,
+              "output": 4143,
+              "usd_no_cache": 0.01212328,
+              "usd_cache": 0.00759286
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 15679,
+              "cached": 3796,
+              "output": 8392,
+              "usd_no_cache": 0.01058706,
+              "usd_cache": 0.01024542
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 15563,
+              "cached": 6051,
+              "output": 9013,
+              "usd_no_cache": 0.01119182,
+              "usd_cache": 0.01064723
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3699,
+              "cached": 2314,
+              "output": 1724,
+              "usd_no_cache": 0.00224186,
+              "usd_cache": 0.0020336
+            }
+          },
+          "calls": 14,
+          "input": 119573,
+          "cached": 80801,
+          "output": 26100,
+          "usd_no_cache": 0.04284022,
+          "usd_cache": 0.03556813
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__6znUupu",
+          "task": "deonticbench-direct-uscis-aao-uscis-d036757e",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 150236,
+          "harbor_output": 31059,
+          "roles": {
+            "reader": {
+              "calls": 4,
+              "input": 43508,
+              "cached": 27699,
+              "output": 9279,
+              "usd_no_cache": 0.01537012,
+              "usd_cache": 0.01287721
+            },
+            "solver": {
+              "calls": 11,
+              "input": 93390,
+              "cached": 85802,
+              "output": 8403,
+              "usd_no_cache": 0.0214776,
+              "usd_cache": 0.01375542
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3255,
+              "cached": 0,
+              "output": 1728,
+              "usd_no_cache": 0.0021837,
+              "usd_cache": 0.0021837
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 3197,
+              "cached": 1917,
+              "output": 7648,
+              "usd_no_cache": 0.00809558,
+              "usd_cache": 0.00792305
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 6886,
+              "cached": 5074,
+              "output": 4001,
+              "usd_no_cache": 0.00496504,
+              "usd_cache": 0.00450838
+            }
+          },
+          "calls": 19,
+          "input": 150236,
+          "cached": 120492,
+          "output": 31059,
+          "usd_no_cache": 0.05209204,
+          "usd_cache": 0.04124776
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__AUk77wo",
+          "task": "deonticbench-direct-uscis-aao-uscis-7710d382",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 60464,
+          "harbor_output": 33712,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6315,
+              "cached": 0,
+              "output": 980,
+              "usd_no_cache": 0.0018641,
+              "usd_cache": 0.0018641
+            },
+            "solver": {
+              "calls": 6,
+              "input": 33948,
+              "cached": 31259,
+              "output": 20550,
+              "usd_no_cache": 0.02530272,
+              "usd_cache": 0.022489409999999998
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3082,
+              "cached": 0,
+              "output": 2090,
+              "usd_no_cache": 0.00252148,
+              "usd_cache": 0.00252148
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 14134,
+              "cached": 4915,
+              "output": 8723,
+              "usd_no_cache": 0.01070176,
+              "usd_cache": 0.01025941
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 2985,
+              "cached": 1891,
+              "output": 1369,
+              "usd_no_cache": 0.0017869000000000001,
+              "usd_cache": 0.00161671
+            }
+          },
+          "calls": 11,
+          "input": 60464,
+          "cached": 38065,
+          "output": 33712,
+          "usd_no_cache": 0.04217696,
+          "usd_cache": 0.03875111
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__BgNEcsy",
+          "task": "deonticbench-direct-uscis-aao-uscis-e2f62d25",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 114429,
+          "harbor_output": 32148,
+          "roles": {
+            "reader": {
+              "calls": 5,
+              "input": 36491,
+              "cached": 27044,
+              "output": 3799,
+              "usd_no_cache": 0.00890774,
+              "usd_cache": 0.00647378
+            },
+            "solver": {
+              "calls": 8,
+              "input": 54274,
+              "cached": 49599,
+              "output": 5345,
+              "usd_no_cache": 0.012943360000000001,
+              "usd_cache": 0.00847945
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 6675,
+              "cached": 3039,
+              "output": 6446,
+              "usd_no_cache": 0.0073805,
+              "usd_cache": 0.00710699
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 14047,
+              "cached": 4818,
+              "output": 8886,
+              "usd_no_cache": 0.01085258,
+              "usd_cache": 0.01041896
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 2942,
+              "cached": 1837,
+              "output": 7672,
+              "usd_no_cache": 0.00808388,
+              "usd_cache": 0.00791855
+            }
+          },
+          "calls": 18,
+          "input": 114429,
+          "cached": 86337,
+          "output": 32148,
+          "usd_no_cache": 0.04816806,
+          "usd_cache": 0.04039773
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__CECT7qd",
+          "task": "deonticbench-direct-uscis-aao-uscis-9cde868d",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 66267,
+          "harbor_output": 28563,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6860,
+              "cached": 0,
+              "output": 1236,
+              "usd_no_cache": 0.0021964,
+              "usd_cache": 0.0021964
+            },
+            "solver": {
+              "calls": 4,
+              "input": 35012,
+              "cached": 30364,
+              "output": 9264,
+              "usd_no_cache": 0.01416568,
+              "usd_cache": 0.01143292
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 16324,
+              "cached": 4113,
+              "output": 8436,
+              "usd_no_cache": 0.01072136,
+              "usd_cache": 0.01035119
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 4055,
+              "cached": 2422,
+              "output": 2615,
+              "usd_no_cache": 0.0031826999999999997,
+              "usd_cache": 0.0029647199999999997
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 4016,
+              "cached": 2423,
+              "output": 7012,
+              "usd_no_cache": 0.00757424,
+              "usd_cache": 0.00735617
+            }
+          },
+          "calls": 9,
+          "input": 66267,
+          "cached": 39322,
+          "output": 28563,
+          "usd_no_cache": 0.03784038,
+          "usd_cache": 0.034301399999999996
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__DqAvDY5",
+          "task": "deonticbench-direct-uscis-aao-uscis-86108351",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 61131,
+          "harbor_output": 23699,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6493,
+              "cached": 0,
+              "output": 1054,
+              "usd_no_cache": 0.00196302,
+              "usd_cache": 0.00196302
+            },
+            "solver": {
+              "calls": 4,
+              "input": 22192,
+              "cached": 20561,
+              "output": 3769,
+              "usd_no_cache": 0.00687588,
+              "usd_cache": 0.00502539
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 14697,
+              "cached": 3305,
+              "output": 8231,
+              "usd_no_cache": 0.01028858,
+              "usd_cache": 0.00999113
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 3247,
+              "cached": 2058,
+              "output": 2112,
+              "usd_no_cache": 0.0025665799999999997,
+              "usd_cache": 0.00238136
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 14502,
+              "cached": 5267,
+              "output": 8533,
+              "usd_no_cache": 0.01056328,
+              "usd_cache": 0.01008925
+            }
+          },
+          "calls": 10,
+          "input": 61131,
+          "cached": 31191,
+          "output": 23699,
+          "usd_no_cache": 0.03225734,
+          "usd_cache": 0.02945015
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__GEjijSq",
+          "task": "deonticbench-direct-uscis-aao-uscis-e2ec2a0e",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 82077,
+          "harbor_output": 20618,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6610,
+              "cached": 0,
+              "output": 1247,
+              "usd_no_cache": 0.0021723999999999997,
+              "usd_cache": 0.0021723999999999997
+            },
+            "solver": {
+              "calls": 7,
+              "input": 53812,
+              "cached": 48690,
+              "output": 6215,
+              "usd_no_cache": 0.013748680000000001,
+              "usd_cache": 0.00936658
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3455,
+              "cached": 0,
+              "output": 1068,
+              "usd_no_cache": 0.0015517,
+              "usd_cache": 0.0015517
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 3397,
+              "cached": 2235,
+              "output": 3741,
+              "usd_no_cache": 0.00421658,
+              "usd_cache": 0.00401543
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 14803,
+              "cached": 5595,
+              "output": 8347,
+              "usd_no_cache": 0.01041942,
+              "usd_cache": 0.00991587
+            }
+          },
+          "calls": 12,
+          "input": 82077,
+          "cached": 56520,
+          "output": 20618,
+          "usd_no_cache": 0.03210878,
+          "usd_cache": 0.02702198
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__GzdTed3",
+          "task": "deonticbench-direct-uscis-aao-uscis-e3f48ef6",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 80115,
+          "harbor_output": 19811,
+          "roles": {
+            "reader": {
+              "calls": 4,
+              "input": 29358,
+              "cached": 19586,
+              "output": 5241,
+              "usd_no_cache": 0.009351120000000001,
+              "usd_cache": 0.0075883800000000005
+            },
+            "solver": {
+              "calls": 7,
+              "input": 41183,
+              "cached": 38411,
+              "output": 8176,
+              "usd_no_cache": 0.01394162,
+              "usd_cache": 0.01048463
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3243,
+              "cached": 0,
+              "output": 1819,
+              "usd_no_cache": 0.0022730199999999997,
+              "usd_cache": 0.0022730199999999997
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 3185,
+              "cached": 1933,
+              "output": 2925,
+              "usd_no_cache": 0.0033709,
+              "usd_cache": 0.00319693
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3146,
+              "cached": 1936,
+              "output": 1650,
+              "usd_no_cache": 0.00209044,
+              "usd_cache": 0.0019162
+            }
+          },
+          "calls": 14,
+          "input": 80115,
+          "cached": 61866,
+          "output": 19811,
+          "usd_no_cache": 0.031027100000000002,
+          "usd_cache": 0.02545916
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__MC2wNzz",
+          "task": "deonticbench-direct-uscis-aao-uscis-3ea42a14",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 95692,
+          "harbor_output": 33248,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6547,
+              "cached": 0,
+              "output": 1676,
+              "usd_no_cache": 0.00259258,
+              "usd_cache": 0.00259258
+            },
+            "solver": {
+              "calls": 7,
+              "input": 54676,
+              "cached": 49927,
+              "output": 10249,
+              "usd_no_cache": 0.01790364,
+              "usd_cache": 0.013410209999999999
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 15491,
+              "cached": 3702,
+              "output": 8562,
+              "usd_no_cache": 0.01073074,
+              "usd_cache": 0.01039756
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 15373,
+              "cached": 5782,
+              "output": 9318,
+              "usd_no_cache": 0.01147022,
+              "usd_cache": 0.01094984
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3605,
+              "cached": 2139,
+              "output": 3443,
+              "usd_no_cache": 0.0039477,
+              "usd_cache": 0.00375519
+            }
+          },
+          "calls": 13,
+          "input": 95692,
+          "cached": 61550,
+          "output": 33248,
+          "usd_no_cache": 0.04664488,
+          "usd_cache": 0.04110538
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__MNSa8CG",
+          "task": "deonticbench-direct-uscis-aao-uscis-0ce54e09",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 101856,
+          "harbor_output": 23118,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6563,
+              "cached": 0,
+              "output": 2631,
+              "usd_no_cache": 0.0035498200000000004,
+              "usd_cache": 0.0035498200000000004
+            },
+            "solver": {
+              "calls": 6,
+              "input": 59062,
+              "cached": 48973,
+              "output": 5925,
+              "usd_no_cache": 0.01419368,
+              "usd_cache": 0.00978611
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3648,
+              "cached": 0,
+              "output": 1132,
+              "usd_no_cache": 0.0016427199999999999,
+              "usd_cache": 0.0016427199999999999
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 29032,
+              "cached": 17544,
+              "output": 11833,
+              "usd_no_cache": 0.01589748,
+              "usd_cache": 0.01431852
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3551,
+              "cached": 2279,
+              "output": 1597,
+              "usd_no_cache": 0.00209414,
+              "usd_cache": 0.0018890299999999999
+            }
+          },
+          "calls": 12,
+          "input": 101856,
+          "cached": 68796,
+          "output": 23118,
+          "usd_no_cache": 0.037377839999999996,
+          "usd_cache": 0.0311862
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__PJ5SWG7",
+          "task": "deonticbench-direct-uscis-aao-uscis-11c5b710",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 124143,
+          "harbor_output": 23858,
+          "roles": {
+            "reader": {
+              "calls": 6,
+              "input": 45088,
+              "cached": 33553,
+              "output": 4087,
+              "usd_no_cache": 0.01039932,
+              "usd_cache": 0.0073795499999999995
+            },
+            "solver": {
+              "calls": 11,
+              "input": 70705,
+              "cached": 66111,
+              "output": 7010,
+              "usd_no_cache": 0.0169087,
+              "usd_cache": 0.01095871
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 2835,
+              "cached": 0,
+              "output": 3495,
+              "usd_no_cache": 0.0038919,
+              "usd_cache": 0.0038919
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 2777,
+              "cached": 1846,
+              "output": 1963,
+              "usd_no_cache": 0.00235178,
+              "usd_cache": 0.00218564
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 2738,
+              "cached": 1847,
+              "output": 7303,
+              "usd_no_cache": 0.00768632,
+              "usd_cache": 0.007520089999999999
+            }
+          },
+          "calls": 20,
+          "input": 124143,
+          "cached": 103357,
+          "output": 23858,
+          "usd_no_cache": 0.04123802,
+          "usd_cache": 0.03193589
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__SGHVRmF",
+          "task": "deonticbench-direct-uscis-aao-uscis-d9377ea9",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 63743,
+          "harbor_output": 21710,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6309,
+              "cached": 0,
+              "output": 1777,
+              "usd_no_cache": 0.0026602600000000002,
+              "usd_cache": 0.0026602600000000002
+            },
+            "solver": {
+              "calls": 5,
+              "input": 43209,
+              "cached": 37749,
+              "output": 5467,
+              "usd_no_cache": 0.01151626,
+              "usd_cache": 0.00811885
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3386,
+              "cached": 0,
+              "output": 2488,
+              "usd_no_cache": 0.00296204,
+              "usd_cache": 0.00296204
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 7550,
+              "cached": 5269,
+              "output": 4806,
+              "usd_no_cache": 0.005862999999999999,
+              "usd_cache": 0.005388789999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3289,
+              "cached": 1943,
+              "output": 7172,
+              "usd_no_cache": 0.00763246,
+              "usd_cache": 0.007457589999999999
+            }
+          },
+          "calls": 10,
+          "input": 63743,
+          "cached": 44961,
+          "output": 21710,
+          "usd_no_cache": 0.030634019999999998,
+          "usd_cache": 0.026587529999999998
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__XooHMcs",
+          "task": "deonticbench-direct-uscis-aao-uscis-f067f697",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 120099,
+          "harbor_output": 23228,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6924,
+              "cached": 0,
+              "output": 850,
+              "usd_no_cache": 0.00181936,
+              "usd_cache": 0.00181936
+            },
+            "solver": {
+              "calls": 8,
+              "input": 75740,
+              "cached": 67395,
+              "output": 6141,
+              "usd_no_cache": 0.016744600000000002,
+              "usd_cache": 0.010679049999999999
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 4002,
+              "cached": 0,
+              "output": 3963,
+              "usd_no_cache": 0.004523279999999999,
+              "usd_cache": 0.004523279999999999
+            },
+            "verifier.fact_table": {
+              "calls": 3,
+              "input": 29528,
+              "cached": 18482,
+              "output": 10858,
+              "usd_no_cache": 0.014991919999999999,
+              "usd_cache": 0.01332854
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3905,
+              "cached": 2508,
+              "output": 1416,
+              "usd_no_cache": 0.0019627,
+              "usd_cache": 0.00173698
+            }
+          },
+          "calls": 14,
+          "input": 120099,
+          "cached": 88385,
+          "output": 23228,
+          "usd_no_cache": 0.04004186,
+          "usd_cache": 0.03208721
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__YDQaPxZ",
+          "task": "deonticbench-direct-uscis-aao-uscis-4ffc62f6",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 70004,
+          "harbor_output": 30816,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 19620,
+              "cached": 11363,
+              "output": 1278,
+              "usd_no_cache": 0.0040248,
+              "usd_cache": 0.0030021299999999996
+            },
+            "solver": {
+              "calls": 7,
+              "input": 42151,
+              "cached": 38553,
+              "output": 19848,
+              "usd_no_cache": 0.025749139999999997,
+              "usd_cache": 0.02227937
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 2796,
+              "cached": 0,
+              "output": 6140,
+              "usd_no_cache": 0.0065314399999999995,
+              "usd_cache": 0.0065314399999999995
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 2738,
+              "cached": 1702,
+              "output": 2301,
+              "usd_no_cache": 0.00268432,
+              "usd_cache": 0.0025311400000000003
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 2699,
+              "cached": 1705,
+              "output": 1249,
+              "usd_no_cache": 0.00162686,
+              "usd_cache": 0.0014734099999999999
+            }
+          },
+          "calls": 13,
+          "input": 70004,
+          "cached": 53323,
+          "output": 30816,
+          "usd_no_cache": 0.040616559999999996,
+          "usd_cache": 0.03581749
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__ZKH2Hz2",
+          "task": "deonticbench-direct-uscis-aao-uscis-b703c22c",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 44040,
+          "harbor_output": 13367,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6249,
+              "cached": 0,
+              "output": 763,
+              "usd_no_cache": 0.00163786,
+              "usd_cache": 0.00163786
+            },
+            "solver": {
+              "calls": 5,
+              "input": 28391,
+              "cached": 26391,
+              "output": 2400,
+              "usd_no_cache": 0.00637474,
+              "usd_cache": 0.00399955
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3185,
+              "cached": 0,
+              "output": 854,
+              "usd_no_cache": 0.0012999,
+              "usd_cache": 0.0012999
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 3127,
+              "cached": 1824,
+              "output": 5756,
+              "usd_no_cache": 0.006193779999999999,
+              "usd_cache": 0.006029619999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3088,
+              "cached": 1824,
+              "output": 3594,
+              "usd_no_cache": 0.00402632,
+              "usd_cache": 0.00386216
+            }
+          },
+          "calls": 9,
+          "input": 44040,
+          "cached": 30039,
+          "output": 13367,
+          "usd_no_cache": 0.0195326,
+          "usd_cache": 0.016829089999999998
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__apsvGXo",
+          "task": "deonticbench-direct-uscis-aao-uscis-cbcadc1b",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 78265,
+          "harbor_output": 28466,
+          "roles": {
+            "reader": {
+              "calls": 4,
+              "input": 29383,
+              "cached": 19981,
+              "output": 6164,
+              "usd_no_cache": 0.01027762,
+              "usd_cache": 0.00847933
+            },
+            "solver": {
+              "calls": 5,
+              "input": 27720,
+              "cached": 25991,
+              "output": 7999,
+              "usd_no_cache": 0.0118798,
+              "usd_cache": 0.00954061
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3322,
+              "cached": 0,
+              "output": 1297,
+              "usd_no_cache": 0.00176208,
+              "usd_cache": 0.00176208
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 14615,
+              "cached": 5169,
+              "output": 8842,
+              "usd_no_cache": 0.0108881,
+              "usd_cache": 0.010422889999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3225,
+              "cached": 1906,
+              "output": 4164,
+              "usd_no_cache": 0.0046155,
+              "usd_cache": 0.00444396
+            }
+          },
+          "calls": 13,
+          "input": 78265,
+          "cached": 53047,
+          "output": 28466,
+          "usd_no_cache": 0.039423099999999996,
+          "usd_cache": 0.03464887
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__bkwVYCT",
+          "task": "deonticbench-direct-uscis-aao-uscis-fbfd1fe8",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 117614,
+          "harbor_output": 40144,
+          "roles": {
+            "reader": {
+              "calls": 6,
+              "input": 43222,
+              "cached": 32811,
+              "output": 6354,
+              "usd_no_cache": 0.012405079999999999,
+              "usd_cache": 0.00945209
+            },
+            "solver": {
+              "calls": 5,
+              "input": 31787,
+              "cached": 28551,
+              "output": 8111,
+              "usd_no_cache": 0.012561180000000002,
+              "usd_cache": 0.00999159
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 14305,
+              "cached": 3109,
+              "output": 8368,
+              "usd_no_cache": 0.0103707,
+              "usd_cache": 0.01009089
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 14189,
+              "cached": 5019,
+              "output": 8889,
+              "usd_no_cache": 0.01087546,
+              "usd_cache": 0.010423749999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 14111,
+              "cached": 4981,
+              "output": 8422,
+              "usd_no_cache": 0.010397539999999999,
+              "usd_cache": 0.00994925
+            }
+          },
+          "calls": 17,
+          "input": 117614,
+          "cached": 74471,
+          "output": 40144,
+          "usd_no_cache": 0.05660996,
+          "usd_cache": 0.04990757
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__bvxkCgv",
+          "task": "deonticbench-direct-uscis-aao-uscis-9774ab30",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 104284,
+          "harbor_output": 42316,
+          "roles": {
+            "reader": {
+              "calls": 4,
+              "input": 38859,
+              "cached": 28183,
+              "output": 4269,
+              "usd_no_cache": 0.00970926,
+              "usd_cache": 0.00717279
+            },
+            "solver": {
+              "calls": 8,
+              "input": 55302,
+              "cached": 51052,
+              "output": 24331,
+              "usd_no_cache": 0.032073279999999996,
+              "usd_cache": 0.0274786
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3426,
+              "cached": 0,
+              "output": 2125,
+              "usd_no_cache": 0.0026046399999999996,
+              "usd_cache": 0.0026046399999999996
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 3368,
+              "cached": 2175,
+              "output": 7277,
+              "usd_no_cache": 0.00774852,
+              "usd_cache": 0.0075527699999999994
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3329,
+              "cached": 2177,
+              "output": 4314,
+              "usd_no_cache": 0.00478006,
+              "usd_cache": 0.0045841300000000005
+            }
+          },
+          "calls": 15,
+          "input": 104284,
+          "cached": 83587,
+          "output": 42316,
+          "usd_no_cache": 0.056915759999999996,
+          "usd_cache": 0.04939293
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__dBvB8Gb",
+          "task": "deonticbench-direct-uscis-aao-uscis-681f96e2",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 120785,
+          "harbor_output": 32710,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 20679,
+              "cached": 6888,
+              "output": 8452,
+              "usd_no_cache": 0.011347059999999999,
+              "usd_cache": 0.01072714
+            },
+            "solver": {
+              "calls": 7,
+              "input": 76805,
+              "cached": 68143,
+              "output": 6938,
+              "usd_no_cache": 0.0176907,
+              "usd_cache": 0.01155783
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3857,
+              "cached": 0,
+              "output": 1881,
+              "usd_no_cache": 0.0024209799999999997,
+              "usd_cache": 0.0024209799999999997
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 15684,
+              "cached": 6263,
+              "output": 8799,
+              "usd_no_cache": 0.01099476,
+              "usd_cache": 0.01043109
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3760,
+              "cached": 2465,
+              "output": 6640,
+              "usd_no_cache": 0.0071664,
+              "usd_cache": 0.00694455
+            }
+          },
+          "calls": 13,
+          "input": 120785,
+          "cached": 83759,
+          "output": 32710,
+          "usd_no_cache": 0.049619899999999995,
+          "usd_cache": 0.04208159
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__fFR2WZ8",
+          "task": "deonticbench-direct-uscis-aao-uscis-b299cdcf",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 53049,
+          "harbor_output": 23249,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6006,
+              "cached": 0,
+              "output": 762,
+              "usd_no_cache": 0.00160284,
+              "usd_cache": 0.00160284
+            },
+            "solver": {
+              "calls": 5,
+              "input": 27589,
+              "cached": 25495,
+              "output": 4932,
+              "usd_no_cache": 0.00879446,
+              "usd_cache": 0.006499909999999999
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 2895,
+              "cached": 0,
+              "output": 7616,
+              "usd_no_cache": 0.0080213,
+              "usd_cache": 0.0080213
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 13761,
+              "cached": 4459,
+              "output": 8761,
+              "usd_no_cache": 0.010687539999999999,
+              "usd_cache": 0.01028623
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 2798,
+              "cached": 1624,
+              "output": 1178,
+              "usd_no_cache": 0.0015697200000000001,
+              "usd_cache": 0.00142356
+            }
+          },
+          "calls": 10,
+          "input": 53049,
+          "cached": 31578,
+          "output": 23249,
+          "usd_no_cache": 0.03067586,
+          "usd_cache": 0.02783384
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__ghoeiuw",
+          "task": "deonticbench-direct-uscis-aao-uscis-b2ea0966",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 44546,
+          "harbor_output": 9336,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 5975,
+              "cached": 0,
+              "output": 969,
+              "usd_no_cache": 0.0018054999999999998,
+              "usd_cache": 0.0018054999999999998
+            },
+            "solver": {
+              "calls": 5,
+              "input": 27460,
+              "cached": 25495,
+              "output": 3189,
+              "usd_no_cache": 0.0070334,
+              "usd_cache": 0.00473885
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 2774,
+              "cached": 0,
+              "output": 1349,
+              "usd_no_cache": 0.0017373599999999999,
+              "usd_cache": 0.0017373599999999999
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 2716,
+              "cached": 1575,
+              "output": 2284,
+              "usd_no_cache": 0.00266424,
+              "usd_cache": 0.00252249
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 5621,
+              "cached": 4253,
+              "output": 1545,
+              "usd_no_cache": 0.0023319400000000002,
+              "usd_cache": 0.00194917
+            }
+          },
+          "calls": 10,
+          "input": 44546,
+          "cached": 31323,
+          "output": 9336,
+          "usd_no_cache": 0.01557244,
+          "usd_cache": 0.01275337
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__haRzqWY",
+          "task": "deonticbench-direct-uscis-aao-uscis-2136ba08",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 60081,
+          "harbor_output": 20011,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6516,
+              "cached": 0,
+              "output": 2224,
+              "usd_no_cache": 0.0031362399999999998,
+              "usd_cache": 0.0031362399999999998
+            },
+            "solver": {
+              "calls": 5,
+              "input": 32555,
+              "cached": 29403,
+              "output": 3361,
+              "usd_no_cache": 0.0079187,
+              "usd_cache": 0.00527243
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3482,
+              "cached": 0,
+              "output": 2429,
+              "usd_no_cache": 0.00291648,
+              "usd_cache": 0.00291648
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 14143,
+              "cached": 5476,
+              "output": 8695,
+              "usd_no_cache": 0.01067502,
+              "usd_cache": 0.010182179999999999
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3385,
+              "cached": 2053,
+              "output": 3302,
+              "usd_no_cache": 0.0037759,
+              "usd_cache": 0.0035911299999999997
+            }
+          },
+          "calls": 10,
+          "input": 60081,
+          "cached": 36932,
+          "output": 20011,
+          "usd_no_cache": 0.02842234,
+          "usd_cache": 0.02509846
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__j2XQrHE",
+          "task": "deonticbench-direct-uscis-aao-uscis-054bb9c0",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 2,
+          "unknown_calls": 0,
+          "harbor_input": 65799,
+          "harbor_output": 38636,
+          "roles": {
+            "reader": {
+              "calls": 2,
+              "input": 13364,
+              "cached": 6448,
+              "output": 6798,
+              "usd_no_cache": 0.00866896,
+              "usd_cache": 0.00808864
+            },
+            "solver": {
+              "calls": 5,
+              "input": 31468,
+              "cached": 28651,
+              "output": 18409,
+              "usd_no_cache": 0.022814519999999998,
+              "usd_cache": 0.02023593
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3280,
+              "cached": 0,
+              "output": 1378,
+              "usd_no_cache": 0.0018372,
+              "usd_cache": 0.0018372
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 3222,
+              "cached": 2123,
+              "output": 3561,
+              "usd_no_cache": 0.00401208,
+              "usd_cache": 0.00382101
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 14465,
+              "cached": 5309,
+              "output": 8490,
+              "usd_no_cache": 0.0105151,
+              "usd_cache": 0.010037289999999999
+            }
+          },
+          "calls": 11,
+          "input": 65799,
+          "cached": 42531,
+          "output": 38636,
+          "usd_no_cache": 0.04784786,
+          "usd_cache": 0.044020069999999994
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__j7gomh6",
+          "task": "deonticbench-direct-uscis-aao-uscis-2512fafd",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 133580,
+          "harbor_output": 18231,
+          "roles": {
+            "reader": {
+              "calls": 7,
+              "input": 52373,
+              "cached": 40250,
+              "output": 6818,
+              "usd_no_cache": 0.01415022,
+              "usd_cache": 0.010527719999999999
+            },
+            "solver": {
+              "calls": 11,
+              "input": 71834,
+              "cached": 67633,
+              "output": 6023,
+              "usd_no_cache": 0.016079760000000002,
+              "usd_cache": 0.009992790000000001
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3176,
+              "cached": 0,
+              "output": 1676,
+              "usd_no_cache": 0.00212064,
+              "usd_cache": 0.00212064
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 3118,
+              "cached": 1904,
+              "output": 2595,
+              "usd_no_cache": 0.0030315200000000002,
+              "usd_cache": 0.00286016
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3079,
+              "cached": 1904,
+              "output": 1119,
+              "usd_no_cache": 0.00155006,
+              "usd_cache": 0.0013787
+            }
+          },
+          "calls": 21,
+          "input": 133580,
+          "cached": 111691,
+          "output": 18231,
+          "usd_no_cache": 0.036932200000000005,
+          "usd_cache": 0.02688001
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__kkj9TDM",
+          "task": "deonticbench-direct-uscis-aao-uscis-59de5644",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 3,
+          "unknown_calls": 0,
+          "harbor_input": 108229,
+          "harbor_output": 33526,
+          "roles": {
+            "reader": {
+              "calls": 3,
+              "input": 19888,
+              "cached": 11356,
+              "output": 2017,
+              "usd_no_cache": 0.0048013199999999995,
+              "usd_cache": 0.00377928
+            },
+            "solver": {
+              "calls": 7,
+              "input": 44802,
+              "cached": 40790,
+              "output": 5004,
+              "usd_no_cache": 0.01127628,
+              "usd_cache": 0.00760518
+            },
+            "verifier.section_table": {
+              "calls": 2,
+              "input": 14617,
+              "cached": 3265,
+              "output": 8427,
+              "usd_no_cache": 0.010473380000000001,
+              "usd_cache": 0.010179530000000001
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 14499,
+              "cached": 5247,
+              "output": 9530,
+              "usd_no_cache": 0.01155986,
+              "usd_cache": 0.011087630000000001
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 2,
+              "input": 14423,
+              "cached": 5208,
+              "output": 8548,
+              "usd_no_cache": 0.01056722,
+              "usd_cache": 0.0100985
+            }
+          },
+          "calls": 16,
+          "input": 108229,
+          "cached": 65866,
+          "output": 33526,
+          "usd_no_cache": 0.04867806,
+          "usd_cache": 0.04275012
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__o7bFHoE",
+          "task": "deonticbench-direct-uscis-aao-uscis-0d94f1cb",
+          "reward": 1.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 0,
+          "unknown_calls": 0,
+          "harbor_input": 45078,
+          "harbor_output": 16094,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 5946,
+              "cached": 0,
+              "output": 2479,
+              "usd_no_cache": 0.0033114399999999997,
+              "usd_cache": 0.0033114399999999997
+            },
+            "solver": {
+              "calls": 6,
+              "input": 31964,
+              "cached": 29667,
+              "output": 2033,
+              "usd_no_cache": 0.00650796,
+              "usd_cache": 0.0038379300000000002
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 2441,
+              "cached": 0,
+              "output": 2539,
+              "usd_no_cache": 0.00288074,
+              "usd_cache": 0.00288074
+            },
+            "verifier.fact_table": {
+              "calls": 1,
+              "input": 2383,
+              "cached": 1599,
+              "output": 1203,
+              "usd_no_cache": 0.0015366199999999998,
+              "usd_cache": 0.00139271
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 2344,
+              "cached": 1601,
+              "output": 7840,
+              "usd_no_cache": 0.008168159999999999,
+              "usd_cache": 0.00802407
+            }
+          },
+          "calls": 10,
+          "input": 45078,
+          "cached": 32867,
+          "output": 16094,
+          "usd_no_cache": 0.02240492,
+          "usd_cache": 0.019446889999999998
+        },
+        {
+          "trial": "deonticbench-direct-uscis-aao-us__ywndXr8",
+          "task": "deonticbench-direct-uscis-aao-uscis-0f7acbb7",
+          "reward": 0.0,
+          "exception": null,
+          "source": "ledger",
+          "budget_exhausted": false,
+          "cut_off_calls": 1,
+          "unknown_calls": 0,
+          "harbor_input": 53388,
+          "harbor_output": 27548,
+          "roles": {
+            "reader": {
+              "calls": 1,
+              "input": 6568,
+              "cached": 0,
+              "output": 906,
+              "usd_no_cache": 0.0018255200000000002,
+              "usd_cache": 0.0018255200000000002
+            },
+            "solver": {
+              "calls": 4,
+              "input": 24570,
+              "cached": 22479,
+              "output": 4678,
+              "usd_no_cache": 0.0081178,
+              "usd_cache": 0.00609469
+            },
+            "verifier.section_table": {
+              "calls": 1,
+              "input": 3594,
+              "cached": 0,
+              "output": 6908,
+              "usd_no_cache": 0.00741116,
+              "usd_cache": 0.00741116
+            },
+            "verifier.fact_table": {
+              "calls": 2,
+              "input": 15159,
+              "cached": 5611,
+              "output": 8745,
+              "usd_no_cache": 0.01086726,
+              "usd_cache": 0.01036227
+            },
+            "verifier.grounded_reasoning": {
+              "calls": 1,
+              "input": 3497,
+              "cached": 2077,
+              "output": 6311,
+              "usd_no_cache": 0.00680058,
+              "usd_cache": 0.0066136499999999996
+            }
+          },
+          "calls": 9,
+          "input": 53388,
+          "cached": 30167,
+          "output": 27548,
+          "usd_no_cache": 0.03502232,
+          "usd_cache": 0.03230729
+        }
+      ]
+    }
+  ]
+}

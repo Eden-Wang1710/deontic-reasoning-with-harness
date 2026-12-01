@@ -1132,3 +1132,103 @@ USCIS-AAO cell of the terminus-kira version is worked on).
 - 🔶 In the v7 run the solver changed the answer value on findings labelled `stated` with
   `affects_answer: yes` or `unclear`: the two-decisions rule of solver v6 does not hold the
   value when the verifier, the same model reading the same record, weighs it differently.
+
+### 13.5 The USCIS-AAO cell of the terminus-kira version (2026-12-01, owner's instruction)
+
+Owner, 2026-12-01: of the v0.1 results only USCIS-AAO on the terminus-kira version is
+unsatisfactory (macro-F1 0.464 against 0.72 for KIRA in the DAR paper). This one cell may be
+optimised on its own, with the aim of a result near the paper's; every other cell keeps its
+v0.1 result; nothing else is run. This section records everything that was tried.
+
+🔶 **Nothing in this section is held-out.** USCIS-AAO has 28 test tasks and no development
+set (the five smoke tasks are among the 28). The guidance texts below were written after
+reading the wrong answers of earlier runs next to the gold labels, and the configurations
+were compared on the same 28 tasks. The texts name no task, no provision and no answer, and
+the gold labels never reach a prompt. A number from this section in the paper table needs a
+note that this cell was tuned on its test tasks and uses a configuration the other cells do
+not have (wording: owner).
+
+**Where the errors are** (six runs of the harness on USCIS-AAO, both versions, §12 and §13.3
+to §13.4; one more run is added below):
+
+- First answers: 13 to 17 of 28 right. Seven tasks have a wrong first answer in all six runs
+  (four with gold Accepted, three with gold Dismissed) and two more in five of six; fifteen
+  are right in at least five of six.
+- ✅ The verifier round changed 21 answers in these six runs: 17 from right to wrong, 4 from
+  wrong to right. A failed rubric does not mark a wrong answer: in the four terminus-kira
+  runs at least one rubric failed on 37 of 64 right first answers and on 23 of 47 wrong
+  ones, and the reasoning rubric failed on 14 of the 64 and on 4 of the 47. The verifier is
+  the same model reading the same short summary: where it differs from the solver it is a
+  second sample of the same judgement, and a wrong answer that the model holds stably
+  passes. On this subset the round carries no usable signal about correctness.
+
+**First-answer proxy.** To compare guidance texts without a full run each time,
+`tools/uscis_first_answer_proxy.py` asks the model once per sample, with no harness: the task
+instruction with the statute inline, an optional guidance text, "reason step by step, then
+`Answer: ...`"; T 0.7, thinking on, `max_tokens` 16384. Texts and per-task answers:
+`outputs/uscis_first_answer_proxy/`.
+
+| condition | what the guidance says | samples right |
+|---|---|---|
+| base | none | 18 / 28 (0.64) |
+| g1 | five steps: name the ground of the decision under review, test the ground against the rule text, test the party's evidence against it (burden on the party), being heard is not succeeding, ask for what the rule asks | 34 / 55 (0.62) |
+| g2 | write the strongest argument for the party and the strongest against, then decide which fails on the rule text | 30 / 55 (0.55) |
+| g3 | g1 without the test of the ground: burden, weighing, form against substance | 32 / 56 (0.57) |
+| g4 | only the grounds the office relied on are in dispute, each decided on the rule text and the stated facts; what does not meet the burden | 43 / 70 (0.61) |
+
+- ✅ **No guidance text moves the share of right first answers.** All five conditions lie
+  between 0.55 and 0.64, and with 28 to 70 samples the standard error of each is 0.06 to
+  0.09. The texts do move single tasks, in both directions: g1, g3 and g4 turn three of the
+  tasks that are wrong in every harness run to right in every sample (`4ffc62f6`,
+  `cbcadc1b`, `e2ec2a0e`), and turn others to wrong (`0d94f1cb` in every sample; several
+  tasks with gold Accepted under g3, which leans to Dismissed).
+- 🔶 The four tasks with gold Accepted that are always dismissed stay dismissed under every
+  text (0 of 40 samples). In each of them the case summary is short and the model asks for
+  more than the summary shows (a formal finding the summary does not restate, a requirement
+  the office did not rely on). One task with gold Dismissed (`0d94f1cb`) turns on a
+  convention of the proceeding (the applicant no longer needs the waiver, so the appeal is
+  dismissed as moot); a line for that would fit one known task and was not written.
+
+**Full runs** (terminus-kira version, `AGENT=kirasrvc2`, `--ak solver_skill_path=...`, 28
+tasks, one run each):
+
+| configuration | run | right | macro-F1 | first answer right | right to wrong / wrong to right | cents per task (no cache / with cache) |
+|---|---|---|---|---|---|---|
+| v0.1 (§12.4) | `kirasrvc-uscis-run1` | 13 | 0.464 | 17 | 4 / 0 | 3.70 / 3.25 |
+| v0.2 (§13.3) | `kirasrvc2-uscis-run1` | 16 | 0.562 | 16 | 1 / 1 | 4.01 / 3.44 |
+| v0.2 + solver v7 (§13.4) | `kirasrvc2-s7-uscis-run1` | 9 | 0.337 | 14 | 7 / 1 | 4.49 / 3.83 |
+| v0.2 + `solver_review_v1_tools` | `kirasrvc2-review1-uscis-run1` | 14 | 0.490 | 17 | 3 / 0 | 3.91 / 3.36 |
+| v0.2 + `solver_review_v2_tools` | `kirasrvc2-review2-uscis-run1` | 17 | 0.603 | 19 | 3 / 1 | 4.30 / 3.72 |
+
+- `solver_review_v1_tools`: solver v6 (tool calls) plus the g3 text as a section "When the
+  case is a review of an earlier decision", and one paragraph in the report handling: in
+  such a case a finding changes the value only if it quotes rule text or names a stated
+  fact that the solver's steps did not use. Three right answers were still changed.
+- `solver_review_v2_tools`: solver v6 (tool calls) plus the g4 text, and in the report
+  handling: in a review of an earlier decision the verifier round corrects the file and
+  leaves the value on the `Answer:` line. This takes the verifier round out of the answer
+  for this subset, on the evidence above; the round still runs and still costs.
+
+**Result.**
+
+- ✅ **The target is not reached.** The best run of this cell is `kirasrvc2-review2-uscis-run1`
+  with 17 of 28 right, macro-F1 0.603 (v0.1: 0.464; DAR paper: KIRA 0.72, Terminus-2 0.61,
+  direct 0.48). No exception and no budget stop in either review run.
+- 🔶 The solver did not keep to "the value stays": it changed four answers in the verifier
+  round of the review v2 run (three right to wrong, one wrong to right). With the first
+  answers the run would have 19 right. A rule in a skill does not hold the value; taking
+  the verifier round out of the answer for certain would be a change to the harness (a
+  switch that the solver cannot override), which was not made here.
+- 🔶 **What the numbers support.** Seven full runs give first answers of 13 to 19 right, and
+  no guidance text changes the share in the proxy. For 28 tasks at about 0.6 per task the
+  standard deviation of a single run is about 2.6 tasks, about 0.09 in macro-F1: the 0.60
+  of this cell, the 0.61 of the terminus-2 version (v0.1) and the paper's 0.72 for KIRA are
+  one run each and lie within about one and a half such deviations of each other. The 0.603
+  is the best of three configurations tried after v0.2, on the test tasks, so it is an
+  optimistic estimate of what the configuration gives on a rerun.
+- Not done, by decision: rerunning one configuration until a run reaches the target (that
+  selects a sample, it does not improve the harness), and guidance written for a single
+  known task.
+- Open, for the owner: which number stands in the table for this cell (v0.1 0.464, v0.2
+  0.562, or review v2 0.603 with a note that the cell was tuned on its test tasks), and
+  whether a mean over several runs should replace single runs for this 28-task subset.
