@@ -127,6 +127,8 @@ deontic-reasoning-with-harness/
 │   │                            tool calls (AGENT=kirasrvc)
 │   ├── skills/solver_v6/, solver_v6_tools/   solver skills of v0.2 (AGENT=t2srvc2, kirasrvc2; 2026-11-30):
 │   │                            v5 plus the handling of labelled findings (11 §13.2)
+│   ├── skills/solver_v7/, solver_v7_tools/   v6 plus one line in step 2: stated facts and reported claims
+│   │                            are kept apart (owner's approval 2026-11-30; --ak solver_skill_path; 11 §13.4)
 │   ├── skills/rubric_report_v4/FORMAT.md   report format of v0.2: silence does not prove a finding;
 │   │                            findings carry rests_on and affects_answer
 │   ├── skills/reader_v2/SKILL.md    reader skill: survey (outline + passages) and query, line ranges only
@@ -159,6 +161,7 @@ deontic-reasoning-with-harness/
 │   │                            outputs/kirasrvc_run1_{numeric,binary}_inference_cost.json (11 §11.1);
 │   │                            outputs/srvc_{airline,uscis}_run1_inference_cost.json (11 §12.2);
 │   │                            outputs/kirasrvc_{airline,uscis}_run1_inference_cost.json (11 §12.4);
+│   │                            outputs/{kirasrvc2,srvc2}_{uscis,binary}_run1_inference_cost.json (v0.2, 11 §13.3);
 │   │                            outputs/sc_run1_numeric_qwen38_27b_inference_cost.json (both models,
 │   │                            Qwen3.5 card) and ..._own_card.json (Qwen3.8-27B price) (10 §7.3);
 │   │                            outputs/db_direct_qwen35_inference_cost.json from db_direct_cost.py (10 §7.4)

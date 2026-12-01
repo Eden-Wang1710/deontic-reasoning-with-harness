@@ -1042,3 +1042,73 @@ Single runs, temperature 0.7, 8 trials at a time. No exception, no trial stopped
 
 Files: `outputs/kirasrvc2_uscis_run1_inference_cost.json`,
 `outputs/kirasrvc2_binary_run1_inference_cost.json`.
+
+#### The terminus-2 version (`srvc2-uscis-run1`, `srvc2-binary-run1`) ✅
+
+Single runs, same settings, ended 2026-12-01 00:18 UTC. No exception, no trial stopped by the
+budget. The server was stopped when the queue ended.
+
+| | USCIS-AAO v0.1 | USCIS-AAO v0.2 | SARA binary v0.1 | SARA binary v0.2 |
+| --- | --- | --- | --- | --- |
+| Right | 17/28 | **13/28** | 24/30 | **24/30** |
+| Macro-F1 | 0.607 | **0.464** | 0.799 | **0.796** |
+| DAR paper, Terminus-2 | 0.61 | | 0.833 | |
+| Right before the report | 17 | 13 | 26 | 23 |
+| Right to wrong / wrong to right in the verifier round | 0 / 0 | 2 / 2 | 3 / 1 | 2 / 3 |
+| Report not passed, on right / wrong first answers | 8 of 17 / 4 of 11 | 10 of 13 / 4 of 15 | 9 of 26 / 2 of 4 | 6 of 23 / 4 of 7 |
+| Cost per task, no cache / with cache (cents) | 3.86 / 3.44 | 3.91 / 3.49 | 3.68 / 3.04 | 3.24 / 2.68 |
+
+- 🔶 **USCIS-AAO is four tasks lower than in v0.1, and all four are lost before the report.**
+  The first answers are right on 13 tasks against 17; the verifier round is at zero (2 lost,
+  2 won). The part of the solver skill that leads to the first answer is the same in v5 and
+  v6, so this is the spread of the first answers between runs, and it is larger than the
+  three earlier runs suggested (17, 17, 16, now 13).
+- **First answers over the four runs that exist**: 11 tasks right four times, 9 wrong four
+  times (the same nine as in §13.1), 8 vary. The spread comes from those 8; the ceiling of a
+  run with these first answers is 19/28.
+- **SARA binary ends at 24/30 in both versions**, by different routes: v0.1 starts from 26
+  right first answers and loses two in the verifier round, v0.2 starts from 23 and wins one.
+- **Labels, terminus-2 version.** USCIS-AAO, 37 findings: stated / yes 16, stated / no 11,
+  stated / unclear 7, silence / yes 3. SARA binary, 21 findings: stated / yes 11, stated / no
+  9, silence / no 1. On SARA binary a stated / yes finding is on 2 of 23 right first answers
+  and on 4 of 7 wrong ones; on USCIS-AAO on 3 of 13 and 3 of 15, which is no signal.
+
+Files: `outputs/srvc2_uscis_run1_inference_cost.json`,
+`outputs/srvc2_binary_run1_inference_cost.json`.
+
+#### What the four v0.2 runs say 🔶
+
+| | terminus-2 v0.1 | terminus-2 v0.2 | terminus-kira v0.1 | terminus-kira v0.2 | DAR paper T2 / KIRA |
+| --- | --- | --- | --- | --- | --- |
+| USCIS-AAO macro-F1 | 0.607 | 0.464 | 0.464 | 0.562 | 0.61 / 0.72 |
+| SARA binary macro-F1 | 0.799 | 0.796 | 0.866 | 0.832 | 0.833 / 0.829 |
+| USCIS-AAO, change in the verifier round (tasks) | 0 | 0 | -4 | 0 | |
+
+- The verifier round of v0.2 is at zero on USCIS-AAO in both versions (v0.1: 0 and -4). With
+  one run per cell this supports "the round no longer loses" for the terminus-kira version
+  and nothing more.
+- **Neither version beats the DAR paper on USCIS-AAO**, and the final numbers of the two
+  versions have swapped places between v0.1 and v0.2 only because the first answers moved.
+  A single run of 28 tasks cannot rank these configurations: what is needed is either several
+  runs per cell or a change that moves the nine stable errors.
+
+### 13.4 Solver skill v7: stated facts and reported claims (2026-11-30, owner's approval)
+
+The owner approved one line of reasoning guidance in the solver skill as a trial for the first
+answers on USCIS-AAO. `solver_v7` / `solver_v7_tools` are v6 with this addition to step 2 (go
+through the case facts):
+
+> Keep apart what the case states as having happened and what it reports someone as claiming,
+> arguing or having decided. A reported claim or decision is a fact about what that person
+> said or did, not about what it asserts: a condition that requires something to have happened
+> or to have been shown is met by what the case states as fact, not by someone's saying that
+> it is met, and it is not failed only because someone decided that it is not.
+
+🔶 The line comes from reading the errors of v0.1 on USCIS-AAO with the gold labels. It names
+no task, no provision and no answer, and it reads both ways (a party's claim does not meet a
+condition, an earlier decision does not fail it), but the USCIS-AAO numbers of any run that
+uses it are not held-out.
+
+Runs (v0.2 agents with `--ak solver_skill_path=...`, nothing else changed):
+`kirasrvc2-s7-uscis-run1`, `kirasrvc2-s7-binary-run1`, then `srvc2-s7-uscis-run1`,
+`srvc2-s7-binary-run1`. SARA binary is the check for side effects. Results follow here.
