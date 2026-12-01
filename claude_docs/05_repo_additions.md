@@ -162,6 +162,7 @@ deontic-reasoning-with-harness/
 │   │                            outputs/srvc_{airline,uscis}_run1_inference_cost.json (11 §12.2);
 │   │                            outputs/kirasrvc_{airline,uscis}_run1_inference_cost.json (11 §12.4);
 │   │                            outputs/{kirasrvc2,srvc2}_{uscis,binary}_run1_inference_cost.json (v0.2, 11 §13.3);
+│   │                            outputs/kirasrvc2_s7_{uscis,binary}_run1_inference_cost.json (v0.2 + solver v7, 11 §13.4);
 │   │                            outputs/sc_run1_numeric_qwen38_27b_inference_cost.json (both models,
 │   │                            Qwen3.5 card) and ..._own_card.json (Qwen3.8-27B price) (10 §7.3);
 │   │                            outputs/db_direct_qwen35_inference_cost.json from db_direct_cost.py (10 §7.4)

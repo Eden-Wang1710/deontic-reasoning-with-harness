@@ -1109,6 +1109,26 @@ no task, no provision and no answer, and it reads both ways (a party's claim doe
 condition, an earlier decision does not fail it), but the USCIS-AAO numbers of any run that
 uses it are not held-out.
 
-Runs (v0.2 agents with `--ak solver_skill_path=...`, nothing else changed):
-`kirasrvc2-s7-uscis-run1`, `kirasrvc2-s7-binary-run1`, then `srvc2-s7-uscis-run1`,
-`srvc2-s7-binary-run1`. SARA binary is the check for side effects. Results follow here.
+Runs (v0.2 agent of the terminus-kira version with `--ak solver_skill_path=...`, nothing else
+changed): `kirasrvc2-s7-uscis-run1` and `kirasrvc2-s7-binary-run1`. The two terminus-2 runs
+that were queued behind them were cancelled before they started (owner, 2026-12-01: only the
+USCIS-AAO cell of the terminus-kira version is worked on).
+
+| run (single run) | right | macro-F1 | first answer right | right to wrong / wrong to right | cents per task (no cache / with cache) |
+|---|---|---|---|---|---|
+| USCIS-AAO, v0.2 (§13.3) | 16 / 28 | 0.562 | 16 | 1 / 1 | 4.01 / 3.44 |
+| USCIS-AAO, v0.2 + solver v7 | 9 / 28 | 0.337 | 14 | 7 / 1 | 4.49 / 3.83 |
+| SARA binary, v0.2 (§13.3) | 25 / 30 | 0.832 | 24 | 0 / 1 | 3.57 / 2.87 |
+| SARA binary, v0.2 + solver v7 | 23 / 30 | 0.760 | 24 | 4 / 3 | 3.53 / 2.81 |
+
+- ✅ **v7 is not adopted.** First answers on USCIS-AAO are not better (14, inside the 13 to 17
+  of the other runs) and the verifier round turned seven right answers into wrong ones. SARA
+  binary has the same number of right first answers (24) and a lower final result, because
+  four right answers were changed in the verifier round (none in the v0.2 run). One run per
+  cell, so the size of the drop is not established; nothing in these runs speaks for the line.
+- The USCIS-AAO run was stopped by hand with 26 of 28 trials finished: the last two trials had
+  been running for more than two hours on a configuration that was already discarded. They
+  count as wrong in the 9 / 28 (9 of the 26 finished ones are right).
+- 🔶 In the v7 run the solver changed the answer value on findings labelled `stated` with
+  `affects_answer: yes` or `unclear`: the two-decisions rule of solver v6 does not hold the
+  value when the verifier, the same model reading the same record, weighs it differently.
