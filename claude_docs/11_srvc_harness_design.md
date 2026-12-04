@@ -1232,3 +1232,101 @@ tasks, one run each):
 - Open, for the owner: which number stands in the table for this cell (v0.1 0.464, v0.2
   0.562, or review v2 0.603 with a note that the cell was tuned on its test tasks), and
   whether a mean over several runs should replace single runs for this 28-task subset.
+
+### 13.6 Two cells of the terminus-2 version: SARA binary and USCIS-AAO (2026-12-04, owner's instruction)
+
+Owner, 2026-12-04: in the report table the terminus-2 version is below the paper's Terminus-2
+on SARA binary (0.799 against 0.833) and level with it on USCIS-AAO (0.607 against 0.61, both
+17 of 28). Both cells may be optimised on their own; the limit is that no skill or prompt
+gives an answer ("只要不作弊（就是skill/prompt里面给答案啥的，就随便针对性优化）"). This
+section records everything that was tried.
+
+🔶 **Nothing in this section is held-out, and the SARA binary cell is no longer like for
+like with the baseline.** SARA binary has 30 test tasks and no development set in the repo
+(the five smoke tasks are among the 30). The reading rules below were written after reading
+the wrong answers of five earlier runs next to the gold labels. They name no task, no
+provision and no answer, and the gold labels never reach a prompt; but they state how this
+benchmark words and labels its claims, which the paper's baselines are not told. A number
+from this section in the table needs the same note as §13.5: tuned on the test tasks, with a
+solver skill the other cells do not have (wording: owner).
+
+#### SARA binary
+
+**Where the errors are** (five runs of the harness on SARA binary: v0.1 and v0.2 on both
+versions, and v0.2 with solver v7 on the terminus-kira version; 23 to 26 of 30 right):
+
+- 21 tasks are right in all five runs, two are wrong in all five, seven change between runs.
+- The verifier round is about neutral here: over the five runs 10 answers went from right to
+  wrong and 11 from wrong to right. In the run of the table (`srvc-run1-binary`, 24 right) it
+  was 3 and 1, with 26 first answers right.
+- 🔶 The wrong answers, first answers and changed ones alike, come from how a claim is read,
+  not from the law. Four patterns ((a), (c) and (d) on two tasks each, (b) on one): (a) the claim names one clause
+  and the model answers for the outcome of the whole section (the named clause gives one
+  amount, a sibling clause gives a lower one that prevails); (b) the persons of the claim
+  are taken in exchanged roles; (c) the model or a verifier finding calls the claim false
+  because the facts "do not establish" something the case does not mention (a joint return,
+  a marriage); (d) a computed amount with cents is held against a claim in whole dollars
+  ("the rule document has no rounding provision").
+
+**Reading rules.** One section for the solver skill, "When the question is a claim to judge
+true or false", five points:
+
+1. the named provision is judged on its own text (its conditions, the amount or status it
+   yields), not on the final outcome under the whole rule;
+2. persons, year and amount are kept as the claim words them;
+3. the case description is complete: what it does not mention did not happen;
+4. amounts are whole dollars: a claim is true when the computed amount, rounded to the
+   nearest dollar, equals it (the numeric tasks of the same benchmark state this in their
+   instruction: "The answer is a whole number");
+5. a provision of the form "X unless Y" applies when the facts are X and Y is not the case.
+
+**First-answer proxy** (`tools/sara_binary_first_answer_proxy.py`, the proxy of §13.5 for
+this subset: one call per sample, statute inline, no harness; texts and per-task answers in
+`outputs/sara_binary_first_answer_proxy/`):
+
+| condition | guidance | samples right | per 30 tasks (mean of per-task shares) |
+|---|---|---|---|
+| base | none | 57 / 70 (0.814) | 24.2 |
+| c1 | points 1 to 4 | 56 / 63 (0.889) | 26.5 |
+| c2 | points 1 to 5 | 55 / 60 (0.917) | 27.5 |
+
+- ✅ The rules move first answers, unlike the guidance texts on USCIS-AAO (§13.5). Three
+  tasks that base gets wrong in every sample are right in every sample under c2
+  (`s68-a-2-pos`, `s152-c-2-neg`, `s3306-c-2-neg`), and `s63-f-3-pos` goes from one of two
+  to two of two.
+- 🔶 The size of the effect is not well measured: two to three samples per task, and the
+  samples of one task are not independent. Base against c2 is 0.10 apart with a standard
+  error near 0.06.
+- c1 without point 5 turned `s3306-c-1-pos` from right to wrong in both samples (the model
+  mixed "the exception applies" with "the service counts as employment"); point 5 was added
+  for that form of provision and c2 has it right in one of two.
+- Not addressed: `s2-a-2-b-neg` (0 of 6 samples, wrong in all five runs). Its label follows
+  the opposite reading of an "unless" clause from the two section-3306 tasks; a line for it
+  would fit one known task and contradict point 5. `s2-b-1-a-ii-pos` stays wrong in three
+  of four samples under the rules.
+
+**Full run** (terminus-2 version, 30 tasks, one run each; `AGENT=t2srvc2 SUBSET=binary
+--ak solver_skill_path=.../tools/skills/solver_claim_v1/SKILL.md`):
+
+| configuration | run | right | macro-F1 | first answer right | right to wrong / wrong to right | cents per task (no cache / with cache) |
+|---|---|---|---|---|---|---|
+| v0.1 (§10) | `srvc-run1-binary` | 24 | 0.799 | 26 | 3 / 1 | 3.68 / 3.04 |
+| v0.2 (§13.3) | `srvc2-binary-run1` | 24 | 0.796 | 23 | 2 / 3 | 3.24 / 2.68 |
+| v0.2 + `solver_claim_v1` | `srvc2-claim1-binary-run1` | 26 | 0.866 | 27 | 1 / 0 | 3.50 / 2.82 |
+
+- `solver_claim_v1`: solver v6 plus the five points as a section before "Writing files", and
+  one paragraph in the report handling: a finding that the facts do not establish what the
+  complete description settles, that the rule document has no rounding provision, or that
+  another clause governs the final outcome disputes the reading, not the application, and
+  leaves the value.
+- ✅ **26 of 30, macro-F1 0.866, against 0.833 for Terminus-2 in the DAR paper** (direct
+  0.74, KIRA 0.829). No exception, no budget stop, most expensive task 11.3 cents without
+  cache. This was the only full run of this configuration.
+- The four wrong tasks: `s2-a-2-b-neg` and `s2-b-1-a-ii-pos` (see above), `s68-a-2-pos`
+  (wrong first answer in the harness although right in the proxy), and `s3306-c-2-neg`, the
+  one answer the verifier round changed from right to wrong.
+- 🔶 **What the numbers support.** 26 of 30 is one run, and the terminus-kira version reached
+  26 without the rules (v0.1, §11); earlier runs of the harness span 23 to 26. The evidence
+  that the rules help is the proxy (24.2 to 27.5 per 30 on first answers) together with the
+  27 right first answers of this run, the highest of the six runs; it is not the two tasks
+  between 24 and 26. Against the paper's 0.833 the difference is one task.
