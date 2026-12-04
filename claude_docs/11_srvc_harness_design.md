@@ -1330,3 +1330,38 @@ this subset: one call per sample, statute inline, no harness; texts and per-task
   that the rules help is the proxy (24.2 to 27.5 per 30 on first answers) together with the
   27 right first answers of this run, the highest of the six runs; it is not the two tasks
   between 24 and 26. Against the paper's 0.833 the difference is one task.
+
+#### USCIS-AAO
+
+The configuration is the one of §13.5 carried to the terminus-2 version:
+`tools/skills/solver_review_v2` is `solver_review_v2_tools` in the JSON-reply form (solver v6
+plus the section on reviews of an earlier decision and "the value stays"). One full run,
+`AGENT=t2srvc2 SUBSET=uscis --ak solver_skill_path=.../tools/skills/solver_review_v2/SKILL.md`.
+
+| configuration | run | right | macro-F1 | first answer right | right to wrong / wrong to right | cents per task (no cache / with cache) |
+|---|---|---|---|---|---|---|
+| v0.1 (§12) | `srvc-uscis-run1` | 17 | 0.607 | 17 | 0 / 0 | 3.86 / 3.44 |
+| v0.2 (§13.3) | `srvc2-uscis-run1` | 13 | 0.464 | 13 | 2 / 2 | 3.91 / 3.49 |
+| v0.2 + `solver_review_v2` | `srvc2-review2-uscis-run1` | 17 | 0.607 | 18 | 2 / 1 | 4.20 / 3.69 |
+
+- ✅ **17 of 28, macro-F1 0.607: the same count as v0.1 and as Terminus-2 in the DAR paper
+  (0.61).** The cell stays level; it is not above the baseline. No exception, no budget stop.
+- A first start of this run in parallel with the SARA binary run failed before any model
+  call: docker could not create a network for 58 environments at once ("all predefined
+  address pools have been fully subnetted"), all 28 trials ended with that error in nine
+  seconds. That job folder is kept as `srvc2-review2-uscis-run1-docker-failed`; the run of
+  the table is the first one that ran. On this machine two jobs cannot share a server when
+  together they need more than about 30 environments.
+- ✅ **The verifier round over all eight USCIS-AAO runs** (both versions, §12 to here; 223
+  trials with a verifier round): 131 first answers right (0.59, 16.4 per 28), 21 answers
+  changed from right to wrong and 6 from wrong to right, 116 right at the end (14.5 per 28).
+  By what had failed in the report: reasoning rubric failed (alone or with a table rubric),
+  14 right to wrong and 5 wrong to right; only table rubrics failed, 7 and 1; report passed,
+  no change. The round costs about two tasks per run on this subset, and leaving out the
+  reasoning rubric would remove about half of that, not all.
+- 🔶 **What the numbers support.** First answers of the harness on USCIS-AAO average 16.4 of
+  28 over eight runs (13 to 19), and no guidance text moved them in the proxy of §13.5. The
+  paper's Terminus-2 has 17. A configuration in which the verifier round cannot change the
+  value (a harness switch, not made, see §13.5) would be expected near 16, so a run above 17
+  would be a draw of the run, not an effect of the configuration. No further run was made
+  for this cell.
