@@ -220,6 +220,7 @@ deontic-reasoning-with-harness/
 │   ├── tools_server.py           search / get_document server; with --roles the v0.1 commands
 │   ├── roles_v01.py, bcp_srvc.py reader, verifier, gate (v0.1) and the thin ClmAgent subclass
 │   ├── roles_v02.py              v0.2's reader: first 512 tokens, then OPEN/FIND (12 §13)
+│   ├── roles_noreader.py         ablation: v0.2 without the reader, documents' own text (13 §11.1)
 │   ├── skills/                   bcp_search_v1 (baseline), bcp_solver_v1, reader_excerpt_bcp_v1,
 │   │                             verifier_bcp_v1; v0.2: bcp_solver_v2, reader_open_bcp_v2
 │   ├── sandbox/Dockerfile, servers.sh, run_clm_base.sh, run_bcpsrvc.sh   image, serving, the two runs
@@ -230,6 +231,8 @@ deontic-reasoning-with-harness/
 │                                 failures.py: wrong trials by end and by gold documents, paired
 │                                 tables of jobs (13 §3.7, §10.4); shared_prefix.py: the reader's
 │                                 compute with the prefix shared inside a trial counted once (13 §10.1)
+│                                 verifier_matrix.py: what the verifier round changed, the verified
+│                                 answer found again by its sha1 and graded (13 §11.2)
 │
 ├── outputs/                      ✅ our run artifacts outside the subtrees (committed since 2026-10-27)
 │   ├── bcp/<job>/                scores.json and report.json of a BCP job; dev50_cost.json,

@@ -3,7 +3,7 @@
 **Status (2026-11-23, 13:30 UTC).** Three runs on `dev50` are finished and judged: the baseline
 (the released CLM agent) at **28.0%** and the solver-reader-verifier-compaction BCP-harness v0.1
 at **54.0%**, for 3.5 times the compute. The baseline is now run and judged on all 830
-questions: **24.0%** (199/830) at 3.23 PFLOPs per question (§6). **v0.2 (2026-11-23, §10)**, whose reader sees the first 512 tokens of a document and opens more itself, has **52.0%** on `dev50` at 9.21 PFLOPs by v0.1's counting, 6.79 when a reader conversation's repeated prefix is counted once. This document holds every BrowseComp-Plus (BCP) result so far. The design, the
+questions: **24.0%** (199/830) at 3.23 PFLOPs per question (§6). **v0.2 (2026-11-23, §10)**, whose reader sees the first 512 tokens of a document and opens more itself, has **52.0%** on `dev50` at 9.21 PFLOPs by v0.1's counting, 6.79 when a reader conversation's repeated prefix is counted once. **Ablations (2026-12-04, §11)**: v0.2 without its reader has **44.0%** at 3.70 PFLOPs (17 trials end at the context limit, none with the reader); the verifier round has no net effect on accuracy in v0.1 or v0.2. This document holds every BrowseComp-Plus (BCP) result so far. The design, the
 code and the reasons for each choice are in [12](12_bcp_harness_design.md); nothing here
 repeats them beyond what is needed to read the numbers. ✅ marks a number read from a run,
 🔶 an estimate or a reading.
@@ -517,3 +517,74 @@ ended at the 100-call limit.
   looking further. Nothing in the reader skill asks for a FIND before a `none`.
 - Not held out: the reader skill was tuned on 120 questions outside `dev150`, the harness
   was developed on `dev50`. Neither v0.1 nor v0.2 has a number outside `dev50`.
+
+## 11. Ablations of v0.2 on `dev50` (2026-12-04) ✅
+
+Owner's decision (2026-12-04): the reader gets an ablation run, the verifier a table of what
+its round changed, and compaction no ablation (it is CLM's mechanism, not an addition of ours).
+
+### 11.1 v0.2 without its reader (`bcpsrvc2-noreader-dev50`) ✅
+
+`VERSION=v02-noreader bcp/run_bcpsrvc.sh dev50 bcpsrvc2-noreader-dev50` (17:38 to 21:44 UTC,
+judged, servers stopped). The same agent, tasks, state table, verifier and gate as v0.2. The
+reader's cards are replaced by the documents' own text (`bcp/roles_noreader.py`, skill
+`bcp_solver_v2_noreader`): `search` shows the first 512 tokens of each document as numbered
+lines (a document returned again is listed without its text, as in v0.2), `read_document
+<docid> [from_line]` shows up to 8,192 tokens as numbered lines. No model call for either.
+
+| | CLM agent | v0.2 without reader | v0.1 (reads all) | v0.2 (selective reader) |
+|---|---:|---:|---:|---:|
+| Correct of 50 | 14 (28.0%) | 22 (44.0%) | 27 (54.0%) | 26 (52.0%) |
+| Wilson 95% | 17.5-41.7 | 31.2-57.7 | 40.4-67.0 | 38.5-65.2 |
+| PFLOPs per question, conversation prefix once | 3.20 | 3.70 | 11.32 | 6.79 |
+| ... shared reader prefix once (§10.1, rule 3) | 3.20 | 3.70 | 9.56 | 3.87 |
+| of which solver | 3.20 | 3.64 | 1.68 | 1.79 |
+| Ended: submit / step limit / context limit | 9 / 4 / 37 | 13 / 20 / 17 | 20 / 29 / 1 | 17 / 33 / 0 |
+| Correct at: submit / step limit / context limit | 9 / 0 / 5 | 13 / 9 / 0 | 20 / 7 / 0 | 17 / 9 / 0 |
+| Rollbacks at the limit per trial (trials with one) | 5.30 (45) | 3.96 (44) | 0.58 (15) | 0.82 (19) |
+| The solver's own context edits per trial | 2.50 | 5.08 | 2.54 | 2.52 |
+| Model calls of the solver / searches | 26.9 / 19.0 | 66.9 / 34.9 | 78.4 / 45.6 | 84.1 / 48.3 |
+| Answer files (correct) | 14 (14) | 26 (22) | 30 (27) | 33 (26) |
+| Gold recall of the searches | 0.55 | 0.54 | 0.66 | 0.63 |
+| Wrong: gold never returned / returned, not reached / reached | 18 / 9 / 9 | 20 / 4 / 4 | 13 / 2 / 8 | 14 / 2 / 8 |
+
+Paired (exact McNemar): without reader against the CLM agent 10 gained, 2 lost, p = 0.039;
+v0.2 against without reader 5 gained (q53, q610, q703, q728, q1040), 1 lost (q1110), p = 0.22;
+v0.1 against without reader 7 gained, 2 lost, p = 0.18.
+
+Reading 🔶:
+- Of the 24 points between the CLM agent and v0.2, 16 come without the reader (state table
+  with the answer of last resort, numbered text shown once, verifier and gate, the skill) and
+  8 with it. The 8 are not significant on 50 questions, one run each.
+- What the reader changes beyond doubt is the solver's context: 17 trials end at the context
+  limit without it and none with it, rollbacks fall from 3.96 to 0.82 per trial, the solver's
+  compute halves (3.64 to 1.79 PFLOPs) and it searches more (34.9 to 48.3 per question).
+- Without the reader no trial that ended at the context limit was right (0 of 17).
+- The reader's price depends on the counting rule: +3.09 PFLOPs per question when only a
+  conversation's prefix is counted once, +0.17 when the prefix shared by a trial's reader
+  calls is counted once.
+
+### 11.2 What the verifier round changed (`bcp/analysis/verifier_matrix.py`) ✅
+
+One verifier round per trial. The tools log holds the sha1 of the answer file the verifier
+saw; the text was found again in the trial's records and accepted only on an equal sha1
+(50 of 50). An answer that differs from the final file was graded by the same judge.
+
+| | v0.1 | v0.2 |
+|---|---:|---:|
+| Trials with a verifier round | 25 | 25 |
+| Verified answer already correct | 25 | 23 |
+| correct -> correct (text changed) | 25 (12) | 22 (14) |
+| correct -> wrong | 0 | 1 (q802) |
+| wrong -> correct | 0 | 1 (q728) |
+| wrong -> wrong | 0 | 1 (q61, not changed) |
+| ACCEPT on a correct / wrong answer | 13 / 0 | 7 / 0 |
+| REVISE on a correct / wrong answer | 11 / 0 | 16 / 2 |
+
+(v0.1: one round without a parsed verdict, answer correct.) The round has no net effect on
+accuracy in either run. The answers that reach it are right 48 times in 50; it accepts no
+wrong answer (two cases) and asks for a revision of 16 of 23 right answers in v0.2. Of v0.2's
+18 REVISE trials 8 then ran to the step limit, 2 of them wrong at the end. There is no run
+without the verifier, so the table says what changed after the round, not what the round
+caused. Not yet done for `bcpsrvc2-noreader-dev50` (21 answers went to the verifier there:
+9 ACCEPT, 12 REVISE).

@@ -59,7 +59,8 @@ def job_table(job, gold):
                 x["reached"] = x["searches"]
         elif op == "read" and str(d.get("docid")) in gold[q]:
             x["gold_reads"] += 1
-            if x["reached"] is None and d.get("match") in ("strong", "weak"):
+            # without a reader (roles_noreader) a read_document shows the document's own text
+            if x["reached"] is None and (d.get("match") in ("strong", "weak") or (d.get("found") and "match" not in d)):
                 x["reached"] = x["searches"]
         elif op == "verify":
             x["verifies"] += 1

@@ -18,6 +18,11 @@
 # (bcp/roles_v02.py, skill reader_open_bcp_v2), and the solver's skill is bcp_solver_v2 (the
 # same commands; its text says what the reader now does).
 #   VERSION=v02 bcp/run_bcpsrvc.sh dev50 bcpsrvc2-dev50
+#
+# VERSION=v02-noreader is v0.2 without its reader (ablation, claude_docs/13 §11): search returns
+# the first 512 tokens of each document and read_document the document's text, as numbered
+# lines (bcp/roles_noreader.py, skill bcp_solver_v2_noreader); state table, verifier, gate unchanged.
+#   VERSION=v02-noreader bcp/run_bcpsrvc.sh dev50 bcpsrvc2-noreader-dev50
 set -euo pipefail
 SET="${1:?set: smoke5 | dev50 | dev150 | dev150-50 | first<N>}"; JOB="${2:?job name}"; shift 2
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -31,6 +36,7 @@ VERSION="${VERSION:-v01}"
 case "$VERSION" in
   v01) SOLVER_SKILL=bcp_solver_v1; export TOOLS_ARGS="${TOOLS_ARGS:-}" ;;
   v02) SOLVER_SKILL=bcp_solver_v2; export TOOLS_ARGS="--reader-mode open --reader-skill reader_open_bcp_v2 ${TOOLS_ARGS:-}" ;;
+  v02-noreader) SOLVER_SKILL=bcp_solver_v2_noreader; export TOOLS_ARGS="--reader-mode none ${TOOLS_ARGS:-}" ;;
   *) echo "unknown VERSION $VERSION" >&2; exit 1 ;;
 esac
 
