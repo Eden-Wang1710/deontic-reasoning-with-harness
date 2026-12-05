@@ -157,6 +157,9 @@ deontic-reasoning-with-harness/
 │   ├── uscis_first_answer_proxy.py  first-answer proxy on USCIS-AAO: one call per sample, statute inline,
 │   │                            optional guidance text; screens solver guidance before a full run (11 §13.5)
 │   ├── sara_binary_first_answer_proxy.py  the same proxy for SARA binary (11 §13.6)
+│   ├── srvc_verifier_matrix.py  what the verifier's round changed in a DAR job, from the logs: verified answer
+│   │                            right / wrong against the report and against the final answer (14 §3.2.1);
+│   │                            output outputs/srvc_numeric_verifier_matrix.json
 │   ├── inference_cost.py            inference cost of job dirs: tokens and cents per task and per role,
 │   │                            without a cache and with a simulated prompt cache inside each trial,
 │   │                            as a multiple of a baseline job; reads the ledger, or the debug logs

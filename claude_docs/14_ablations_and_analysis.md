@@ -5,7 +5,8 @@ harness contributes, on both benchmarks. Nothing here is a new run except §2.2 
 on 2026-12-04, detail in [13](13_bcp_results.md) §11); every other number is copied from the
 document named next to it, which stays the source. ✅ marks a number read from a run, 🔶 a
 reading or an untested explanation. All runs are single runs at temperature 0.7 on small sets;
-intervals are Wilson 95%.
+intervals are Wilson 95%. Added 2026-12-05: the full matrix of the verifier's round on SARA
+numeric (§3.2.1), counted from the logs of the two v0.1 runs, no new run.
 
 Owner's frame (2026-12-04): the parts we add are the **reader** and the **verifier**.
 Compaction on BrowseComp-Plus is the CLM agent's own mechanism and gets no ablation. The
@@ -16,7 +17,7 @@ reader gets an ablation run; the verifier gets a table of what its round changed
 | | Reader | Verifier | Compaction |
 |---|---|---|---|
 | BrowseComp-Plus (`dev50`, Qwen3.5-9B) | ablation run: v0.2 without the reader (§2.2); v0.1 against v0.2 as "reads everything" against "selective" | before/after table of the one round, by the sha1 of the verified answer (§2.3) | not ablated (CLM's); counts of its use (§2.4) |
-| DeonticBench (DAR subsets, Qwen3.5-35B-A3B) | no ablation run; counts of its use and its cost share (§3.3) | before/after table of the one round on four subsets and two base agents (§3.2) | no ablation run; counts of its use (§3.3) |
+| DeonticBench (DAR subsets, Qwen3.5-35B-A3B) | no ablation run; counts of its use and its cost share (§3.3) | before/after table of the one round on four subsets and two base agents (§3.2); the full matrix with the report's verdict on SARA numeric (§3.2.1) | no ablation run; counts of its use (§3.3) |
 
 No run without the verifier exists on either benchmark. A before/after table says what
 changed after the round, not what the round caused: a solver without a verifier could have
@@ -152,6 +153,47 @@ The answer in the file when the verifier was called against the final answer.
   to 38% of right answers and 45 to 61% of wrong ones, §11.3). The round helps where a second
   pass with findings repairs a wrong computation, not because a FAIL marks the wrong answers.
 
+### 3.2.1 SARA numeric: the full matrix (2026-12-05) ✅
+
+`tools/srvc_verifier_matrix.py`, the same two tables as §2.3. The answer file the verifier saw
+is logged whole (`rounds[0].answer` in `agent/rubric_verifier/summary.json`); its value is
+graded by the rule of the task's own `tests/test.sh` and set against the trial's reward. The
+same rule applied to the final file gives the reward in 70 of 70 trials. v0.1, one round per
+trial, 35 tasks. Counts per trial: `outputs/srvc_numeric_verifier_matrix.json`.
+
+| | terminus-2 version | terminus-kira version |
+|---|---:|---:|
+| Trials with a verifier round (of 35) | 35 | 35 |
+| Verified answer already right | 13 | 13 |
+| right -> right (file changed) | 10 (4) | 9 (5) |
+| right -> wrong | 3 | 4 |
+| wrong -> right | 7 | 9 |
+| wrong -> wrong (value changed) | 15 (8) | 13 (6) |
+| Net change in right answers | +4 | +5 |
+| Report passed on a right / wrong answer | 6 / 3 | 4 / 4 |
+| Report not passed on a right / wrong answer | 7 / 19 | 9 / 18 |
+| Not passed, right answer: kept / turned wrong | 4 / 3 | 5 / 4 |
+| Not passed, wrong answer: repaired / still wrong | 7 / 12 | 9 / 9 |
+| Section table failed on a right / wrong answer | 6 / 12 | 5 / 15 |
+| Fact table failed on a right / wrong answer | 3 / 11 | 5 / 9 |
+| Grounded reasoning failed on a right / wrong answer | 6 / 13 | 4 / 14 |
+
+"Passed" is all three rubrics PASS, the counterpart of ACCEPT in §2.3; "not passed" is the
+counterpart of REVISE.
+
+- ✅ Every change of the value follows a report that did not pass. After a passed report the
+  value stayed in 17 of 17 trials.
+- ✅ A passed report is not a sign of a right answer here: 10 of the 17 passed answers are
+  right, 7 are wrong (on BrowseComp-Plus 20 of 20 accepted answers were right).
+- ✅ The report fails wrong answers more often than right ones, and not by much: 37 of 44
+  wrong answers (84%) against 16 of 26 right ones (62%) over the two runs (Fisher exact
+  p = 0.045, not corrected for anything). Per rubric the two rates are closer (§3.2).
+- ✅ The gain is repair after a failed report: 16 of the 37 wrong answers with a failed report
+  are right at the end, and 14 more changed their value and are still wrong. The price is 7 of
+  the 16 right answers with a failed report turned wrong.
+- 🔶 The table says what followed the round, not what it caused (§1). There is no SARA numeric
+  run of the harness without the verifier.
+
 ### 3.3 Reader and compaction: use and cost, no ablation ✅
 
 - Reader: one survey per trial; the solver asked for more text in 11 of 35 numeric and 9 of 30
@@ -168,7 +210,9 @@ The answer in the file when the verifier was called against the final answer.
   second pass can repair them (SARA numeric 13 of 35 right before the round, Airline 5 of 80:
   +4 to +6). Where the answers that reach it are mostly right it has no net effect
   (BrowseComp-Plus 48 of 50 right: 0; SARA binary and USCIS-AAO: -4 over four runs). On
-  BrowseComp-Plus its acceptance is reliable (20 of 20) and its REVISE is mostly a false alarm.
+  BrowseComp-Plus its acceptance is reliable (20 of 20) and its REVISE is mostly a false alarm; on SARA
+  numeric a passed report is not reliable (10 of 17 right) and a failed one is what the repairs
+  follow (§3.2.1).
 - **Reader.** On DeonticBench the rule document is given and small; the reader is a
   convenience with a cost share of 14 to 20% and no ablation. On BrowseComp-Plus the solver
   must look at about 140 documents per question in a 26,624-token context, and the reader is
@@ -185,4 +229,5 @@ The answer in the file when the verifier was called against the final answer.
   `outputs/bcp/dev50_cost.json`, `outputs/bcp/dev50_shared_prefix.json`.
 - Code: `bcp/roles_noreader.py`, `bcp/skills/bcp_solver_v2_noreader/`,
   `bcp/analysis/{failures,verifier_matrix,cost,shared_prefix}.py`.
-- DeonticBench: the `outputs/*_inference_cost.json` files named in [11](11_srvc_harness_design.md).
+- DeonticBench: the `outputs/*_inference_cost.json` files named in [11](11_srvc_harness_design.md);
+  `tools/srvc_verifier_matrix.py` and `outputs/srvc_numeric_verifier_matrix.json` (§3.2.1).
