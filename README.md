@@ -17,13 +17,13 @@ BrowseComp-Plus, while substantially reducing context accumulation.
 
 ## Overview
 
-![Overview of the SRCV (Solver–Reader–Compaction–Verifier) harness](claude_docs/figures/srcv_overview.png)
+![Overview of the SRCV (Solver–Reader–Compaction–Verifier) harness](assets/figures/srcv_overview.png)
 
 *The SRCV harness. The solver keeps the main context; the reader and the compaction agent work on
 branches of it, and the verifier checks the candidate answer against the evidence in an
 independent context.*
 
-![Overview of the selective reader](claude_docs/figures/selective_reader.png)
+![Overview of the selective reader](assets/figures/selective_reader.png)
 
 *The selective reader on BrowseComp-Plus. It looks at the first 512 tokens of each retrieved
 document, opens more of a document only when needed (`OPEN` a line range, `FIND` a phrase, at most
